@@ -15,6 +15,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   the view is the drawing instead of the page it lies on, so that a view exported from
   FreeCAD's TechDraw fits the part
   ([#280](https://github.com/nilres/OpenECraft/issues/280)).
+- **Upright texts at interruption points:** the name and the cross reference of an
+  interruption point can be turned, so that those at the ends of vertical conductors
+  read from bottom to top along the conductor. *Turn along a vertical conductor* does it
+  in the automatic placement, `place_interruption_texts` takes `along`, `label_angle`
+  and `xref_angle` for a text of its own angle. The PDF, SVG and DXF exports and the
+  editor draw them turned, the cross reference stays a link to its page, and projects
+  without angles load as before
+  ([#315](https://github.com/nilres/OpenECraft/issues/315)).
 - **Cross-select between the schematic and the panel layout:** *View › Cross-select
   mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
   view in step, both ways and across the windows of panes, for devices, terminals,
@@ -316,6 +324,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   drawn in line with another, continuing it, joins it the same way (wire tool,
   `add_wire`, `connect`, `route`). Pieces in a line the edit did not change stay
   apart; *Join collinear wires* joins those.
+- **Checksums as `SHA256SUMS.txt`:** a release carries the checksums of its files as
+  `SHA256SUMS.txt` too, the name launchers of other projects ask for; `SHA256SUMS`
+  stays ([releasing](docs/releasing.md)).
 
 ## [0.1.3] - 2026-11-23
 
