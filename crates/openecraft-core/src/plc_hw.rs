@@ -222,10 +222,11 @@ pub fn used(prj: &Project, card: &str) -> (u32, u32) {
     (inputs.0, outputs.0)
 }
 
-/// (Placed points, digitally addressed points) for each direction. Analog
-/// channel names do not allocate bits in the estimated process image.
-fn point_counts(prj: &Project, card: &str) -> [(u32, u32); 2] {
-    let mut counts = [(0, 0); 2];
+/// (Placed points, digitally addressed points, bytes of single analog points) for each
+/// direction. Analog channel names of modules do not allocate bits in the estimated
+/// process image.
+fn point_counts(prj: &Project, card: &str) -> [(u32, u32, u32); 2] {
+    let mut counts = [(0, 0, 0); 2];
     let mut seen=std::collections::HashSet::new();
     for s in prj.pages.iter().filter(|p|p.kind==PageKind::Schematic).flat_map(|p| &p.symbols).filter(|s| s.tag == card) {
         if let Some(def) = prj.symbol(&s.sym) {
@@ -238,11 +239,14 @@ fn point_counts(prj: &Project, card: &str) -> [(u32, u32); 2] {
                 }
                 continue;
             }
-            let digital = def.digital_input();
-            if let Some(input) = digital.or_else(|| def.plc_channel.as_ref().map(|c| c.input)) {
+            let (digital, analog) = (def.digital_input(), def.analog_input());
+            if let Some(input) = digital.or(analog) {
                 let count = &mut counts[usize::from(!input)];
                 count.0 += 1;
                 count.1 += u32::from(digital.is_some());
+                if analog.is_some() {
+                    count.2 += parse_word_address(&s.label).map_or(2, |(prefix, _)| word_width(&prefix));
+                }
             }
         }
     }
@@ -251,17 +255,18 @@ fn point_counts(prj: &Project, card: &str) -> [(u32, u32); 2] {
 
 fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     let description = description_of(prj, card);
-    let [(inputs_used, digital_inputs), (outputs_used, digital_outputs)] = point_counts(prj, card);
-    let bytes = |desc: Option<u32>, used: u32| desc.filter(|b| *b > 0).unwrap_or(used.div_ceil(8));
+    let [inputs, outputs] = point_counts(prj, card);
+    // Analog words count where they are readdressed: without digital points beside them.
+    let bytes = |desc: Option<u32>, (_, digital, analog): (u32, u32, u32)| desc.filter(|b| *b > 0).unwrap_or(if digital > 0 { digital.div_ceil(8) } else { analog });
     Module {
         card: card.to_string(),
         rack: parse_num(&data.rack).unwrap_or(0),
         slot: parse_num(&data.slot).unwrap_or(0),
-        input_bytes: bytes(description.as_ref().map(|d| d.input_bytes), digital_inputs),
-        output_bytes: bytes(description.as_ref().map(|d| d.output_bytes), digital_outputs),
+        input_bytes: bytes(description.as_ref().map(|d| d.input_bytes), inputs),
+        output_bytes: bytes(description.as_ref().map(|d| d.output_bytes), outputs),
+        inputs_used: inputs.0,
+        outputs_used: outputs.0,
         description,
-        inputs_used,
-        outputs_used,
         input_start: data.start_byte,
         output_start: data.output_byte.unwrap_or(data.start_byte),
     }
@@ -307,6 +312,9 @@ pub fn scheme_of(prj: &Project, card: &str) -> Scheme {
 /// Address of channel `n` of a card in the scheme of its station.
 pub use crate::model::plc_hw::card_address;
 
+/// Analog (word) addresses of a card.
+pub use crate::model::plc_hw::{card_word_address, parse_word_address, word_width};
+
 /// Converts the addresses of all points to the schemes of their stations (same
 /// channel). Returns the number of changed addresses.
 pub fn convert_addresses(prj: &mut Project) -> usize {
@@ -328,7 +336,79 @@ pub fn convert_addresses(prj: &mut Project) -> usize {
     for (pi, si, a) in changes {
         prj.pages[pi].symbols[si].label = a;
     }
-    n+crate::plc::channels::convert_addresses(prj)
+    n + crate::plc::channels::convert_addresses(prj) + crate::plc::convert_analog(prj)
+}
+
+/// Next address of a card for a new single point: the bit after its highest one; for
+/// analog points the word after its highest one with the same prefix (`IW64`, `IW66`;
+/// `AIW0`, `AIW2`; `AID0`, `AID4`), the first word after its digital bytes otherwise.
+pub fn next_address(prj: &Project, card: &str, input: bool, analog: bool) -> String {
+    let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
+    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let symbols = prj.symbol_table();
+    let label = |&(pi, si): &(usize, usize)| prj.pages[pi].symbols[si].label.clone();
+    if !analog {
+        let max = prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == card)
+            .filter_map(|s| parse_address(&s.label))
+            .filter(|a| a.input == input)
+            .map(|a| if a.slot.is_some() { a.byte * 8 + a.bit } else { a.byte.saturating_sub(start) * 8 + a.bit })
+            .max();
+        return card_address(prj, card, input, max.map_or(0, |m| m + 1));
+    }
+    let labels: Vec<String> = crate::plc::single_points(prj, &symbols, card, input, true).iter().map(label).collect();
+    let rockwell = scheme_of(prj, card) == Scheme::Rockwell;
+    if let Some((prefix, byte)) = labels.iter().filter_map(|l| parse_word_address(l)).max_by_key(|(_, b)| *b).filter(|_| !rockwell) {
+        return format!("{prefix}{}", byte + word_width(&prefix));
+    }
+    if let Some(n) = labels.iter().filter_map(|l| crate::plc::rockwell_channel(l)).max() {
+        return card_word_address(prj, card, input, n + 1, None);
+    }
+    let digital_end = crate::plc::single_points(prj, &symbols, card, input, false).iter()
+        .filter_map(|p| parse_address(&label(p)).filter(|a| a.slot.is_none()))
+        .map(|a| a.byte + 1)
+        .max();
+    let n = digital_end.map_or(0, |end| end.saturating_sub(start).div_ceil(2));
+    card_word_address(prj, card, input, n, None)
+}
+
+/// First bytes after the inputs and the outputs of all PLC points.
+fn used_ends(prj: &Project) -> [u32; 2] {
+    let symbols = prj.symbol_table();
+    let mut ends = [0; 2];
+    let mut add = |input: bool, end: u32| {
+        let e = &mut ends[usize::from(!input)];
+        *e = (*e).max(end);
+    };
+    for s in prj.pages.iter().flat_map(|p| &p.symbols) {
+        let Some(def) = symbols.get(&s.sym).filter(|_| crate::plc::is_plc(&symbols, s)) else { continue };
+        if let Some(input) = def.analog_input() {
+            if let Some((prefix, byte)) = parse_word_address(&s.label) {
+                add(input, byte + word_width(&prefix));
+            }
+        } else if let Some(a) = parse_address(&s.label).filter(|a| a.slot.is_none()) {
+            add(a.input, a.byte + 1);
+        }
+    }
+    for (pi, si, index) in crate::model::plc_hw::bindings::placed(prj) {
+        let s = &prj.pages[pi].symbols[si];
+        if let Some(a) = parse_address(&crate::plc::channels::value(s, "address", index)).filter(|a| a.slot.is_none()) {
+            add(a.input, a.byte + 1);
+        }
+    }
+    ends
+}
+
+/// A new card (no settings, no points yet) starts after the bytes the other cards use,
+/// so that its addresses do not collide with theirs; an `analog` one on a word boundary.
+pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
+    let symbols = prj.symbol_table();
+    if card.is_empty() || prj.plc_cards.contains_key(card) || prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == card && crate::plc::is_plc(&symbols, s)) {
+        return;
+    }
+    let [inputs, outputs] = used_ends(prj).map(|end| if analog { end.next_multiple_of(2) } else { end });
+    if inputs > 0 || outputs > 0 {
+        prj.plc_cards.insert(card.into(), PlcCard { start_byte: inputs, output_byte: (outputs != inputs).then_some(outputs), ..Default::default() });
+    }
 }
 
 /// Renames a device tag in the stations.

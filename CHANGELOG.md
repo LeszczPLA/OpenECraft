@@ -15,6 +15,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   the view is the drawing instead of the page it lies on, so that a view exported from
   FreeCAD's TechDraw fits the part
   ([#280](https://github.com/nilres/OpenECraft/issues/280)).
+- **PLC overview:** every input and output has a row of its own again (the rows of
+  several points ended up side by side in one row), an address used more than once is
+  shown in red with the cause, and a new start byte or slot of a card readdresses it at
+  once. Analog inputs and outputs get word addresses (`IW0`, `IW2`, …) instead of bit
+  addresses, continue the prefix and size of the card's own (`AIW0` → `AIW2`, `AID0` →
+  `AID4`), are typed *Int* / *DInt*, readdressed on cards without digital points of the
+  same direction, converted with the address scheme of the station and exported with
+  their direct addresses (`%IW64`). A new card starts after the bytes the other cards
+  use instead of at `I0.0` / `Q0.0`, and an address used twice on one card is reported
+  by the check ([#311](https://github.com/nilres/OpenECraft/issues/311)).
 - **Upright texts at interruption points:** the name and the cross reference of an
   interruption point can be turned, so that those at the ends of vertical conductors
   read from bottom to top along the conductor. *Turn along a vertical conductor* does it
