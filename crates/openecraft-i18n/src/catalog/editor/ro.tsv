@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = încă nu este în schemă
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	O versiune de referință stochează întregul proiect (pagini, dispozitive, articole, setări). Aprobarea unei revizii stochează una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	O placă proiectată în KiCad ca o casetă de dispozitiv cu un punct de conexiune pentru fiecare pin al conectorilor săi, pe baza listei sale de conexiuni
+A bug report takes along what the import knows about the file; the file itself is not sent.	Un raport de eroare include ceea ce importul știe despre fișier; fișierul în sine nu este trimis.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	O presetupă pentru fiecare cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă care să îl preia
 A cable of the bus type for every connection without cable	Un cablu de tipul magistralei pentru fiecare conexiune fără cablu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cablu care iese dintr-o carcasă și nu găsește nicio presetupă liberă primește una de mărimea lui: în acoperiș pentru un aparat din încăpere, în fund pentru teren sau o carcasă agățată pe perete
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Salvat parțial pe serverul de proiecte (revizia {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Salvat parțial: serverul de proiecte a omis modificări. Versiunea dvs. este păstrată mai jos; ele nu sunt salvate pe server.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Articolele pot fi plasate doar pe pagini care pot fi modificate; aceasta este eliberată, blocată sau generată
+Parts import	Import de articole
 Parts management	Gestionare articole
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Articole marcate pentru montaj pe pardoseală (pompe, rezervoare, compresoare): alegeți unul, apoi faceți clic unde stă pe pardoseala încăperii
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Articolele din grupa de produse PLC oferă și ele descrieri (date tehnice: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Se citește {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Lungimea reală pe milimetru pe pagină, de ex. 10 pentru un desen 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Lungimea reală pe milimetru pe pagină: dimensiunile formelor sunt afișate în ea, cotele noi măsoară în ea
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Colțul din stânga spate al rândului de carcase pe podea, ca în vederea 3D cu toate carcasele
+Reason: {}	Motiv: {}
 Recent projects	Proiecte recente
 Recently used	Folosite recent
 Recommended height of manual actuators (10.1.2)	Înălțimea recomandată a elementelor de acționare manuală (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Afișare denumiri puncte de conexiune
 Show connectors	Afișare conectori
 Show device tag and cross references	Afișare identificator de dispozitiv și referințe încrucișate
 Show in panel layout ({})	Afișare în amplasarea în tablou ({})
+Show in parts management	Afișează în gestionarea articolelor
 Show in schematic	Afișare în schemă
 Show in the schematic	Afișare în schemă
 Show on the pages	Afișare pe pagini
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementul este desenat doar când acest text cu substituenții săi nu este gol, de ex. rândurile unui tabel de revizii
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Dulapul sau camera afișate (numele) și vederea: o față, planul sau 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Carcasa stă cu partea stângă lipită de partea dreaptă a celei alese; conductoarele trec între ele prin treceri de cabluri
+The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The horizontal wire	Firul orizontal
 The items are selected and moved together	Elementele se selectează și se mută împreună
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ultima salvare a eșuat: {}. Modificările dvs. nu sunt salvate pe serverul de proiecte; salvarea automată încearcă din nou.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	{} colțuri
 {} corners	{} colțuri
 {} corners, {} m², {} m round	{} colțuri, {} m², perimetru {} m
+{} could not be imported as parts.	{} nu a putut fi importat ca articole.
 {} could not be imported.	{} nu a putut fi importat.
 {} details	{} detalii
 {} device descriptions imported	{} descrieri de dispozitiv importate
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	S-au adăugat {} articole în baza de date
 {} parts of the database updated – synchronize the project parts in parts management	{} articole din baza de date actualizate – sincronizați articolele proiectului în administrarea articolelor
 {} parts of the network	{} părți ale rețelei
+{} parts were not imported completely	{} articole nu au fost importate complet
 {} pieces	{} bucăți
 {} pins used	{} pini utilizați
 {} placed as {}	{} plasat ca {}

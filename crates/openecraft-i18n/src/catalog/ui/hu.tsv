@@ -218,6 +218,7 @@ up to {} mm²	legfeljebb {} mm²
 {} parts found	{} alkatrész található
 {} wires per connection point	{} vezeték csatlakozási pontonként
 {} × {} mm, {} elements	{} × {} mm, {} elem
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elem, az alkatrész EPLAN-makrójából
 {} × {} × {} mm	{} × {} × {} mm
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} háromszög
 {}, {} wires per connection point	{}, {} vezeték csatlakozási pontonként

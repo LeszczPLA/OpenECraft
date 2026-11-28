@@ -1,6 +1,9 @@
 # English<TAB>Svenska – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(namnbytt från {})
 19-inch module technology	19-tums modulteknik
+2D front view from the EPLAN macro: {} elements	2D-frontvy från EPLAN-makrot: {} element
+2D front view: {} elements	2D-frontvy: {} element
+3D model: {} triangles, {} × {} × {} mm	3D-modell: {} trianglar, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Ett katalog-id får inte vara tomt eller innehålla blanksteg
 A directory id must not be empty or contain blanks or ':'	Ett katalogtjänst-id får inte vara tomt eller innehålla mellanslag eller ':'
 A grant needs a user or a group	En tilldelning behöver en användare eller en grupp
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Ett användarnamn får inte vara
 Accept any certificate (test installations only)	Acceptera alla certifikat (endast testinstallationer)
 Access rights	Åtkomsträttigheter
 Access settings saved	Åtkomstinställningarna har sparats
+Accessories: {}	Tillbehör: {}
 Accumulator blocks	Ackumulatorblock
 Accumulators	Ackumulatorer
 Actuators, general	Ställdon, allmänt
@@ -81,10 +85,12 @@ Choose logo…	Välj logotyp…
 Circuit breaker	Dvärgbrytare
 Closed	Stängd
 Complete power units	Kompletta aggregat
+Components: {}	Komponenter: {}
 Compressed air filters	Tryckluftsfilter
 Compressors	Kompressorer
 Condensate drain	Kondensavledare
 Connect to a parts server	Anslut till en artikelserver
+Connection points: {}	Anslutningspunkter: {}
 Connection splicer / line connector	Ledningsfördelare / ledningsskarv
 Contact block	Kontaktblock
 Contact insert	Kontaktinsats
@@ -139,11 +145,16 @@ Display device	Indikeringsenhet
 Document holder	Dokumentficka
 Door handle	Dörrhandtag
 Drawings box	Ritningsfack
+Drilling pattern: {} holes	Borrmönster: {} hål
 Dryer	Tork
 Dummy plate	Blindbricka
 Duplex switch filters	Dubbla omkopplingsfilter
 Duration	Varaktighet
+EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
+EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} representationer, varav {} för kretsschemat
+EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigera katalogen {}
 Edit catalogs	Redigera kataloger
 Edit directory {}	Redigera katalogtjänsten {}
@@ -199,6 +210,7 @@ Fluid power components	Fluidtekniska komponenter
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	För ett användarkonto lagrar servern användarnamnet, rollen, grupperna och lösenordet, det senare endast som hash. För ett konto i en katalogtjänst kontrollerar katalogtjänsten lösenordet och anger grupperna.
 Former	Formningsmaskin
 Front view (2D)	Frontvy (2D)
+Function templates: {}	Funktionsmallar: {}
 Funnel	Tratt
 Furnace	Ugn
 Generator	Generator
@@ -259,6 +271,7 @@ Logos	Logotyper
 Looks the users up; empty: users bind with their own name (below)	Söker upp användarna; tomt: användarna binder med sitt eget namn (nedan)
 Male insert	Stiftinsats
 Managers of a project give rights on it themselves (Permissions on the project).	Projektledare ger själva rättigheter till sitt projekt (Behörigheter för projektet).
+Manufacturer: {}	Tillverkare: {}
 Measurement system	Mätanordning
 Measuring connection points	Mätanslutningar
 Measuring couplings	Mätkopplingar
@@ -285,6 +298,8 @@ New user	Ny användare
 Newer version	Nyare version
 Next	Nästa
 Next circuit	Nästa krets
+No 2D front view: a plain rectangle is drawn	Ingen 2D-frontvy: en enkel rektangel ritas
+No 3D model: a box of the mounting dimensions is drawn	Ingen 3D-modell: en låda med monteringsmåtten ritas
 No devices found	Inga apparater hittades
 No ended sessions	Inga avslutade sessioner
 No grants: the rights by manufacturer apply	Inga tilldelningar: rättigheterna per tillverkare gäller
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Artikelfiler (dokument, bilder, m
 Part {} exists already	Artikeln {} finns redan
 Part {} not found	Artikeln {} hittades inte
 Partition	Skiljevägg
+Parts import failed: {}	Artikelimporten misslyckades: {}
 Parts per catalog	Artiklar per katalog
 Parts per manufacturer	Artiklar per tillverkare
 Parts per product group	Artiklar per produktgrupp
@@ -477,6 +493,7 @@ Single-phase motor	Enfasmotor
 Single-stage filters	Enstegsfilter
 Siphon	Vattenlås
 Size of the files	Filernas storlek
+Size: {} × {} × {} mm	Storlek: {} × {} × {} mm
 Solenoid valve	Magnetventil
 Someone saved this meanwhile. Check the values and save again.	Någon har sparat detta under tiden. Kontrollera värdena och spara igen.
 Sorter	Sorterare
@@ -506,6 +523,7 @@ Terminators, filters	Avslutningar, filter
 Test	Testa
 Test accessories	Testtillbehör
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal erbjuder endast sökning och läsning av artiklar
+The EPLAN macro {} of the part is not in the file	Artikelns EPLAN-makro {} finns inte i filen
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-arkivet är inget kapslingspaket: det innehåller ingen stycklista (bill-of-material.csv)
 The access settings would leave nobody who manages users	Med dessa åtkomstinställningar skulle ingen kunna hantera användare
 The access token is only needed for changes; it is not stored.	Åtkomsttoken behövs bara för ändringar; den lagras inte.
@@ -521,6 +539,7 @@ The file holds no access settings	Filen innehåller inga åtkomstinställningar
 The groups would leave nobody who manages users	Grupperna skulle inte lämna någon som hanterar användare
 The last administrator cannot lose the right to manage users	Den sista administratören kan inte förlora rätten att hantera användare
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Företagets logotyp: PNG, JPEG, GIF, WebP eller SVG, högst 512 kB
+The macro {} was not read completely: {}	Makrot {} lästes inte fullständigt: {}
 The password needs at least {} characters	Lösenordet måste ha minst {} tecken
 The passwords do not match	Lösenorden matchar inte
 The project has no devices	Projektet har inga apparater
@@ -563,6 +582,7 @@ Transmitter	Mätomvandlare
 Transporter	Transportanordning
 Undefined	Odefinierad
 Under the part (base)	Under artikeln (sockel)
+Unknown format	Okänt format
 Uploading {} to Vault ({} %)…	Laddar upp {} till Vault ({} %)…
 Uploading {} to Vault…	Laddar upp {} till Vault…
 User account	Användarkonto
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Ditt konto väntar på godk
 Your account was created. An administrator has to approve it before you can sign in.	Ditt konto har skapats. En administratör måste godkänna det innan du kan logga in.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Din webbläsare lagrar det språk och de sidinställningar du har valt och, så länge du är inloggad, nyckeln till din session. När du loggar ut tas nyckeln bort; om du rensar webbplatsdata i webbläsaren tas allt bort.
 Your rights	Dina rättigheter
+ZIP package of an enclosure configurator	ZIP-paket från en kapslingskonfigurator
 access denied – check the personal access token	åtkomst nekad – kontrollera den personliga åtkomsttoken
 by file name	efter filnamn
 changed, not saved	ändrad, inte sparad
@@ -623,6 +644,7 @@ unchanged if empty	oförändrat om tomt
 unexpected answer: {}	oväntat svar: {}
 you	du
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	{} anslutningar i EPLAN-makrot saknas i dess symboler
 {} has no checksum in SHA256SUMS	{} har ingen kontrollsumma i SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artiklar i {} kataloger, revision {}
 {} parts, {} catalogs, {}	{} artiklar, {} kataloger, {}

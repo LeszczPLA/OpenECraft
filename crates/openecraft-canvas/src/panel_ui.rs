@@ -3945,7 +3945,7 @@ impl PanelUi {
                 let size = vec2(INSTALLATION_PART, 140.0);
                 match p.model_3d.as_ref() {
                     Some(mesh) => openecraft_ui::part_editor::mesh_preview(ui, mesh, size),
-                    None => openecraft_ui::part_editor::model_2d_preview(ui, p.model_2d.as_deref(), size),
+                    None => openecraft_ui::part_editor::model_2d_preview(ui, prj.symbol_cache.front_view(p).as_deref(), size),
                 }
                 ui.label(RichText::new(p.number.as_str()).strong());
                 if !p.manufacturer.is_empty() {

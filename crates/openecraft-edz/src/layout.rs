@@ -5,7 +5,8 @@
 //! (`A2483`) and a y axis (`A2484`); its z axis is x × y. `O180` is a body, its mesh the
 //! stream `62491` of its group (`R9`); `O170` a mounting surface of a body (kind
 //! `A2486`, size `A2601`); `O175` a restricted area on a surface (size `A2606`, layer
-//! `A2488`: 571 placing, 572 cut-out). A mesh (`Mesh3dX`, `#,1,1{20,2,…}`) lists its
+//! `A2488`: 571 placing, 572 cut-out). A mesh (`Mesh3dX`, `#,1,1{20,2,…}`; the first
+//! number is the class in the table of the file and differs between them) lists its
 //! vertices (`x/y/z`) and then its faces: id, colour, material and triangles of
 //! (vertex, point) index pairs, followed by neighbours and outline edges.
 
@@ -213,9 +214,13 @@ fn text(value: &str) -> String {
 
 /// Reads a mesh stream (`Mesh3dX`); `None` for other objects (boxes of restricted areas).
 pub fn mesh(stream: &str) -> Option<Mesh3d> {
-    let body = stream.trim().strip_prefix("#,1,1{20,")?;
-    // Class 20, version, flags, object id, then two empty sub-objects.
-    let body = &body[body.find("{}{}")? + 4..];
+    // Class (a number of the file: 20, 33, …), version 2, flags, object id, then two
+    // empty sub-objects.
+    let (header, body) = stream.trim().strip_prefix("#,1,1{")?.split_once('>')?;
+    let mut header = header.split(',');
+    header.next().filter(|class| !class.is_empty() && class.bytes().all(|c| c.is_ascii_digit()))?;
+    header.next().filter(|&version| version == "2")?;
+    let body = body.strip_prefix("{}{}")?;
     let body = body.strip_suffix('}')?;
     let mut tokens = body.split(',');
     let mut next = || tokens.next().map(str::trim);

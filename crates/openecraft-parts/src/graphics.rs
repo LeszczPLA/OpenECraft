@@ -428,11 +428,16 @@ fn length_mm(s: &str) -> Option<(f32, bool)> {
     }
 }
 
-/// Path data → polylines (curves are approximated by their end points).
+/// Lines a Bézier curve of a path is drawn with.
+const CURVE_STEPS: usize = 8;
+
+/// Path data → polylines (Bézier curves as short lines, arcs as their chord).
 fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
     let mut out = Vec::new();
     let mut cur: Vec<[f32; 2]> = Vec::new();
     let (mut x, mut y) = (0.0f32, 0.0f32);
+    // The last control point of the curve before, which a smooth curve mirrors.
+    let mut control: Option<(char, [f32; 2])> = None;
     let mut start = [0.0f32, 0.0f32];
     // Split into commands with their numbers
     let mut cmds: Vec<(char, Vec<f32>)> = Vec::new();
@@ -462,6 +467,10 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
     for (k, n) in cmds {
         let rel = k.is_ascii_lowercase();
         let (ox, oy) = if rel { (x, y) } else { (0.0, 0.0) };
+        let upper = k.to_ascii_uppercase();
+        if !matches!(upper, 'C' | 'S' | 'Q' | 'T') {
+            control = None;
+        }
         // number of values per segment
         let step = match k.to_ascii_uppercase() {
             'M' | 'L' | 'T' => 2,
@@ -484,7 +493,35 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
                         break;
                     }
                     let (ox, oy) = if rel { (x, y) } else { (ox, oy) };
-                    match k.to_ascii_uppercase() {
+                    if matches!(upper, 'C' | 'S' | 'Q' | 'T') {
+                        let from = [x, y];
+                        let point = |k: usize| [chunk[k] + ox, chunk[k + 1] + oy];
+                        let mirrored = |kinds: [char; 2]| control.filter(|(kind, _)| kinds.contains(kind)).map_or(from, |(_, c)| [2.0 * x - c[0], 2.0 * y - c[1]]);
+                        let between = |a: [f32; 2], b: [f32; 2]| [a[0] + (b[0] - a[0]) * 2.0 / 3.0, a[1] + (b[1] - a[1]) * 2.0 / 3.0];
+                        // The curve as a cubic one: its two control points and its end.
+                        let (c1, c2, end) = match upper {
+                            'C' => (point(0), point(2), point(4)),
+                            'S' => (mirrored(['C', 'S']), point(0), point(2)),
+                            _ => {
+                                let (q, end) = if upper == 'Q' { (point(0), point(2)) } else { (mirrored(['Q', 'T']), point(0)) };
+                                control = Some((upper, q));
+                                (between(from, q), between(end, q), end)
+                            }
+                        };
+                        if matches!(upper, 'C' | 'S') {
+                            control = Some((upper, c2));
+                        }
+                        for part in 1..CURVE_STEPS {
+                            let t = part as f32 / CURVE_STEPS as f32;
+                            let u = 1.0 - t;
+                            let (w0, w1, w2, w3) = (u * u * u, 3.0 * u * u * t, 3.0 * u * t * t, t * t * t);
+                            cur.push([w0 * from[0] + w1 * c1[0] + w2 * c2[0] + w3 * end[0], w0 * from[1] + w1 * c1[1] + w2 * c2[1] + w3 * end[1]]);
+                        }
+                        [x, y] = end;
+                        cur.push(end);
+                        continue;
+                    }
+                    match upper {
                         'H' => x = chunk[0] + ox,
                         'V' => y = chunk[0] + oy,
                         _ => {
@@ -505,10 +542,61 @@ fn path_polylines(d: &str) -> Vec<(Vec<[f32; 2]>, bool)> {
     out
 }
 
+/// An affine map of the plane as SVG writes it: x' = a·x + c·y + e, y' = b·x + d·y + f.
+type Affine = [f32; 6];
+
+/// The map `outer` after the map `inner`.
+fn compose(outer: &Affine, inner: &Affine) -> Affine {
+    let ([a, b, c, d, e, f], [a2, b2, c2, d2, e2, f2]) = (*outer, *inner);
+    [a * a2 + c * b2, b * a2 + d * b2, a * c2 + c * d2, b * c2 + d * d2, a * e2 + c * f2 + e, b * e2 + d * f2 + f]
+}
+
+fn apply(m: &Affine, p: [f32; 2]) -> [f32; 2] {
+    [m[0] * p[0] + m[2] * p[1] + m[4], m[1] * p[0] + m[3] * p[1] + m[5]]
+}
+
+/// The map of a `transform` attribute (`translate(10 5) rotate(90)`): the last
+/// function is applied first.
+fn transform(value: &str) -> Affine {
+    let mut m = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0];
+    for function in value.split(')') {
+        let Some((name, arguments)) = function.split_once('(') else { continue };
+        let n = numbers(arguments);
+        let or = |k: usize, default: f32| n.get(k).copied().unwrap_or(default);
+        let t = match (name.trim_matches(|c: char| c.is_whitespace() || c == ','), n.len()) {
+            ("matrix", 6) => [n[0], n[1], n[2], n[3], n[4], n[5]],
+            ("translate", 1 | 2) => [1.0, 0.0, 0.0, 1.0, n[0], or(1, 0.0)],
+            ("scale", 1 | 2) => [n[0], 0.0, 0.0, or(1, n[0]), 0.0, 0.0],
+            ("rotate", 1 | 3) => {
+                let ((sin, cos), cx, cy) = (n[0].to_radians().sin_cos(), or(1, 0.0), or(2, 0.0));
+                [cos, sin, -sin, cos, cx - cos * cx + sin * cy, cy - sin * cx - cos * cy]
+            }
+            ("skewX", 1) => [1.0, 0.0, n[0].to_radians().tan(), 1.0, 0.0, 0.0],
+            ("skewY", 1) => [1.0, n[0].to_radians().tan(), 0.0, 1.0, 0.0, 0.0],
+            _ => continue,
+        };
+        m = compose(&m, &t);
+    }
+    m
+}
+
+/// A paint of an element (`fill`, `stroke`): from its style, else its attribute.
+fn paint(attributes: &HashMap<String, String>, name: &str) -> Option<String> {
+    let style = attributes.get("style").map(String::as_str).unwrap_or_default();
+    let styled = style.split(';').find_map(|entry| entry.split_once(':').filter(|(key, _)| key.trim() == name).map(|(_, value)| value));
+    styled.or_else(|| attributes.get(name).map(String::as_str)).map(|value| value.trim().to_ascii_lowercase())
+}
+
+/// Elements whose content is not drawn where it stands.
+const NOT_DRAWN: [&str; 6] = ["defs", "clipPath", "mask", "pattern", "marker", "symbol"];
+
 /// Reads the drawing elements of an SVG file (`line`, `rect`, `circle`, `ellipse`,
-/// `polyline`, `polygon`, `path`, `text`). Transforms are not applied and curves are
-/// approximated by straight lines. Sizes in mm are taken from `width` / `height`,
-/// otherwise one user unit is one millimetre.
+/// `polyline`, `polygon`, `path`, `text`), placed by their transforms and those of the
+/// groups around them. Bézier curves become short lines, arcs their chord. Lengths are
+/// millimetres by `width` / `height` and the `viewBox`, otherwise one user unit is one
+/// millimetre. The view is the extent of the drawing, not the page it lies on (a
+/// drawing exported from a CAD program lies somewhere on a sheet). Elements that are
+/// not visible are left out: without a stroke and without a fill, or with a white one.
 pub fn parse_svg(text: &str) -> Result<Model2d, String> {
     let svg_start = text.find("<svg").ok_or("not an SVG file")?;
     let svg_end = text[svg_start..].find('>').ok_or("broken <svg> element")? + svg_start;
@@ -527,98 +615,148 @@ pub fn parse_svg(text: &str) -> Result<Model2d, String> {
         _ => (vw, vh),
     };
     let (sx, sy) = if vw > 0.0 && vh > 0.0 { (mw / vw, mh / vh) } else { (1.0, 1.0) };
-    let tf = |x: f32, y: f32| [(x - vx) * sx, (y - vy) * sy];
-    let filled = |a: &HashMap<String, String>| {
-        let style = a.get("style").cloned().unwrap_or_default();
-        let from_style = style.split(';').find_map(|kv| kv.trim().strip_prefix("fill:").map(|v| v.trim().to_string()));
-        match from_style.or_else(|| a.get("fill").cloned()) {
-            Some(f) => f != "none" && f != "transparent",
-            None => false,
-        }
-    };
     let num = |a: &HashMap<String, String>, k: &str| a.get(k).and_then(|v| length_mm(v)).map(|x| x.0).unwrap_or(0.0);
+    /// What the groups around an element give it: the map to millimetres and the paints.
+    struct Group {
+        map: Affine,
+        fill: Option<String>,
+        stroke: Option<String>,
+    }
+    let mut groups = vec![Group { map: [sx, 0.0, 0.0, sy, -vx * sx, -vy * sy], fill: paint(&root, "fill"), stroke: paint(&root, "stroke") }];
 
     let mut prims = Vec::new();
     let mut rest = &text[svg_end + 1..];
     while let Some(lt) = rest.find('<') {
         let gt = rest[lt..].find('>').ok_or("unterminated element")? + lt;
-        let tag = &rest[lt + 1..gt];
+        let (tag, after) = (&rest[lt + 1..gt], &rest[gt + 1..]);
+        rest = after;
         let name = tag.split_whitespace().next().unwrap_or("").trim_end_matches('/');
+        if name == "/g" {
+            if groups.len() > 1 {
+                groups.pop();
+            }
+            continue;
+        }
+        if NOT_DRAWN.contains(&name) && !tag.ends_with('/') {
+            rest = after.find(&format!("</{name}")).map_or("", |end| &after[end..]);
+            continue;
+        }
+        let Some(group) = groups.last() else { break };
         let a = attributes(tag);
+        let m = a.get("transform").map_or(group.map, |t| compose(&group.map, &transform(t)));
+        let fill = paint(&a, "fill").or_else(|| group.fill.clone());
+        let stroke = paint(&a, "stroke").or_else(|| group.stroke.clone());
+        if name == "g" {
+            if !tag.ends_with('/') {
+                groups.push(Group { map: m, fill, stroke });
+            }
+            continue;
+        }
+        // White is the paper.
+        let filled = fill.as_deref().is_some_and(|f| !matches!(f, "none" | "transparent" | "white" | "#fff" | "#ffffff"));
+        if stroke.as_deref() == Some("none") && !filled {
+            continue;
+        }
+        let at = |x: f32, y: f32| apply(&m, [x, y]);
+        // Lengths along the axes of the element; equal ones at a right angle keep circles round.
+        let (scale_x, scale_y) = (m[0].hypot(m[1]), m[2].hypot(m[3]));
+        let straight = m[1] == 0.0 && m[2] == 0.0;
+        let round = (scale_x - scale_y).abs() <= 1e-4 * scale_x.max(scale_y) && (m[0] * m[2] + m[1] * m[3]).abs() <= 1e-4 * scale_x * scale_y;
+        let ellipse = |cx: f32, cy: f32, rx: f32, ry: f32| -> Vec<[f32; 2]> {
+            (0..24)
+                .map(|i| {
+                    let t = i as f32 / 24.0 * std::f32::consts::TAU;
+                    at(cx + rx * t.cos(), cy + ry * t.sin())
+                })
+                .collect()
+        };
         match name {
-            "line" => prims.push(Prim2d::Line { a: tf(num(&a, "x1"), num(&a, "y1")), b: tf(num(&a, "x2"), num(&a, "y2")) }),
+            "line" => prims.push(Prim2d::Line { a: at(num(&a, "x1"), num(&a, "y1")), b: at(num(&a, "x2"), num(&a, "y2")) }),
             "rect" => {
-                let (x, y) = (num(&a, "x"), num(&a, "y"));
-                prims.push(Prim2d::Rect { min: tf(x, y), max: tf(x + num(&a, "width"), y + num(&a, "height")), fill: filled(&a) });
+                let (x, y, w, h) = (num(&a, "x"), num(&a, "y"), num(&a, "width"), num(&a, "height"));
+                if straight {
+                    prims.push(Prim2d::Rect { min: at(x, y), max: at(x + w, y + h), fill: filled });
+                } else {
+                    prims.push(Prim2d::Polyline { pts: vec![at(x, y), at(x + w, y), at(x + w, y + h), at(x, y + h)], closed: true, fill: filled });
+                }
             }
-            "circle" => prims.push(Prim2d::Circle { c: tf(num(&a, "cx"), num(&a, "cy")), r: num(&a, "r") * sx, fill: filled(&a) }),
-            "ellipse" => {
-                let (cx, cy, rx, ry) = (num(&a, "cx"), num(&a, "cy"), num(&a, "rx"), num(&a, "ry"));
-                let pts = (0..=24)
-                    .map(|i| {
-                        let t = i as f32 / 24.0 * std::f32::consts::TAU;
-                        tf(cx + rx * t.cos(), cy + ry * t.sin())
-                    })
-                    .collect();
-                prims.push(Prim2d::Polyline { pts, closed: true, fill: filled(&a) });
-            }
+            "circle" if round => prims.push(Prim2d::Circle { c: at(num(&a, "cx"), num(&a, "cy")), r: num(&a, "r") * scale_x, fill: filled }),
+            "circle" => prims.push(Prim2d::Polyline { pts: ellipse(num(&a, "cx"), num(&a, "cy"), num(&a, "r"), num(&a, "r")), closed: true, fill: filled }),
+            "ellipse" => prims.push(Prim2d::Polyline { pts: ellipse(num(&a, "cx"), num(&a, "cy"), num(&a, "rx"), num(&a, "ry")), closed: true, fill: filled }),
             "polyline" | "polygon" => {
                 let n = numbers(a.get("points").map(String::as_str).unwrap_or(""));
-                let pts: Vec<[f32; 2]> = n.as_chunks::<2>().0.iter().map(|c| tf(c[0], c[1])).collect();
+                let pts: Vec<[f32; 2]> = n.as_chunks::<2>().0.iter().map(|c| at(c[0], c[1])).collect();
                 if pts.len() >= 2 {
-                    prims.push(Prim2d::Polyline { pts, closed: name == "polygon", fill: filled(&a) && name == "polygon" });
+                    prims.push(Prim2d::Polyline { pts, closed: name == "polygon", fill: filled && name == "polygon" });
                 }
             }
             "path" => {
-                let fill = filled(&a);
                 for (pts, closed) in path_polylines(a.get("d").map(String::as_str).unwrap_or("")) {
-                    let pts = pts.into_iter().map(|p| tf(p[0], p[1])).collect();
-                    prims.push(Prim2d::Polyline { pts, closed, fill: fill && closed });
+                    let pts = pts.into_iter().map(|p| at(p[0], p[1])).collect();
+                    prims.push(Prim2d::Polyline { pts, closed, fill: filled && closed });
                 }
             }
             "text" => {
-                let end = rest[gt..].find("</text>").map(|e| e + gt).unwrap_or(gt);
-                let content: String = rest[gt + 1..end].split('<').next().unwrap_or("").trim().to_string();
-                let size = a.get("font-size").and_then(|v| length_mm(v)).map(|x| x.0).unwrap_or(3.0) * sy;
+                let end = after.find("</text>").unwrap_or(0);
+                let content: String = after[..end].split('<').next().unwrap_or("").trim().to_string();
+                let size = a.get("font-size").and_then(|v| length_mm(v)).map(|x| x.0).unwrap_or(3.0) * scale_y;
                 if !content.is_empty() {
-                    prims.push(Prim2d::Text { pos: tf(num(&a, "x"), num(&a, "y")), text: content, size });
+                    prims.push(Prim2d::Text { pos: at(num(&a, "x"), num(&a, "y")), text: content, size });
                 }
             }
             _ => {}
         }
-        rest = &rest[gt + 1..];
     }
     if prims.is_empty() {
         return Err("no drawing elements found".into());
     }
-    let (width, height) = if mw > 0.0 && mh > 0.0 { (mw, mh) } else { bounds_2d(&prims) };
+    let (min, max) = bounds_2d(&prims);
+    let (width, height) = (max[0] - min[0], max[1] - min[1]);
+    if width > 0.0 && height > 0.0 {
+        if min != [0.0, 0.0] {
+            let moved = |p: &mut [f32; 2]| *p = [p[0] - min[0], p[1] - min[1]];
+            for prim in &mut prims {
+                match prim {
+                    Prim2d::Line { a, b } | Prim2d::Rect { min: a, max: b, .. } => {
+                        moved(a);
+                        moved(b);
+                    }
+                    Prim2d::Circle { c: p, .. } | Prim2d::Text { pos: p, .. } => moved(p),
+                    Prim2d::Polyline { pts, .. } => pts.iter_mut().for_each(moved),
+                }
+            }
+        }
+        return Ok(Model2d { width, height, prims });
+    }
+    // A drawing without an extent (a single straight line) keeps its page.
+    let (width, height) = if mw > 0.0 && mh > 0.0 { (mw, mh) } else { (max[0].max(0.0), max[1].max(0.0)) };
     Ok(Model2d { width, height, prims })
 }
 
-/// Extent of 2D primitives (max x, max y).
-fn bounds_2d(prims: &[Prim2d]) -> (f32, f32) {
-    let mut w: f32 = 0.0;
-    let mut h: f32 = 0.0;
+/// The corners of the box around 2D primitives (a text by its position).
+fn bounds_2d(prims: &[Prim2d]) -> ([f32; 2], [f32; 2]) {
+    let (mut min, mut max) = ([f32::INFINITY; 2], [f32::NEG_INFINITY; 2]);
     let mut ext = |p: [f32; 2]| {
-        w = w.max(p[0]);
-        h = h.max(p[1]);
+        for k in 0..2 {
+            min[k] = min[k].min(p[k]);
+            max[k] = max[k].max(p[k]);
+        }
     };
     for p in prims {
         match p {
-            Prim2d::Line { a, b } => {
+            Prim2d::Line { a, b } | Prim2d::Rect { min: a, max: b, .. } => {
                 ext(*a);
                 ext(*b);
             }
-            Prim2d::Rect { min, max, .. } => {
-                ext(*min);
-                ext(*max);
+            Prim2d::Circle { c, r, .. } => {
+                ext([c[0] - r, c[1] - r]);
+                ext([c[0] + r, c[1] + r]);
             }
-            Prim2d::Circle { c, r, .. } => ext([c[0] + r, c[1] + r]),
             Prim2d::Polyline { pts, .. } => pts.iter().for_each(|p| ext(*p)),
             Prim2d::Text { pos, .. } => ext(*pos),
         }
     }
-    (w, h)
+    (min, max)
 }
 
 #[cfg(test)]

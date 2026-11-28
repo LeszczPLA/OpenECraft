@@ -429,7 +429,6 @@ Part number already exists	Artikelnumret finns redan
 Part {}	Artikel {}
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Artikelimporten misslyckades: {}
 Passed	Godkänd
 Password	Lösenord
 Phase sequence	Fasföljd
@@ -467,6 +466,7 @@ Previous page	Föregående sida
 Price	Pris
 Price unit	Prisenhet
 Privacy	Integritet
+Problems	Problem
 Process engineering	Processteknik
 Product group	Produktgrupp
 Product subgroup	Produktundergrupp

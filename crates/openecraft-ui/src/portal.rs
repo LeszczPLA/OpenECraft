@@ -52,6 +52,8 @@ pub struct Browser {
     pub drag_parts: bool,
     /// Show the logos of the catalogs (a setting of the application).
     pub show_logos: bool,
+    /// Shown for parts without a 2D front view of their own.
+    pub front_view: Option<crate::part_editor::FrontView>,
     /// The catalogs of the server (names and logos), loaded with the logos.
     pub catalogs: Vec<Catalog>,
     pub logos: Logos,
@@ -614,12 +616,13 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                         });
                     }
                 }
-                if let Some(full) = full.filter(|f| f.model_2d.is_some() || f.model_3d.is_some()) {
+                let front = full.as_ref().and_then(|f| crate::part_editor::front_view_of(f, b.front_view.as_ref()));
+                if let Some(full) = full.filter(|f| front.is_some() || f.model_3d.is_some()) {
                     ui.add_space(6.0);
                     ui.strong(tr("Graphics"));
                     let size = egui::vec2((ui.available_width() - 8.0).clamp(160.0, 320.0), 170.0);
                     ui.horizontal_wrapped(|ui| {
-                        if let Some(m) = &full.model_2d {
+                        if let Some(m) = &front {
                             crate::part_editor::model_2d_preview(ui, Some(m), size);
                         }
                         if let Some(m) = &full.model_3d {

@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Uma linha de base armazena o projeto inteiro (páginas, dispositivos, peças, configurações). A liberação de uma revisão armazena uma.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
+A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Um prensa-cabo para cada cabo que sai de um invólucro e não encontra prensa-cabo livre que o aceite
 A cable of the bus type for every connection without cable	Um cabo do tipo do barramento para cada conexão sem cabo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Salvo em parte no servidor de projetos (revisão {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Salvo em parte: o servidor de projetos deixou alterações de fora. A sua versão delas é mantida abaixo; elas não estão salvas no servidor.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	As peças só podem ser soltas em páginas que podem ser alteradas; esta está liberada, bloqueada ou gerada
+Parts import	Importação de peças
 Parts management	Gerenciamento de peças
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Peças marcadas para montagem no piso (bombas, tanques, compressores): escolha uma e clique onde ela fica no piso da sala
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	As peças do grupo de produtos CLP também fornecem descrições (dados técnicos: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Lendo {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Comprimento real por milímetro na página, por exemplo, 10 para um desenho 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Comprimento real por milímetro na página: os tamanhos das formas são mostrados nela, as novas cotas medem nela
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Canto traseiro esquerdo da fileira no piso, como na vista 3D com todos os gabinetes
+Reason: {}	Motivo: {}
 Recent projects	Projetos recentes
 Recently used	Usados recentemente
 Recommended height of manual actuators (10.1.2)	Altura recomendada de atuadores manuais (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Mostrar designações dos pontos de conexão
 Show connectors	Mostrar conectores
 Show device tag and cross references	Mostrar identificador de dispositivo e referências cruzadas
 Show in panel layout ({})	Mostrar no layout do painel ({})
+Show in parts management	Mostrar no gerenciamento de peças
 Show in schematic	Mostrar no esquema elétrico
 Show in the schematic	Mostrar no esquema elétrico
 Show on the pages	Mostrar nas páginas
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
+The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	O arquivo não está em nenhum dos formatos dos quais as peças são lidas: CSV, JSON, BMEcat, XML do EPLAN, EDZ ou o pacote ZIP de um configurador de gabinetes.
 The horizontal wire	O fio horizontal
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	O último salvamento falhou: {}. As suas alterações não estão salvas no servidor de projetos; o salvamento automático tenta novamente.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	{} pontos de canto
 {} corners	{} cantos
 {} corners, {} m², {} m round	{} vértices, {} m², {} m de perímetro
+{} could not be imported as parts.	{} não pôde ser importado como peças.
 {} could not be imported.	Não foi possível importar {}.
 {} details	{} detalhes
 {} device descriptions imported	{} descrições de dispositivo importadas
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	{} peças adicionadas ao banco de dados
 {} parts of the database updated – synchronize the project parts in parts management	{} peças do banco de dados atualizadas – sincronize as peças do projeto no gerenciamento de peças
 {} parts of the network	{} partes da rede
+{} parts were not imported completely	{} peças não foram importadas por completo
 {} pieces	{} unidades
 {} pins used	{} pinos usados
 {} placed as {}	{} posicionada como {}

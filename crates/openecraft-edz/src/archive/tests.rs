@@ -202,6 +202,34 @@ fn vendor_archives_place_their_parts_with_the_macro_symbol() {
     assert!(checked > 0, "no EDZ file with a schematic macro");
 }
 
+/// The archives of issue #280 (a Schneider servo drive of EPLAN 2.8, an Omron PLC of
+/// EPLAN 2.7 and a Siemens LOGO!; not part of the repository): each part gets the 3D
+/// model of its macro and the front view of its mounting panel drawing, both of the
+/// size of the part.
+#[test]
+#[ignore = "requires OPENECRAFT_ISSUE_280_DIR pointing to the folder of its EDZ files"]
+fn archives_of_older_versions_give_the_model_and_the_front_view() {
+    let dir = std::env::var("OPENECRAFT_ISSUE_280_DIR").unwrap();
+    let mut checked = 0;
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        if !path.extension().is_some_and(|e| e.eq_ignore_ascii_case("edz")) {
+            continue;
+        }
+        for part in read(&std::fs::read(&path).unwrap()).unwrap().parts {
+            let size = part.model_3d.as_ref().unwrap_or_else(|| panic!("{}: no 3D model", part.number)).size();
+            for (model, data) in size.into_iter().zip([part.width, part.height, part.depth]) {
+                assert!((model - data).abs() < 1.0, "{}: model {size:?}", part.number);
+            }
+            let front = openecraft_core::symlib::front_views()(&part).unwrap_or_else(|| panic!("{}: no front view", part.number));
+            assert!(front.prims.len() > 100 && (front.width, front.height) == (part.width, part.height), "{}", part.number);
+            assert!(!part.eplan_variants.iter().any(|v| v["error"].is_string()), "{}", part.number);
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 3);
+}
+
 #[test]
 fn an_edz_file_may_be_a_zip_archive() {
     // As ABB publishes them: the same items in a ZIP archive, with \ in the names.

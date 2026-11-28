@@ -202,14 +202,20 @@ fn arc(a: P, m: P, b: P) -> Vec<P> {
     let angle = |q: P| (q.y - c.y).atan2(q.x - c.x);
     let turn = std::f32::consts::TAU;
     let (a0, am, a1) = (angle(a), angle(m), angle(b));
-    // The sweep from the start to the end that passes the middle point.
-    let ccw = (a1 - a0).rem_euclid(turn);
-    let sweep = if (am - a0).rem_euclid(turn) <= ccw { ccw } else { ccw - turn };
-    let n = ((sweep.abs() / turn * SEGMENTS).ceil() as usize).max(2);
-    (0..=n).map(|i| {
-        let t = a0 + sweep * i as f32 / n as f32;
-        p(c.x + r * t.cos(), c.y + r * t.sin())
-    }).collect()
+    // The direction from the start to the end that passes the middle point; each half
+    // is divided on its own, so the middle point is a vertex whatever the rounding.
+    let ccw = (am - a0).rem_euclid(turn) <= (a1 - a0).rem_euclid(turn);
+    let sweep = |from: f32, to: f32| if ccw { (to - from).rem_euclid(turn) } else { -(from - to).rem_euclid(turn) };
+    let mut pts = vec![a];
+    for (from, s, end) in [(a0, sweep(a0, am), m), (am, sweep(am, a1), b)] {
+        let n = ((s.abs() / turn * SEGMENTS).ceil() as usize).max(1);
+        pts.extend((1..n).map(|i| {
+            let t = from + s * i as f32 / n as f32;
+            p(c.x + r * t.cos(), c.y + r * t.sin())
+        }));
+        pts.push(end);
+    }
+    pts
 }
 
 /// The points of a cubic Bézier curve.

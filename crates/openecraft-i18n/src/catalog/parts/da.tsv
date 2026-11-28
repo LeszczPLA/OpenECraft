@@ -1,6 +1,9 @@
 # English<TAB>Dansk – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(omdøbt fra {})
 19-inch module technology	19-tommer-modulteknik
+2D front view from the EPLAN macro: {} elements	2D-frontvisning fra EPLAN-makroen: {} elementer
+2D front view: {} elements	2D-frontvisning: {} elementer
+3D model: {} triangles, {} × {} × {} mm	3D-model: {} trekanter, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Et katalog-id må ikke være tomt eller indeholde mellemrum
 A directory id must not be empty or contain blanks or ':'	Et katalogtjeneste-id må ikke være tomt eller indeholde mellemrum eller ':'
 A grant needs a user or a group	En tildeling kræver en bruger eller en gruppe
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Et brugernavn må ikke være tom
 Accept any certificate (test installations only)	Accepter ethvert certifikat (kun testinstallationer)
 Access rights	Adgangsrettigheder
 Access settings saved	Adgangsindstillingerne er gemt
+Accessories: {}	Tilbehør: {}
 Accumulator blocks	Akkumulatorblokke
 Accumulators	Akkumulatorer
 Actuators, general	Aktuatorer, generelt
@@ -81,10 +85,12 @@ Choose logo…	Vælg logo…
 Circuit breaker	Automatsikring
 Closed	Lukket
 Complete power units	Komplette aggregater
+Components: {}	Komponenter: {}
 Compressed air filters	Trykluftfiltre
 Compressors	Kompressorer
 Condensate drain	Kondensatafleder
 Connect to a parts server	Opret forbindelse til en artikelserver
+Connection points: {}	Tilslutningspunkter: {}
 Connection splicer / line connector	Ledningsfordeler / -forbinder
 Contact block	Kontaktblok
 Contact insert	Kontaktindsats
@@ -139,11 +145,16 @@ Display device	Visningsenhed
 Document holder	Dokumentlomme
 Door handle	Dørhåndtag
 Drawings box	Tegningslomme
+Drilling pattern: {} holes	Boremønster: {} huller
 Dryer	Tørrer
 Dummy plate	Blindskive
 Duplex switch filters	Dobbelte omskifterfiltre
 Duration	Varighed
+EDZ archive (7-Zip)	EDZ-arkiv (7-Zip)
+EDZ archive (ZIP)	EDZ-arkiv (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} repræsentationer, heraf {} til diagrammet
+EPLAN parts XML	EPLAN-artikel-XML
 Edit catalog {}	Redigér kataloget {}
 Edit catalogs	Redigér kataloger
 Edit directory {}	Rediger katalogtjenesten {}
@@ -199,6 +210,7 @@ Fluid power components	Fluidtekniske komponenter
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	For en brugerkonto gemmer serveren brugernavnet, rollen, grupperne og adgangskoden, sidstnævnte kun som hash. For en konto i en katalogtjeneste kontrollerer katalogtjenesten adgangskoden og angiver grupperne.
 Former	Formgiver
 Front view (2D)	Frontvisning (2D)
+Function templates: {}	Funktionsskabeloner: {}
 Funnel	Tragt
 Furnace	Ovn
 Generator	Generator
@@ -259,6 +271,7 @@ Logos	Logoer
 Looks the users up; empty: users bind with their own name (below)	Slår brugerne op; tomt: brugerne binder med deres eget navn (nedenfor)
 Male insert	Stiftindsats
 Managers of a project give rights on it themselves (Permissions on the project).	Projektledere giver selv rettigheder til deres projekt (Tilladelser for projektet).
+Manufacturer: {}	Producent: {}
 Measurement system	Målesystem
 Measuring connection points	Måletilslutninger
 Measuring couplings	Målekoblinger
@@ -285,6 +298,8 @@ New user	Ny bruger
 Newer version	Nyere version
 Next	Næste
 Next circuit	Næste kreds
+No 2D front view: a plain rectangle is drawn	Ingen 2D-frontvisning: der tegnes et simpelt rektangel
+No 3D model: a box of the mounting dimensions is drawn	Ingen 3D-model: der tegnes en kasse med monteringsdimensionerne
 No devices found	Ingen enheder fundet
 No ended sessions	Ingen afsluttede sessioner
 No grants: the rights by manufacturer apply	Ingen tildelinger: rettighederne pr. producent gælder
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Artikelfiler (dokumenter, billede
 Part {} exists already	Artiklen {} findes allerede
 Part {} not found	Varen {} blev ikke fundet
 Partition	Skillevæg
+Parts import failed: {}	Artikelimporten mislykkedes: {}
 Parts per catalog	Artikler pr. katalog
 Parts per manufacturer	Artikler pr. producent
 Parts per product group	Artikler pr. produktgruppe
@@ -477,6 +493,7 @@ Single-phase motor	Enfasemotor
 Single-stage filters	Enkelttrinsfiltre
 Siphon	Sifon
 Size of the files	Filernes størrelse
+Size: {} × {} × {} mm	Størrelse: {} × {} × {} mm
 Solenoid valve	Magnetventil
 Someone saved this meanwhile. Check the values and save again.	Nogen har gemt dette i mellemtiden. Kontrollér værdierne, og gem igen.
 Sorter	Sorterer
@@ -506,6 +523,7 @@ Terminators, filters	Afslutninger, filtre
 Test	Test
 Test accessories	Testtilbehør
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal giver kun mulighed for at søge efter og læse artikler
+The EPLAN macro {} of the part is not in the file	Artiklens EPLAN-makro {} findes ikke i filen
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-arkivet er ikke en kapslingspakke: det indeholder ingen stykliste (bill-of-material.csv)
 The access settings would leave nobody who manages users	Med disse adgangsindstillinger ville ingen kunne administrere brugere
 The access token is only needed for changes; it is not stored.	Adgangstokenet er kun nødvendigt for ændringer; det gemmes ikke.
@@ -521,6 +539,7 @@ The file holds no access settings	Filen indeholder ingen adgangsindstillinger
 The groups would leave nobody who manages users	Grupperne ville ikke efterlade nogen, der administrerer brugere
 The last administrator cannot lose the right to manage users	Den sidste administrator kan ikke miste retten til at administrere brugere
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Virksomhedens logo: PNG, JPEG, GIF, WebP eller SVG, højst 512 kB
+The macro {} was not read completely: {}	Makroen {} blev ikke læst fuldstændigt: {}
 The password needs at least {} characters	Adgangskoden skal have mindst {} tegn
 The passwords do not match	Adgangskoderne er ikke ens
 The project has no devices	Projektet har ingen enheder
@@ -563,6 +582,7 @@ Transmitter	Transmitter
 Transporter	Transporter
 Undefined	Udefineret
 Under the part (base)	Under artiklen (sokkel)
+Unknown format	Ukendt format
 Uploading {} to Vault ({} %)…	Uploader {} til Vault ({} %)…
 Uploading {} to Vault…	Uploader {} til Vault…
 User account	Brugerkonto
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Din konto venter på godken
 Your account was created. An administrator has to approve it before you can sign in.	Din konto er oprettet. En administrator skal godkende den, før du kan logge på.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Din browser opbevarer det sprog og de sideindstillinger, du har valgt, og, så længe du er logget på, nøglen til din session. Når du logger af, fjernes nøglen; hvis du rydder browserens webstedsdata, fjernes det hele.
 Your rights	Dine rettigheder
+ZIP package of an enclosure configurator	ZIP-pakke fra en kapslingskonfigurator
 access denied – check the personal access token	adgang nægtet – kontrollér det personlige adgangstoken
 by file name	efter filnavn
 changed, not saved	ændret, ikke gemt
@@ -623,6 +644,7 @@ unchanged if empty	uændret, hvis tom
 unexpected answer: {}	uventet svar: {}
 you	dig
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	{} tilslutninger i EPLAN-makroen mangler i dens symboler
 {} has no checksum in SHA256SUMS	{} har ingen kontrolsum i SHA256SUMS
 {} parts in {} catalogs, revision {}	{} artikler i {} kataloger, revision {}
 {} parts, {} catalogs, {}	{} artikler, {} kataloger, {}

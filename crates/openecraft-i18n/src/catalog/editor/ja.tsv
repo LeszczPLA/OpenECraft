@@ -45,6 +45,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	ベースラインはプロジェクト全体 (ページ、デバイス、部品、設定) を保存します。リビジョンをリリースするとベースラインが 1 つ保存されます。
+A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
 A cable of the bus type for every connection without cable	ケーブルのない接続ごとにバスタイプのケーブルを作成
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	盤から出て空いているグランドが見つからないケーブルは、そのサイズのグランドを得ます：室内の機器には天井面、フィールドまたは壁掛けの盤には底面
@@ -1549,6 +1550,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	プロジェクトサーバーに一部を保存しました (リビジョン {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	一部保存: プロジェクトサーバーは一部の変更を保存しませんでした。あなたのバージョンは下に保持されています。サーバーには保存されていません。
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	部品は変更可能なページにのみドロップできます。このページはリリース済み、ロック済み、または生成ページです
+Parts import	部品のインポート
 Parts management	部品管理
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	床置きとしてマークされた部品 (ポンプ、タンク、コンプレッサー): 1 つ選択し、部屋の床の設置場所をクリックします
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	製品グループ PLC の部品もデバイス記述を提供します (技術データ: Inputs、Outputs、Slots、Bus、Ports)。
@@ -1701,6 +1703,7 @@ Reading the folder…	フォルダーを読み込んでいます…
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	ページ上の 1 mm あたりの実長 (例: 1:10 の図面では 10)
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	ページ上の 1 mm あたりの実長: 図形のサイズはこれで表示され、新しい寸法はこれで測ります
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	床面上の列盤の左後隅 (すべてのエンクロージャーの 3D ビューと同じ)
+Reason: {}	理由: {}
 Recent projects	最近のプロジェクト
 Recently used	最近使用したもの
 Recommended height of manual actuators (10.1.2)	手動操作部の推奨高さ (10.1.2)
@@ -2015,6 +2018,7 @@ Show connection point designations	接続ポイントの名称を表示
 Show connectors	コネクターを表示
 Show device tag and cross references	デバイスタグと相互参照を表示
 Show in panel layout ({})	盤レイアウトで表示 ({})
+Show in parts management	部品管理で表示
 Show in schematic	回路図で表示
 Show in the schematic	回路図で表示
 Show on the pages	ページに表示
@@ -2207,6 +2211,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
+The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
 The horizontal wire	水平の配線
 The items are selected and moved together	アイテムはまとめて選択、移動されます
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	最後の保存に失敗しました: {}。変更はプロジェクトサーバーに保存されていません。自動保存が再試行します。
@@ -2617,6 +2623,7 @@ x y	x y
 {} corner points	{} 個のコーナー点
 {} corners	頂点 {} 個
 {} corners, {} m², {} m round	頂点 {} 個、{} m²、周長 {} m
+{} could not be imported as parts.	{} を部品としてインポートできませんでした。
 {} could not be imported.	{} をインポートできませんでした。
 {} details	{} の詳細
 {} device descriptions imported	{} 件のデバイス記述をインポートしました
@@ -2698,6 +2705,7 @@ x y	x y
 {} parts added to the database	{} 個の部品をデータベースに追加しました
 {} parts of the database updated – synchronize the project parts in parts management	データベースの部品 {} 個を更新しました – 部品管理でプロジェクト部品を同期してください
 {} parts of the network	ネットワークの部分 {} 個
+{} parts were not imported completely	{} 個の部品は完全にはインポートされませんでした
 {} pieces	{} 個
 {} pins used	{} ピン使用
 {} placed as {}	{} を {} として配置しました

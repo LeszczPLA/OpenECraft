@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = ei vielä piirikaaviossa
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Lähtötaso tallentaa koko projektin (sivut, laitteet, osat, asetukset). Revision vapauttaminen tallentaa lähtötason.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadissa suunniteltu piirilevy laitelaatikkona, jossa on liitäntäpiste jokaiselle sen liittimien nastalle, sen netlistan perusteella
+A bug report takes along what the import knows about the file; the file itself is not sent.	Virheilmoitus ottaa mukaan sen, mitä tuonti tietää tiedostosta; itse tiedostoa ei lähetetä.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kaapeliläpivienti jokaiselle kaapelille, joka lähtee kotelosta eikä löydä sopivaa vapaata läpivientiä
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Tallennettu osittain projektipalvelimelle (revisio {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Tallennettu osittain: projektipalvelin jätti muutoksia pois. Oma versiosi niistä säilytetään alla; niitä ei ole tallennettu palvelimelle.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Osia voi pudottaa vain muokattaville sivuille; tämä on julkaistu, lukittu tai luotu
+Parts import	Osien tuonti
 Parts management	Osien hallinta
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Lattia-asennukseen merkityt osat (pumput, säiliöt, kompressorit): valitse yksi ja napsauta kohtaa huoneen lattialla
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Myös tuoteryhmän PLC osat antavat kuvauksia (tekniset tiedot: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Luetaan {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Todellinen pituus sivun millimetriä kohden, esim. 10 piirustukselle 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Todellinen pituus sivun millimetriä kohden: muotojen koot näytetään siinä, uudet mitoitukset mittaavat siinä
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Kaappirivin vasen takakulma lattialla, kuten kaikkien koteloiden 3D-näkymässä
+Reason: {}	Syy: {}
 Recent projects	Viimeisimmät projektit
 Recently used	Viimeksi käytetyt
 Recommended height of manual actuators (10.1.2)	Käsikäyttöisten käyttöelinten suositeltu korkeus (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Näytä liitäntäpisteiden merkinnät
 Show connectors	Näytä liittimet
 Show device tag and cross references	Näytä laitetunnus ja ristiviittaukset
 Show in panel layout ({})	Näytä kaappiasennuksessa ({})
+Show in parts management	Näytä osien hallinnassa
 Show in schematic	Näytä piirikaaviossa
 Show in the schematic	Näytä piirikaaviossa
 Show on the pages	Näytä sivuilla
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementti piirretään vain, kun tämä teksti paikkamerkkeineen ei ole tyhjä, esim. revisiotaulukon rivit
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Näytetty kotelo tai tila (sen nimi) ja näkymä: sivu, pohjapiirros tai 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kotelon vasen puoli on valitun kotelon oikeaa puolta vasten; johdot kulkevat niiden välillä kaapelin läpivientiaukkojen kautta
+The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Tiedosto ei ole missään muodoista, joista osia luetaan: CSV, JSON, BMEcat, EPLAN XML, EDZ tai kotelokonfiguraattorin ZIP-paketti.
 The horizontal wire	Vaakasuora johdin
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Viimeisin tallennus epäonnistui: {}. Muutoksiasi ei ole tallennettu projektipalvelimelle; automaattinen tallennus yrittää uudelleen.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	{} kulmapistettä
 {} corners	{} kulmaa
 {} corners, {} m², {} m round	{} kulmaa, {} m², piiri {} m
+{} could not be imported as parts.	Tiedostoa {} ei voitu tuoda osina.
 {} could not be imported.	Kohdetta {} ei voitu tuoda.
 {} details	{} tiedot
 {} device descriptions imported	{} laitekuvausta tuotu
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	{} osaa lisätty tietokantaan
 {} parts of the database updated – synchronize the project parts in parts management	Tietokannan {} osaa päivitettiin – synkronoi projektin osat osien hallinnassa
 {} parts of the network	{} verkon osaa
+{} parts were not imported completely	{} osaa ei tuotu kokonaan
 {} pieces	{} kpl
 {} pins used	{} nastaa käytössä
 {} placed as {}	{} sijoitettiin nimellä {}

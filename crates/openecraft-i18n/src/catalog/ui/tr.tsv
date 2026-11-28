@@ -218,6 +218,7 @@ up to {} mm²	en fazla {} mm²
 {} parts found	{} parça bulundu
 {} wires per connection point	Bağlantı noktası başına {} tel
 {} × {} mm, {} elements	{} × {} mm, {} öğe
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} öğe, parçanın EPLAN makrosundan
 {} × {} × {} mm	{} × {} × {} mm
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} üçgen
 {}, {} wires per connection point	{}, bağlantı noktası başına {} tel

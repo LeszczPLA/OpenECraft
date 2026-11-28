@@ -1,6 +1,9 @@
 # English<TAB>日本語 – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	({} から名前変更)
 19-inch module technology	19 インチモジュール技術
+2D front view from the EPLAN macro: {} elements	EPLAN マクロからの 2D 正面図: {} 個の要素
+2D front view: {} elements	2D 正面図: {} 個の要素
+3D model: {} triangles, {} × {} × {} mm	3D モデル: {} 個の三角形、{} × {} × {} mm
 A catalog id must not be empty or contain blanks	カタログ ID は空にできず、空白を含めることもできません
 A directory id must not be empty or contain blanks or ':'	ディレクトリ ID は空にできず、空白や「:」を含めることもできません
 A grant needs a user or a group	付与にはユーザーまたはグループが必要です
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	ユーザー名は空にでき�
 Accept any certificate (test installations only)	すべての証明書を受け入れる（テスト環境のみ）
 Access rights	アクセス権
 Access settings saved	アクセス設定を保存しました
+Accessories: {}	付属品: {}
 Accumulator blocks	アキュムレーターブロック
 Accumulators	アキュムレーター
 Actuators, general	アクチュエーター (一般)
@@ -80,10 +84,12 @@ Choose logo…	ロゴを選択…
 Circuit breaker	遮断器
 Closed	クローズ済み
 Complete power units	パワーユニット (完成品)
+Components: {}	構成部品: {}
 Compressed air filters	圧縮空気フィルター
 Compressors	圧縮機
 Condensate drain	スチームトラップ
 Connect to a parts server	部品サーバーに接続
+Connection points: {}	接続ポイント: {}
 Connection splicer / line connector	ケーブル分岐 / 接続器
 Contact block	接点ブロック
 Contact insert	コンタクトインサート
@@ -138,11 +144,16 @@ Display device	表示器
 Document holder	図面ポケット
 Door handle	ドアハンドル
 Drawings box	図面ポケット
+Drilling pattern: {} holes	穴あけパターン: {} 個の穴
 Dryer	乾燥機
 Dummy plate	閉止板
 Duplex switch filters	切替式複式フィルター
 Duration	継続時間
+EDZ archive (7-Zip)	EDZ アーカイブ (7-Zip)
+EDZ archive (ZIP)	EDZ アーカイブ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN マクロ: {} 個の表現、うち {} 個は回路図用
+EPLAN parts XML	EPLAN 部品 XML
 Edit catalog {}	カタログ {} の編集
 Edit catalogs	カタログの編集
 Edit directory {}	ディレクトリ {} を編集
@@ -198,6 +209,7 @@ Fluid power components	流体技術コンポーネント
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	ユーザーアカウントについて、サーバーはユーザー名、ロール、グループを保存し、パスワードはハッシュとしてのみ保存します。ディレクトリのアカウントの場合は、ディレクトリがパスワードを確認し、グループを指定します。
 Former	成形機
 Front view (2D)	正面図 (2D)
+Function templates: {}	機能テンプレート: {}
 Funnel	ホッパー
 Furnace	炉
 Generator	発電機
@@ -258,6 +270,7 @@ Logos	ロゴ
 Looks the users up; empty: users bind with their own name (below)	ユーザーを検索します。空の場合：ユーザーが自分の名前でバインドします（下記）
 Male insert	オスインサート
 Managers of a project give rights on it themselves (Permissions on the project).	プロジェクトのマネージャーは、自分でプロジェクトに権限を付与します (プロジェクトの権限)。
+Manufacturer: {}	メーカー: {}
 Measurement system	計測システム
 Measuring connection points	測定用接続ポイント
 Measuring couplings	測定用カップリング
@@ -284,6 +297,8 @@ New user	新しいユーザー
 Newer version	新しいバージョン
 Next	次へ
 Next circuit	次の回路
+No 2D front view: a plain rectangle is drawn	2D 正面図なし: 単純な四角形が描画されます
+No 3D model: a box of the mounting dimensions is drawn	3D モデルなし: 取付寸法の直方体が描画されます
 No devices found	デバイスが見つかりません
 No ended sessions	終了したセッションはありません
 No grants: the rights by manufacturer apply	付与がありません：メーカー別の権限が適用されます
@@ -341,6 +356,7 @@ Part files (documents, images, models, macros)	部品ファイル (ドキュメ�
 Part {} exists already	部品 {} は既に存在します
 Part {} not found	部品 {} が見つかりません
 Partition	仕切り板
+Parts import failed: {}	部品のインポートに失敗しました: {}
 Parts per catalog	カタログ別の部品
 Parts per manufacturer	メーカー別の部品
 Parts per product group	製品グループ別の部品
@@ -476,6 +492,7 @@ Single-phase motor	単相モーター
 Single-stage filters	単式フィルター
 Siphon	サイフォン
 Size of the files	ファイルのサイズ
+Size: {} × {} × {} mm	サイズ: {} × {} × {} mm
 Solenoid valve	電磁弁
 Someone saved this meanwhile. Check the values and save again.	その間に他の人が保存しました。値を確認して再度保存してください。
 Sorter	選別機
@@ -505,6 +522,7 @@ Terminators, filters	終端器、フィルター
 Test	テスト
 Test accessories	テスト用付属品
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal では部品の検索と読み取りのみ可能です
+The EPLAN macro {} of the part is not in the file	部品の EPLAN マクロ {} はファイルにありません
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP アーカイブはエンクロージャーパッケージではありません。部品表（bill-of-material.csv）がありません
 The access settings would leave nobody who manages users	このアクセス設定では、ユーザーを管理できる人がいなくなります
 The access token is only needed for changes; it is not stored.	アクセストークンは変更時にのみ必要です。保存されません。
@@ -520,6 +538,7 @@ The file holds no access settings	このファイルにはアクセス設定が�
 The groups would leave nobody who manages users	これらのグループではユーザーを管理するユーザーがいなくなります
 The last administrator cannot lose the right to manage users	最後の管理者からユーザー管理の権限を外すことはできません
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	会社のロゴ：PNG、JPEG、GIF、WebP または SVG、512 kB まで
+The macro {} was not read completely: {}	マクロ {} は完全には読み込まれませんでした: {}
 The password needs at least {} characters	パスワードは {} 文字以上必要です
 The passwords do not match	パスワードが一致しません
 The project has no devices	プロジェクトにデバイスがありません
@@ -561,6 +580,7 @@ Transmission paths	伝送路
 Transmitter	変換器 (トランスミッター)
 Transporter	搬送装置
 Undefined	未定義
+Unknown format	不明な形式
 Uploading {} to Vault ({} %)…	{} を Vault にアップロードしています ({} %)…
 Uploading {} to Vault…	{} を Vault にアップロードしています…
 User account	ユーザーアカウント
@@ -601,6 +621,7 @@ Your account awaits the approval of an administrator	アカウントは管理者
 Your account was created. An administrator has to approve it before you can sign in.	アカウントを作成しました。サインインする前に管理者の承認が必要です。
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	ブラウザーは、選択した言語とページの設定、およびサインインしている間はセッションのキーを保持します。サインアウトするとキーが削除され、ブラウザーのサイトデータを消去するとすべてが削除されます。
 Your rights	あなたの権限
+ZIP package of an enclosure configurator	エンクロージャーコンフィギュレーターの ZIP パッケージ
 access denied – check the personal access token	アクセスが拒否されました – 個人用アクセストークンを確認してください
 by file name	ファイル名で
 changed, not saved	変更済み、未保存
@@ -621,6 +642,7 @@ unchanged if empty	空欄の場合は変更なし
 unexpected answer: {}	予期しない応答: {}
 you	あなた
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN マクロの {} 個の接続がシンボルにありません
 {} has no checksum in SHA256SUMS	SHA256SUMS に {} のチェックサムがありません
 {} parts in {} catalogs, revision {}	部品 {} 個 (カタログ {} 個)、リビジョン {}
 {} parts, {} catalogs, {}	部品 {} 個、カタログ {} 個、{}

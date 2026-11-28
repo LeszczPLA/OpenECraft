@@ -45,6 +45,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = 아직 회로도에 없음
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	기준선은 전체 프로젝트(페이지, 장치, 부품, 설정)를 저장합니다. 개정을 릴리스하면 기준선이 하나 저장됩니다.
+A bug report takes along what the import knows about the file; the file itself is not sent.	버그 신고에는 가져오기에서 확인한 파일 정보가 포함됩니다. 파일 자체는 전송되지 않습니다.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	외함을 나가면서 받을 수 있는 빈 글랜드를 찾지 못한 케이블마다 케이블 글랜드 추가
 A cable of the bus type for every connection without cable	케이블이 없는 모든 연결에 버스 유형의 케이블
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	외함을 나가면서 빈 글랜드를 찾지 못한 케이블은 크기에 맞는 글랜드를 받습니다: 실내 기기는 천장면, 필드 또는 벽걸이 외함은 바닥면
@@ -1547,6 +1548,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	프로젝트 서버에 일부 저장됨(개정 {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	일부 저장됨: 프로젝트 서버가 일부 변경 내용을 제외했습니다. 사용자의 버전은 아래에 보관됩니다. 서버에는 저장되지 않았습니다.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	부품은 변경할 수 있는 페이지에만 놓을 수 있습니다. 이 페이지는 릴리스되었거나 잠겨 있거나 생성된 페이지입니다
+Parts import	부품 가져오기
 Parts management	부품 관리
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	바닥 설치로 표시된 부품(펌프, 탱크, 압축기): 하나를 선택한 다음 방 바닥에서 설치할 위치를 클릭하십시오
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	제품 그룹 PLC의 부품도 설명을 제공합니다(기술 데이터: Inputs, Outputs, Slots, Bus, Ports).
@@ -1698,6 +1700,7 @@ Reading the folder…	폴더를 읽는 중…
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	페이지의 밀리미터당 실제 길이(예: 1:10 도면은 10)
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	페이지의 밀리미터당 실제 길이: 도형 크기가 이 값으로 표시되고 새 치수가 이 값으로 측정됩니다
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	바닥에 있는 열 배치의 왼쪽 뒤 모서리(모든 외함이 있는 3D 보기 기준)
+Reason: {}	원인: {}
 Recent projects	최근 프로젝트
 Recently used	최근 사용
 Recommended height of manual actuators (10.1.2)	수동 조작부의 권장 높이(10.1.2)
@@ -2012,6 +2015,7 @@ Show connection point designations	연결 지점 명칭 표시
 Show connectors	커넥터 표시
 Show device tag and cross references	장치 태그 및 상호 참조 표시
 Show in panel layout ({})	패널 레이아웃에서 표시({})
+Show in parts management	부품 관리에서 보기
 Show in schematic	회로도에서 표시
 Show in the schematic	회로도에서 표시
 Show on the pages	페이지에 표시
@@ -2204,6 +2208,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	자리 표시자가 포함된 이 텍스트가 비어 있지 않을 때만 요소를 그립니다(예: 개정 표의 행)
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	표시된 외함 또는 실(이름)과 보기: 면, 평면도 또는 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	외함의 왼쪽 측면이 선택한 외함의 오른쪽 측면에 붙어 있으며, 전선은 케이블 통로를 통해 그 사이를 지나갑니다
+The file could not be imported as parts.	파일을 부품으로 가져올 수 없습니다.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	이 파일은 부품을 읽을 수 있는 형식(CSV, JSON, BMEcat, EPLAN XML, EDZ, 외함 구성기의 ZIP 패키지)이 아닙니다.
 The horizontal wire	가로 전선
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	마지막 저장 실패: {}. 변경 내용이 프로젝트 서버에 저장되지 않았습니다. 자동 저장이 다시 시도합니다.
@@ -2613,6 +2619,7 @@ x y	x y
 {} corner points	꺾임점 {}개
 {} corners	꼭짓점 {}개
 {} corners, {} m², {} m round	꼭짓점 {}개, {} m², 둘레 {} m
+{} could not be imported as parts.	{}을(를) 부품으로 가져올 수 없습니다.
 {} could not be imported.	{}을(를) 가져올 수 없습니다.
 {} details	세부 정보 {}개
 {} device descriptions imported	장치 설명 {}개 가져옴
@@ -2693,6 +2700,7 @@ x y	x y
 {} parts added to the database	부품 {}개가 데이터베이스에 추가됨
 {} parts of the database updated – synchronize the project parts in parts management	데이터베이스의 부품 {}개를 업데이트했습니다. 부품 관리에서 프로젝트 부품을 동기화하세요
 {} parts of the network	네트워크 부분 {}개
+{} parts were not imported completely	부품 {}개를 완전히 가져오지 못함
 {} pieces	{}개
 {} pins used	핀 {}개 사용됨
 {} placed as {}	{}을(를) {}(으)로 배치했습니다

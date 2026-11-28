@@ -301,6 +301,26 @@ impl Report {
         self.retake(ctx);
     }
 
+    /// Opens the form about something the app found itself (an import that failed),
+    /// with the summary, the description and the steps filled in: what the user has
+    /// written already stays, the details are those of now.
+    pub fn begin_about(&mut self, ctx: &egui::Context, details: String, title: &str, what: &str, steps: &str) {
+        let mut draft = Draft::new(details);
+        if let Some(written) = self.draft.take() {
+            draft.title = written.title;
+            draft.what = written.what;
+            draft.steps = written.steps;
+            draft.expected = written.expected;
+        }
+        for (answer, filled) in [(&mut draft.title, title), (&mut draft.what, what), (&mut draft.steps, steps)] {
+            if answer.trim().is_empty() {
+                *answer = filled.to_string();
+            }
+        }
+        self.draft = Some(draft);
+        self.retake(ctx);
+    }
+
     /// Takes a new screenshot: the form is hidden until it is taken.
     pub fn retake(&mut self, ctx: &egui::Context) {
         self.pending = Some(Pending { after: ctx.cumulative_frame_nr(), asked: None });

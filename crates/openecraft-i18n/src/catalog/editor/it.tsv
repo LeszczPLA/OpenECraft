@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = non ancora nello schema
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Una baseline salva l'intero progetto (pagine, dispositivi, articoli, impostazioni). Il rilascio di una revisione ne salva una.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Una scheda progettata in KiCad come box dispositivo con un punto di connessione per ogni pin dei suoi connettori, dalla sua netlist
+A bug report takes along what the import knows about the file; the file itself is not sent.	Una segnalazione di bug include ciò che l'importazione sa del file; il file stesso non viene inviato.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Un pressacavo per ogni cavo che esce da un armadio e non trova un pressacavo libero che lo accolga
 A cable of the bus type for every connection without cable	Un cavo del tipo di bus per ogni collegamento senza cavo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Salvato in parte sul server di progetto (revisione {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Salvato in parte: il server di progetto ha tralasciato delle modifiche. La propria versione è conservata qui sotto; non sono salvate sul server.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Gli articoli possono essere rilasciati solo su pagine modificabili; questa è rilasciata, bloccata o generata
+Parts import	Importazione articoli
 Parts management	Gestione articoli
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Articoli contrassegnati per il montaggio a pavimento (pompe, serbatoi, compressori): scegline uno, poi fai clic dove va sul pavimento del locale
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Anche gli articoli del gruppo prodotti PLC forniscono descrizioni (dati tecnici: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Lettura di {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Lunghezza reale per millimetro sulla pagina, ad es. 10 per un disegno in scala 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Lunghezza reale per millimetro sulla pagina: le dimensioni delle forme sono mostrate in essa, le nuove quote misurano in essa
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Angolo posteriore sinistro della fila di armadi sul pavimento, come nella vista 3D con tutti gli armadi
+Reason: {}	Motivo: {}
 Recent projects	Progetti recenti
 Recently used	Usati di recente
 Recommended height of manual actuators (10.1.2)	Altezza consigliata degli attuatori manuali (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Mostra le designazioni dei punti di connessio
 Show connectors	Mostra connettori
 Show device tag and cross references	Mostra sigla dispositivo e riferimenti incrociati
 Show in panel layout ({})	Mostra nel layout quadro ({})
+Show in parts management	Mostra nella gestione articoli
 Show in schematic	Mostra nello schema
 Show in the schematic	Mostra nello schema
 Show on the pages	Mostra sulle pagine
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	L'elemento viene disegnato solo se questo testo con i suoi segnaposto non è vuoto, ad es. le righe di una tabella delle revisioni
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	L'armadio o la stanza mostrati (il loro nome) e la loro vista: una faccia, la pianta o 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	L'armadio è posizionato con il lato sinistro contro il lato destro di quello scelto; i conduttori passano tra di essi attraverso passaggi cavi
+The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
 The horizontal wire	Il filo orizzontale
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	L'ultimo salvataggio non è riuscito: {}. Le modifiche non sono salvate sul server di progetto; il salvataggio automatico riprova.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	{} punti d'angolo
 {} corners	{} angoli
 {} corners, {} m², {} m round	{} vertici, {} m², {} m di perimetro
+{} could not be imported as parts.	Non è stato possibile importare {} come articoli.
 {} could not be imported.	Impossibile importare {}.
 {} details	{} dettagli
 {} device descriptions imported	{} descrizioni dispositivo importate
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	{} articoli aggiunti al database
 {} parts of the database updated – synchronize the project parts in parts management	{} articoli del database aggiornati – sincronizza gli articoli del progetto nella gestione articoli
 {} parts of the network	{} parti della rete
+{} parts were not imported completely	{} articoli non sono stati importati completamente
 {} pieces	{} pezzi
 {} pins used	{} pin utilizzati
 {} placed as {}	{} posizionato come {}

@@ -426,7 +426,6 @@ Part number already exists	部件编号已存在
 Part {}	部件 {}
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	部件导入失败：{}
 Passed	通过
 Password	密码
 Phase sequence	相序
@@ -464,6 +463,7 @@ Previous page	上一页
 Price	价格
 Price unit	价格单位
 Privacy	隐私
+Problems	问题
 Process engineering	过程工程
 Product group	产品组
 Product subgroup	产品子组

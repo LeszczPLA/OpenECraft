@@ -291,6 +291,16 @@ fn hash_symbols(list: &[UserSymbol], mut h: impl Hasher) -> u64 {
 /// User symbol definitions by key.
 type Defs = Arc<HashMap<String, Arc<SymbolDef>>>;
 
+/// Finds the 2D front view of a part.
+pub type FrontViews = Box<dyn Fn(&openecraft_parts::Part) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>>>;
+
+/// [`SymbolCache::front_view`] for views that show parts without a project (the part
+/// editor, the data portal).
+pub fn front_views() -> FrontViews {
+    let cache = SymbolCache::default();
+    Box::new(move |part| cache.front_view(part))
+}
+
 /// The user symbols of one project by key, rebuilt when the list changes. A
 /// [`Project`] carries one; clones of a project share it until their symbols differ.
 #[derive(Clone, Default)]
@@ -303,7 +313,9 @@ const MAX_SCALED: usize = 64;
 type Scaled = Arc<Mutex<HashMap<String, Arc<SymbolDef>>>>;
 
 impl SymbolCache {
-    pub(crate) fn front_view(&self, part: &openecraft_parts::Part) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>> {
+    /// The 2D front view of a part: its own, else the mounting panel drawing of its
+    /// EPLAN macro (or its overview) fitted to the size of the part.
+    pub fn front_view(&self, part: &openecraft_parts::Part) -> Option<openecraft_parts::Shared<openecraft_parts::Model2d>> {
         part.model_2d.clone().or_else(|| self.1.get(part))
     }
     /// The symbols of a project with the user symbols `list`, as a snapshot.

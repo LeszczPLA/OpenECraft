@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = jeszcze nie na schemacie
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Wersja bazowa zapisuje cały projekt (strony, urządzenia, artykuły, ustawienia). Wydanie rewizji zapisuje wersję bazową.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Płytka zaprojektowana w KiCad jako skrzynka urządzenia z punktem przyłączeniowym dla każdego pinu jej złączy, na podstawie jej listy połączeń
+A bug report takes along what the import knows about the file; the file itself is not sent.	Zgłoszenie błędu zawiera to, co import wie o pliku; sam plik nie jest wysyłany.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Dławnica dla każdego kabla, który wychodzi z obudowy i nie znajduje wolnej dławnicy, która go przyjmie
 A cable of the bus type for every connection without cable	Kabel typu magistrali dla każdego połączenia bez kabla
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel wychodzący z obudowy, który nie znajduje wolnej dławnicy, dostaje dławnicę swojego rozmiaru: w dachu dla urządzenia w pomieszczeniu, w dnie dla pola lub obudowy wiszącej na ścianie
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Częściowo zapisano na serwerze projektów (rewizja {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Zapisano częściowo: serwer projektów pominął część zmian. Twoja wersja jest przechowywana poniżej; nie są one zapisane na serwerze.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Artykuły można upuszczać tylko na strony, które można zmieniać; ta jest zwolniona, zablokowana lub wygenerowana
+Parts import	Import artykułów
 Parts management	Zarządzanie artykułami
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Artykuły oznaczone do montażu na podłodze (pompy, zbiorniki, sprężarki): wybierz jeden, a następnie kliknij miejsce na podłodze pomieszczenia
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artykuły z grupy produktów PLC również dostarczają opisy (dane techniczne: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Odczyt {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Rzeczywista długość na milimetr strony, np. 10 dla rysunku 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Rzeczywista długość na milimetr strony: w niej są pokazywane rozmiary kształtów i mierzą nowe wymiary
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Tylny lewy narożnik szeregu szaf na podłodze, jak w widoku 3D ze wszystkimi obudowami
+Reason: {}	Przyczyna: {}
 Recent projects	Ostatnie projekty
 Recently used	Ostatnio używane
 Recommended height of manual actuators (10.1.2)	Zalecana wysokość ręcznych elementów sterowniczych (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Pokaż oznaczenia punktów połączeń
 Show connectors	Pokaż złącza
 Show device tag and cross references	Pokaż oznaczenie urządzenia i odsyłacze
 Show in panel layout ({})	Pokaż w zabudowie szafy ({})
+Show in parts management	Pokaż w zarządzaniu artykułami
 Show in schematic	Pokaż na schemacie
 Show in the schematic	Pokaż na schemacie
 Show on the pages	Pokaż na stronach
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Element jest rysowany tylko, gdy ten tekst z symbolami zastępczymi nie jest pusty, np. wiersze tabeli rewizji
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Pokazana szafa lub pomieszczenie (nazwa) i widok: ściana, rzut lub 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Obudowa przylega lewą stroną do prawej strony wybranej obudowy; przewody przechodzą między nimi przez przepusty kablowe
+The file could not be imported as parts.	Pliku nie udało się zaimportować jako artykułów.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Plik nie ma żadnego z formatów, z których odczytywane są artykuły: CSV, JSON, BMEcat, EPLAN XML, EDZ ani pakietu ZIP konfiguratora obudów.
 The horizontal wire	Przewód poziomy
 The items are selected and moved together	Elementy są zaznaczane i przesuwane razem
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Ostatni zapis nie powiódł się: {}. Twoje zmiany nie są zapisane na serwerze projektów; automatyczny zapis ponowi próbę.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	Punkty narożne: {}
 {} corners	Narożniki: {}
 {} corners, {} m², {} m round	{} narożników, {} m², obwód {} m
+{} could not be imported as parts.	{} nie udało się zaimportować jako artykułów.
 {} could not be imported.	Nie udało się zaimportować {}.
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	Dodano artykuły do bazy danych: {}
 {} parts of the database updated – synchronize the project parts in parts management	Zaktualizowano artykuły bazy danych: {} – zsynchronizuj artykuły projektu w zarządzaniu artykułami
 {} parts of the network	Części sieci: {}
+{} parts were not imported completely	Artykuły zaimportowane niecałkowicie: {}
 {} pieces	{} szt.
 {} pins used	Zajęte piny: {}
 {} placed as {}	{} umieszczono jako {}

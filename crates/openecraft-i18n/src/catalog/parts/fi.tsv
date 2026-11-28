@@ -1,6 +1,9 @@
 # English<TAB>Suomi – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(nimetty uudelleen nimestä {})
 19-inch module technology	19 tuuman moduulitekniikka
+2D front view from the EPLAN macro: {} elements	2D-etunäkymä EPLAN-makrosta: {} elementtiä
+2D front view: {} elements	2D-etunäkymä: {} elementtiä
+3D model: {} triangles, {} × {} × {} mm	3D-malli: {} kolmiota, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Luettelon tunnus ei saa olla tyhjä eikä sisältää välilyöntejä
 A directory id must not be empty or contain blanks or ':'	Hakemistopalvelun tunnus ei saa olla tyhjä eikä sisältää välilyöntejä tai merkkiä ':'
 A grant needs a user or a group	Myöntö tarvitsee käyttäjän tai ryhmän
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Käyttäjänimi ei saa olla tyhj
 Accept any certificate (test installations only)	Hyväksy mikä tahansa varmenne (vain testiasennukset)
 Access rights	Käyttöoikeudet
 Access settings saved	Käyttöoikeusasetukset tallennettu
+Accessories: {}	Tarvikkeet: {}
 Accumulator blocks	Akkulohkot
 Accumulators	Akut
 Actuators, general	Toimilaitteet, yleiset
@@ -81,10 +85,12 @@ Choose logo…	Valitse logo…
 Circuit breaker	Johdonsuojakatkaisija
 Closed	Suljettu
 Complete power units	Täydelliset koneikot
+Components: {}	Komponentit: {}
 Compressed air filters	Paineilmasuodattimet
 Compressors	Kompressorit
 Condensate drain	Lauhteenpoistin
 Connect to a parts server	Yhdistä osapalvelimeen
+Connection points: {}	Liitäntäpisteet: {}
 Connection splicer / line connector	Johdonjakaja / johdonliitin
 Contact block	Kosketinelementti
 Contact insert	Kosketinosa
@@ -142,11 +148,16 @@ Display device	Näyttölaite
 Document holder	Asiakirjatasku
 Door handle	Ovenkahva
 Drawings box	Piirustustasku
+Drilling pattern: {} holes	Porauskuvio: {} reikää
 Dryer	Kuivain
 Dummy plate	Sokkolaippa
 Duplex switch filters	Kaksoisvaihtosuodattimet
 Duration	Kesto
+EDZ archive (7-Zip)	EDZ-arkisto (7-Zip)
+EDZ archive (ZIP)	EDZ-arkisto (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} esitystapaa, joista {} piirikaaviota varten
+EPLAN parts XML	EPLAN-osien XML
 Edit catalog {}	Muokkaa luetteloa {}
 Edit catalogs	Muokkaa luetteloita
 Edit directory {}	Muokkaa hakemistopalvelua {}
@@ -202,6 +213,7 @@ Fluid power components	Fluiditekniikan komponentit
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Käyttäjätilistä palvelin tallentaa käyttäjänimen, roolin ja ryhmät sekä salasanan vain tiivisteenä. Hakemistopalvelun tilin kohdalla hakemistopalvelu tarkistaa salasanan ja ilmoittaa ryhmät.
 Former	Muotoilulaite
 Front view (2D)	Etunäkymä (2D)
+Function templates: {}	Toimintomallit: {}
 Funnel	Suppilo
 Furnace	Uuni
 Generator	Generaattori
@@ -262,6 +274,7 @@ Logos	Logot
 Looks the users up; empty: users bind with their own name (below)	Hakee käyttäjät; tyhjä: käyttäjät sitoutuvat omalla nimellään (alla)
 Male insert	Nastaosa
 Managers of a project give rights on it themselves (Permissions on the project).	Projektipäälliköt antavat itse oikeuksia projektiinsa (Projektin oikeudet).
+Manufacturer: {}	Valmistaja: {}
 Measurement system	Mittausjärjestelmä
 Measuring connection points	Mittausliitännät
 Measuring couplings	Mittausliittimet
@@ -288,6 +301,8 @@ New user	Uusi käyttäjä
 Newer version	Uudempi versio
 Next	Seuraava
 Next circuit	Seuraava virtapiiri
+No 2D front view: a plain rectangle is drawn	Ei 2D-etunäkymää: piirretään pelkkä suorakulmio
+No 3D model: a box of the mounting dimensions is drawn	Ei 3D-mallia: piirretään asennusmittojen mukainen laatikko
 No devices found	Laitteita ei löytynyt
 No ended sessions	Ei päättyneitä istuntoja
 No grants: the rights by manufacturer apply	Ei myöntöjä: valmistajakohtaiset oikeudet ovat voimassa
@@ -345,6 +360,7 @@ Part files (documents, images, models, macros)	Osan tiedostot (asiakirjat, kuvat
 Part {} exists already	Osa {} on jo olemassa
 Part {} not found	Nimikettä {} ei löytynyt
 Partition	Väliseinä
+Parts import failed: {}	Osien tuonti epäonnistui: {}
 Parts per catalog	Osat luetteloittain
 Parts per manufacturer	Osat valmistajittain
 Parts per product group	Osat tuoteryhmittäin
@@ -480,6 +496,7 @@ Single-phase motor	Yksivaihemoottori
 Single-stage filters	Yksivaiheiset suodattimet
 Siphon	Vesilukko
 Size of the files	Tiedostojen koko
+Size: {} × {} × {} mm	Koko: {} × {} × {} mm
 Solenoid valve	Magneettiventtiili
 Someone saved this meanwhile. Check the values and save again.	Joku tallensi tämän sillä välin. Tarkista arvot ja tallenna uudelleen.
 Sorter	Lajittelija
@@ -509,6 +526,7 @@ Terminators, filters	Päätteet, suodattimet
 Test	Testaa
 Test accessories	Testaustarvikkeet
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal tarjoaa vain osien haun ja lukemisen
+The EPLAN macro {} of the part is not in the file	Osan EPLAN-makroa {} ei ole tiedostossa
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-arkisto ei ole kotelopaketti: siinä ei ole osaluetteloa (bill-of-material.csv)
 The access settings would leave nobody who manages users	Näillä käyttöoikeusasetuksilla kukaan ei voisi hallita käyttäjiä
 The access token is only needed for changes; it is not stored.	Käyttöoikeustokenia tarvitaan vain muutoksiin; sitä ei tallenneta.
@@ -524,6 +542,7 @@ The file holds no access settings	Tiedostossa ei ole käyttöoikeusasetuksia
 The groups would leave nobody who manages users	Ryhmien jälkeen kukaan ei hallitsisi käyttäjiä
 The last administrator cannot lose the right to manage users	Viimeinen järjestelmänvalvoja ei voi menettää oikeutta hallita käyttäjiä
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Yrityksen logo: PNG, JPEG, GIF, WebP tai SVG, enintään 512 kt
+The macro {} was not read completely: {}	Makroa {} ei luettu kokonaan: {}
 The password needs at least {} characters	Salasanassa on oltava vähintään {} merkkiä
 The passwords do not match	Salasanat eivät täsmää
 The project has no devices	Projektissa ei ole laitteita
@@ -567,6 +586,7 @@ Transporter	Siirtolaite
 Undefined	Määrittelemätön
 Under the part (base)	Osan alla (alusta)
 Unexpected Data Portal response	Odottamaton Data Portal -vastaus
+Unknown format	Tuntematon muoto
 Uploading {} to Vault ({} %)…	Ladataan {} Vaultiin ({} %)…
 Uploading {} to Vault…	Ladataan {} Vaultiin…
 User account	Käyttäjätili
@@ -607,6 +627,7 @@ Your account awaits the approval of an administrator	Tilisi odottaa järjestelm�
 Your account was created. An administrator has to approve it before you can sign in.	Tilisi on luotu. Järjestelmänvalvojan on hyväksyttävä se, ennen kuin voit kirjautua.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Selaimesi säilyttää valitsemasi kielen ja sivun asetukset sekä istuntosi avaimen niin kauan kuin olet kirjautuneena. Uloskirjautuminen poistaa avaimen; selaimen sivustotietojen tyhjentäminen poistaa kaiken.
 Your rights	Oikeutesi
+ZIP package of an enclosure configurator	Kotelokonfiguraattorin ZIP-paketti
 access denied – check the personal access token	käyttö estetty – tarkista henkilökohtainen käyttöoikeustokeni
 by file name	tiedostonimen mukaan
 changed, not saved	muutettu, ei tallennettu
@@ -627,6 +648,7 @@ unchanged if empty	ennallaan, jos tyhjä
 unexpected answer: {}	odottamaton vastaus: {}
 you	sinä
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN-makron {} liitäntää puuttuu sen symboleista
 {} has no checksum in SHA256SUMS	Tiedostolla {} ei ole tarkistussummaa SHA256SUMS-tiedostossa
 {} parts in {} catalogs, revision {}	{} osaa {} luettelossa, revisio {}
 {} parts, {} catalogs, {}	{} osaa, {} luetteloa, {}

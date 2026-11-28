@@ -426,7 +426,6 @@ Part number already exists	부품 번호가 이미 있습니다
 Part {}	부품 {}
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	부품 가져오기 실패: {}
 Passed	합격
 Password	암호
 Phase sequence	상순
@@ -464,6 +463,7 @@ Previous page	이전 페이지
 Price	가격
 Price unit	가격 단위
 Privacy	개인정보 보호
+Problems	문제
 Process engineering	프로세스 엔지니어링
 Product group	제품 그룹
 Product subgroup	제품 하위 그룹

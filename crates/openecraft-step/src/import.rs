@@ -35,13 +35,12 @@ fn entity(reference: &str) -> Option<u64> {
     reference.rsplit_once('#').and_then(|(_, n)| n.parse().ok())
 }
 
-/// The solids and surface models of each product (by the entity number of its
-/// `PRODUCT`) as the file links them: product definition, its shape, the shape's
-/// representation and the representations related to that one without a placement
-/// (`SHAPE_REPRESENTATION_RELATIONSHIP`, as CADENAS and CATIA write them).
-fn representation_links(text: &str) -> HashMap<u64, Vec<u64>> {
-    // Each simple entity: its type and the entities it refers to, in order.
-    let mut entities: HashMap<u64, (String, Vec<u64>)> = HashMap::new();
+/// The entities of a STEP file by number: the type (empty for a complex entity) and
+/// the entities it refers to, in order.
+type Entities = HashMap<u64, (String, Vec<u64>)>;
+
+fn entities(text: &str) -> Entities {
+    let mut entities = Entities::new();
     let (mut start, mut quoted) = (0, false);
     for (i, c) in text.char_indices() {
         match c {
@@ -58,19 +57,71 @@ fn representation_links(text: &str) -> HashMap<u64, Vec<u64>> {
             _ => {}
         }
     }
-    let of_kind = |kind: &'static str| entities.iter().filter(move |(_, (k, _))| k == kind).map(|(id, (_, refs))| (*id, refs));
-    let first_ref = |kind: &'static str| -> HashMap<u64, u64> { of_kind(kind).filter_map(|(id, refs)| Some((*refs.first()?, id))).collect() };
-    // Product → its formation → definition → shape → representations.
-    let formations: HashMap<u64, u64> = entities.iter().filter(|(_, (k, _))| k.starts_with("PRODUCT_DEFINITION_FORMATION")).filter_map(|(id, (_, refs))| Some((*refs.last()?, *id))).collect();
-    let (definitions, shapes) = (first_ref("PRODUCT_DEFINITION"), first_ref("PRODUCT_DEFINITION_SHAPE"));
-    let mut representations: HashMap<u64, Vec<u64>> = HashMap::new();
-    for (_, refs) in of_kind("SHAPE_DEFINITION_REPRESENTATION") {
+    entities
+}
+
+fn of_kind<'a>(entities: &'a Entities, kind: &'static str) -> impl Iterator<Item = (u64, &'a Vec<u64>)> {
+    entities.iter().filter(move |(_, (k, _))| k == kind).map(|(id, (_, refs))| (*id, refs))
+}
+
+/// The items of a representation; its last reference is its context.
+fn items(entities: &Entities, representation: u64) -> &[u64] {
+    entities.get(&representation).and_then(|(_, refs)| refs.split_last()).map_or(&[], |(_, items)| items)
+}
+
+/// The representations of the shape of each product definition (by its entity number).
+fn definition_representations(entities: &Entities) -> HashMap<u64, Vec<u64>> {
+    let mut of_shape: HashMap<u64, Vec<u64>> = HashMap::new();
+    for (_, refs) in of_kind(entities, "SHAPE_DEFINITION_REPRESENTATION") {
         if let [shape, rep, ..] = refs[..] {
-            representations.entry(shape).or_default().push(rep);
+            of_shape.entry(shape).or_default().push(rep);
         }
     }
+    let mut out: HashMap<u64, Vec<u64>> = HashMap::new();
+    for (shape, refs) in of_kind(entities, "PRODUCT_DEFINITION_SHAPE") {
+        if let (Some(&definition), Some(reps)) = (refs.first(), of_shape.get(&shape)) {
+            out.entry(definition).or_default().extend(reps);
+        }
+    }
+    out
+}
+
+/// The uses of a part in an assembly (`NEXT_ASSEMBLY_USAGE_OCCURRENCE`, by entity
+/// number) whose transformation is written from the placement in the assembly to the
+/// origin of the part, as SolidWorks does. `ITEM_DEFINED_TRANSFORMATION` does not say
+/// which of its two items is which, the representations they are items of do: the
+/// placement is one of the assembly, the origin one of the part (others take both from
+/// the assembly, or the origin first).
+fn reversed_placements(entities: &Entities) -> HashSet<u64> {
+    let representations = definition_representations(entities);
+    let kind = |id: &u64| entities.get(id).map_or("", |(kind, _)| kind.as_str());
+    let refs = |id: &u64| entities.get(id).map_or(&[][..], |(_, refs)| refs.as_slice());
+    let items_of = |definition: &u64| -> HashSet<u64> { representations.get(definition).into_iter().flatten().flat_map(|r| items(entities, *r)).copied().collect() };
+    let mut out = HashSet::new();
+    for (_, shown) in of_kind(entities, "CONTEXT_DEPENDENT_SHAPE_REPRESENTATION") {
+        let [relation, shape, ..] = shown[..] else { continue };
+        let Some(usage) = refs(&shape).iter().find(|r| kind(r) == "NEXT_ASSEMBLY_USAGE_OCCURRENCE") else { continue };
+        let Some(transformation) = refs(&relation).iter().find(|r| kind(r) == "ITEM_DEFINED_TRANSFORMATION") else { continue };
+        let ([assembly, part, ..], [first, second, ..]) = (refs(usage), refs(transformation)) else { continue };
+        let (of_assembly, of_part) = (items_of(assembly), items_of(part));
+        if of_assembly.contains(first) && of_part.contains(second) && !(of_part.contains(first) && of_assembly.contains(second)) {
+            out.insert(*usage);
+        }
+    }
+    out
+}
+
+/// The solids and surface models of each product (by the entity number of its
+/// `PRODUCT`) as the file links them: product definition, its shape, the shape's
+/// representation and the representations related to that one without a placement
+/// (`SHAPE_REPRESENTATION_RELATIONSHIP`, as CADENAS and CATIA write them).
+fn representation_links(entities: &Entities) -> HashMap<u64, Vec<u64>> {
+    // Product → its formation → definition → shape → representations.
+    let formations: HashMap<u64, u64> = entities.iter().filter(|(_, (k, _))| k.starts_with("PRODUCT_DEFINITION_FORMATION")).filter_map(|(id, (_, refs))| Some((*refs.last()?, *id))).collect();
+    let definitions: HashMap<u64, u64> = of_kind(entities, "PRODUCT_DEFINITION").filter_map(|(id, refs)| Some((*refs.first()?, id))).collect();
+    let representations = definition_representations(entities);
     let mut related: HashMap<u64, Vec<u64>> = HashMap::new();
-    for (_, refs) in of_kind("SHAPE_REPRESENTATION_RELATIONSHIP") {
+    for (_, refs) in of_kind(entities, "SHAPE_REPRESENTATION_RELATIONSHIP") {
         if let [a, b, ..] = refs[..] {
             related.entry(a).or_default().push(b);
             related.entry(b).or_default().push(a);
@@ -78,8 +129,7 @@ fn representation_links(text: &str) -> HashMap<u64, Vec<u64>> {
     }
     let mut out = HashMap::new();
     for (&product, &formation) in &formations {
-        let Some(shape) = definitions.get(&formation).and_then(|d| shapes.get(d)) else { continue };
-        let mut reps: Vec<u64> = representations.get(shape).cloned().unwrap_or_default();
+        let Some(mut reps) = definitions.get(&formation).and_then(|d| representations.get(d)).cloned() else { continue };
         let mut i = 0;
         while i < reps.len() {
             for &r in related.get(&reps[i]).into_iter().flatten() {
@@ -89,9 +139,7 @@ fn representation_links(text: &str) -> HashMap<u64, Vec<u64>> {
             }
             i += 1;
         }
-        // The items of a representation; the last reference is its context.
-        let items: Vec<u64> = reps.iter().filter_map(|r| entities.get(r)).flat_map(|(_, refs)| refs.split_last().map_or(&[][..], |(_, items)| items)).copied().collect();
-        out.insert(product, items);
+        out.insert(product, reps.iter().flat_map(|r| items(entities, *r)).copied().collect());
     }
     out
 }
@@ -296,8 +344,16 @@ pub fn parse_step_without(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<M
         return Err("the STEP file contains no solids or surface models".into());
     }
     fill_arc_ranges(&mut ir);
+    let entities = entities(&String::from_utf8_lossy(bytes));
+    // cadmpeg reads every placement from the first item to the second.
+    let reversed = reversed_placements(&entities);
+    for occurrence in &mut ir.model.occurrences {
+        if occurrence.native_ref.as_deref().and_then(entity).is_some_and(|usage| reversed.contains(&usage)) {
+            occurrence.transform = occurrence.transform.try_inverse_affine().unwrap_or(occurrence.transform);
+        }
+    }
     // cadmpeg converts lengths to millimetres while decoding.
-    let links = representation_links(&String::from_utf8_lossy(bytes));
+    let links = representation_links(&entities);
     mesh_shells(&placed_shells(&ir, &links, skip)?, 1.0)
 }
 

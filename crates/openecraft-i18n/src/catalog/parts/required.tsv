@@ -1,6 +1,9 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – parts library, parts server, parts manager and clients. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(umbenannt von {})	(renommé depuis {})	(renombrado desde {})
 19-inch module technology	19 Zoll-Ausbautechnik	Concept 19 pouces	Diseño de 19 pulgadas
+2D front view from the EPLAN macro: {} elements	2D-Frontansicht aus dem EPLAN-Makro: {} Elemente	Vue de face 2D issue de la macro EPLAN : {} éléments	Vista frontal 2D de la macro EPLAN: {} elementos
+2D front view: {} elements	2D-Frontansicht: {} Elemente	Vue de face 2D : {} éléments	Vista frontal 2D: {} elementos
+3D model: {} triangles, {} × {} × {} mm	3D-Modell: {} Dreiecke, {} × {} × {} mm	Modèle 3D : {} triangles, {} × {} × {} mm	Modelo 3D: {} triángulos, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Eine Katalogkennung darf nicht leer sein oder Leerzeichen enthalten	Un identifiant de catalogue ne doit pas être vide ni contenir d'espaces	Un identificador de catálogo no puede estar vacío ni contener espacios
 A directory id must not be empty or contain blanks or ':'	Eine Verzeichnisdienst-ID darf nicht leer sein und keine Leerzeichen oder ':' enthalten	Un identifiant d'annuaire ne doit pas être vide ni contenir d'espaces ou ':'	Un id de directorio no puede estar vacío ni contener espacios o ':'
 A grant needs a user or a group	Eine Zuweisung braucht einen Benutzer oder eine Gruppe	Une attribution nécessite un utilisateur ou un groupe	Una asignación necesita un usuario o un grupo
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Ein Benutzername darf nicht leer
 Accept any certificate (test installations only)	Jedes Zertifikat annehmen (nur Testinstallationen)	Accepter tout certificat (installations de test uniquement)	Aceptar cualquier certificado (solo instalaciones de prueba)
 Access rights	Zugriffsrechte	Droits d'accès	Derechos de acceso
 Access settings saved	Zugriffseinstellungen gespeichert	Paramètres d'accès enregistrés	Configuración de acceso guardada
+Accessories: {}	Zubehör: {}	Accessoires : {}	Accesorios: {}
 Accumulator blocks	Speicherblöcke	Blocs d'accumulateurs	Bloques de acumulador
 Accumulators	Speicher	Accumulateurs	Acumuladores
 Actuators, general	Aktoren, allgemein	Actionneurs, général	Activadores, general
@@ -81,10 +85,12 @@ Choose logo…	Logo wählen…	Choisir un logo…	Elegir logotipo…
 Circuit breaker	Sicherungsautomat	Disjoncteur	Interruptor automático
 Closed	Geschlossen	Fermée	Cerrada
 Complete power units	Komplettaggregate	Unités complètes	Unidades de motor completas
+Components: {}	Komponenten: {}	Composants : {}	Componentes: {}
 Compressed air filters	Druckluftfilter	Filtres à air comprimé	Filtros de aire comprimido
 Compressors	Kompressoren	Compresseurs	Compresores
 Condensate drain	Kondensatableiter	Purgeur vapeur	Purgador de agua de vapor
 Connect to a parts server	Mit einem Artikelserver verbinden	Se connecter à un serveur d'articles	Conectar con un servidor de artículos
+Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
 Connection splicer / line connector	Leitungsverteiler / -verbinder	Répartiteurs / Connecteurs de conduits	Distribuidor / conector de líneas
 Contact block	Kontaktelement	Bloc de contacts	Bloque de contactos
 Contact insert	Kontakteinsatz	Insert de contacts	Inserto de contactos
@@ -148,11 +154,16 @@ Display device	Anzeigegerät	Afficheur	Indicador
 Document holder	Schaltplantasche	Porte-documents	Portadocumentos
 Door handle	Türgriff	Poignée de porte	Manija de puerta
 Drawings box	Zeichnungsbehälter	Boîtes graphiques	Cajas de diseño
+Drilling pattern: {} holes	Bohrbild: {} Bohrungen	Plan de perçage : {} trous	Patrón de taladrado: {} taladros
 Dryer	Trockner	Dessicateur	Secador
 Dummy plate	Blindscheibe	Joint plein	Disco ciego
 Duplex switch filters	Doppelumschaltfilter	Filtres à deux étages	Filtros de distribución doble
 Duration	Dauer	Durée	Duración
+EDZ archive (7-Zip)	EDZ-Archiv (7-Zip)	Archive EDZ (7-Zip)	Archivo EDZ (7-Zip)
+EDZ archive (ZIP)	EDZ-Archiv (ZIP)	Archive EDZ (ZIP)	Archivo EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN-Makro: {} Darstellungen, davon {} für den Schaltplan	Macro EPLAN : {} représentations, dont {} pour le schéma	Macro EPLAN: {} representaciones, {} de ellas para el esquema
+EPLAN parts XML	EPLAN-Artikel-XML	XML d'articles EPLAN	XML de artículos de EPLAN
 Edit catalog {}	Katalog {} bearbeiten	Modifier le catalogue {}	Editar el catálogo {}
 Edit catalogs	Kataloge bearbeiten	Modifier les catalogues	Editar catálogos
 Edit directory {}	Verzeichnisdienst {} bearbeiten	Modifier l'annuaire {}	Editar el directorio {}
@@ -208,6 +219,7 @@ Fluid power components	Fluidtechnik-Komponenten	Composants fluidiques	Componente
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Für ein Benutzerkonto speichert der Server den Benutzernamen, die Rolle, die Gruppen und das Passwort nur als Hash. Bei einem Konto eines Verzeichnisses prüft das Verzeichnis das Passwort und nennt die Gruppen.	Pour un compte utilisateur, le serveur enregistre le nom d'utilisateur, le rôle, les groupes et le mot de passe uniquement sous forme de hachage. Pour un compte d'annuaire, l'annuaire vérifie le mot de passe et indique les groupes.	Para una cuenta de usuario, el servidor guarda el nombre de usuario, el rol, los grupos y la contraseña solo como hash. Con una cuenta de un directorio, el directorio comprueba la contraseña e indica los grupos.
 Former	Formgeber	Formeuse	Moldeadora
 Front view (2D)	Frontansicht (2D)	Vue de face (2D)	Vista frontal (2D)
+Function templates: {}	Funktionsvorlagen: {}	Modèles de fonction : {}	Plantillas de función: {}
 Funnel	Trichter	Trémie	Embudo
 Furnace	Ofen	Four	Horno
 Generator	Generator	Générateur	Generador
@@ -268,6 +280,7 @@ Logos	Logos	Logos	Logotipos
 Looks the users up; empty: users bind with their own name (below)	Sucht die Benutzer; leer: Benutzer binden sich mit ihrem eigenen Namen (unten)	Recherche les utilisateurs ; vide : les utilisateurs se lient avec leur propre nom (ci-dessous)	Busca a los usuarios; vacío: los usuarios se vinculan con su propio nombre (abajo)
 Male insert	Stifteinsatz	Contact mâle	Bloque de clavijas
 Managers of a project give rights on it themselves (Permissions on the project).	Projektleiter vergeben Rechte auf ihr Projekt selbst (Berechtigungen am Projekt).	Les chefs de projet donnent eux-mêmes des droits sur leur projet (Autorisations du projet).	Los jefes de proyecto dan ellos mismos derechos sobre su proyecto (Permisos del proyecto).
+Manufacturer: {}	Hersteller: {}	Fabricant : {}	Fabricante: {}
 Measurement system	Messeinrichtung	Equipement de mesure	Dispositivo de medición
 Measuring connection points	Messanschlüsse	Raccords de mesure	Conexiones de medición
 Measuring couplings	Messkupplungen	Accouplements de mesure	Acoplamientos de medición
@@ -294,6 +307,8 @@ New user	Neuer Benutzer	Nouvel utilisateur	Nuevo usuario
 Newer version	Neuere Version	Version plus récente	Versión más reciente
 Next	Weiter	Suivant	Siguiente
 Next circuit	Nächster Stromkreis	Circuit suivant	Circuito siguiente
+No 2D front view: a plain rectangle is drawn	Keine 2D-Frontansicht: ein einfaches Rechteck wird gezeichnet	Pas de vue de face 2D : un simple rectangle est dessiné	Sin vista frontal 2D: se dibuja un rectángulo simple
+No 3D model: a box of the mounting dimensions is drawn	Kein 3D-Modell: ein Quader der Montageabmessungen wird gezeichnet	Pas de modèle 3D : un parallélépipède aux dimensions de montage est dessiné	Sin modelo 3D: se dibuja una caja con las dimensiones de montaje
 No devices found	Keine Betriebsmittel gefunden	Aucun appareil trouvé	No se encontraron dispositivos
 No ended sessions	Keine beendeten Sitzungen	Aucune session terminée	No hay sesiones finalizadas
 No grants: the rights by manufacturer apply	Keine Zuweisungen: es gelten die Rechte nach Hersteller	Aucune attribution : les droits par fabricant s'appliquent	Sin asignaciones: se aplican los derechos por fabricante
@@ -351,6 +366,7 @@ Part files (documents, images, models, macros)	Artikeldateien (Dokumente, Bilder
 Part {} exists already	Artikel {} existiert bereits	L'article {} existe déjà	El artículo {} ya existe
 Part {} not found	Artikel {} nicht gefunden	Article {} introuvable	Artículo {} no encontrado
 Partition	Trennwand	Séparation	Pared de separación
+Parts import failed: {}	Artikelimport fehlgeschlagen: {}	Échec de l'import des articles : {}	Error al importar artículos: {}
 Parts per catalog	Artikel je Katalog	Articles par catalogue	Artículos por catálogo
 Parts per manufacturer	Artikel je Hersteller	Articles par fabricant	Artículos por fabricante
 Parts per product group	Artikel je Produktgruppe	Articles par groupe de produits	Artículos por grupo de productos
@@ -486,6 +502,7 @@ Single-phase motor	Wechselstrommotor	Moteur monophasé	Motor monofásico
 Single-stage filters	Einfachfilter	Filtres unipolaires	Filtros sencillos
 Siphon	Syphon	Syphon	Sifón
 Size of the files	Größe der Dateien	Taille des fichiers	Tamaño de los archivos
+Size: {} × {} × {} mm	Größe: {} × {} × {} mm	Dimensions : {} × {} × {} mm	Tamaño: {} × {} × {} mm
 Solenoid valve	Magnetventil	Électrovanne	Electroválvula
 Someone saved this meanwhile. Check the values and save again.	Jemand hat dies inzwischen gespeichert. Prüfen Sie die Werte und speichern Sie erneut.	Quelqu'un a enregistré ceci entre-temps. Vérifiez les valeurs et enregistrez à nouveau.	Alguien guardó esto mientras tanto. Compruebe los valores y vuelva a guardar.
 Sorter	Sortierer	Trieuse	Clasificador
@@ -515,6 +532,7 @@ Terminators, filters	Abschlüsse, Filter	Fins, filtres	Terminaciones, filtro
 Test	Testen	Tester	Probar
 Test accessories	Testzubehör	Accessoires de test	Accesorios de prueba
 The EPLAN Data Portal only offers searching and reading parts	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles	El EPLAN Data Portal solo permite buscar y leer artículos
+The EPLAN macro {} of the part is not in the file	Das EPLAN-Makro {} des Artikels ist nicht in der Datei	La macro EPLAN {} de l'article n'est pas dans le fichier	La macro EPLAN {} del artículo no está en el archivo
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Das ZIP-Archiv ist kein Gehäusepaket: Es enthält keine Stückliste (bill-of-material.csv)	L'archive ZIP n'est pas un paquet d'enveloppe : elle ne contient pas de nomenclature (bill-of-material.csv)	El archivo ZIP no es un paquete de envolvente: no contiene lista de materiales (bill-of-material.csv)
 The access settings would leave nobody who manages users	Mit diesen Zugriffseinstellungen könnte niemand mehr Benutzer verwalten	Avec ces paramètres d'accès, plus personne ne pourrait gérer les utilisateurs	Con esta configuración de acceso nadie podría gestionar los usuarios
 The access token is only needed for changes; it is not stored.	Das Zugriffstoken wird nur für Änderungen benötigt; es wird nicht gespeichert.	Le jeton d'accès n'est nécessaire que pour les modifications ; il n'est pas enregistré.	El token de acceso solo se necesita para los cambios; no se guarda.
@@ -530,6 +548,7 @@ The file holds no access settings	Die Datei enthält keine Zugriffseinstellungen
 The groups would leave nobody who manages users	Die Gruppen ließen niemanden übrig, der Benutzer verwaltet	Les groupes ne laisseraient personne pour gérer les utilisateurs	Los grupos no dejarían a nadie que administre los usuarios
 The last administrator cannot lose the right to manage users	Der letzte Administrator kann das Recht, Benutzer zu verwalten, nicht verlieren	Le dernier administrateur ne peut pas perdre le droit de gérer les utilisateurs	El último administrador no puede perder el derecho a gestionar usuarios
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Das Logo des Unternehmens: PNG, JPEG, GIF, WebP oder SVG, höchstens 512 kB	Le logo de l'entreprise : PNG, JPEG, GIF, WebP ou SVG, 512 Ko au plus	El logotipo de la empresa: PNG, JPEG, GIF, WebP o SVG, como máximo 512 kB
+The macro {} was not read completely: {}	Das Makro {} wurde nicht vollständig gelesen: {}	La macro {} n'a pas été lue entièrement : {}	La macro {} no se leyó por completo: {}
 The password needs at least {} characters	Das Passwort braucht mindestens {} Zeichen	Le mot de passe doit comporter au moins {} caractères	La contraseña necesita al menos {} caracteres
 The passwords do not match	Die Passwörter stimmen nicht überein	Les mots de passe ne correspondent pas	Las contraseñas no coinciden
 The project changed while loading. Its changes will be loaded again.	Das Projekt wurde während des Ladens geändert. Die Änderungen werden erneut geladen.	Le projet a changé pendant le chargement. Ses modifications seront rechargées.	El proyecto cambió durante la carga. Se volverán a cargar sus cambios.
@@ -574,6 +593,7 @@ Transporter	Transporter	Transporteur	Medio de transporte
 Undefined	Undefiniert	Non défini	Indefinido
 Under the part (base)	Unter dem Artikel (Sockel)	Sous l'article (embase)	Debajo del artículo (base)
 Unexpected Data Portal response	Unerwartete Data-Portal-Antwort	Réponse inattendue du Data Portal	Respuesta inesperada del Data Portal
+Unknown format	Unbekanntes Format	Format inconnu	Formato desconocido
 Uploading {} to Vault ({} %)…	{} wird in Vault hochgeladen ({} %)…	Envoi de {} vers Vault ({} %)…	Subiendo {} a Vault ({} %)…
 Uploading {} to Vault…	{} wird in Vault hochgeladen…	Envoi de {} vers Vault…	Subiendo {} a Vault…
 User account	Benutzerkonto	Compte utilisateur	Cuenta de usuario
@@ -615,6 +635,7 @@ Your account awaits the approval of an administrator	Ihr Konto wartet auf die Fr
 Your account was created. An administrator has to approve it before you can sign in.	Ihr Konto wurde angelegt. Ein Administrator muss es freigeben, bevor Sie sich anmelden können.	Votre compte a été créé. Un administrateur doit l'approuver avant que vous puissiez vous connecter.	Se ha creado su cuenta. Un administrador tiene que aprobarla antes de que pueda iniciar sesión.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Ihr Browser hält die gewählte Sprache und die Einstellungen der Seite und, solange Sie angemeldet sind, den Schlüssel Ihrer Sitzung. Das Abmelden entfernt den Schlüssel; das Löschen der Websitedaten im Browser entfernt alles.	Votre navigateur conserve la langue et les réglages de la page que vous avez choisis et, tant que vous êtes connecté, la clé de votre session. La déconnexion supprime la clé ; effacer les données du site dans le navigateur supprime le tout.	Su navegador guarda el idioma y los ajustes de la página que eligió y, mientras tenga la sesión iniciada, la clave de su sesión. Cerrar la sesión elimina la clave; borrar los datos del sitio en el navegador lo elimina todo.
 Your rights	Ihre Rechte	Vos droits	Sus derechos
+ZIP package of an enclosure configurator	ZIP-Paket eines Gehäusekonfigurators	Paquet ZIP d'un configurateur d'enveloppes	Paquete ZIP de un configurador de envolventes
 access denied – check the personal access token	Zugriff verweigert – prüfen Sie das persönliche Zugriffstoken	accès refusé – vérifiez le jeton d'accès personnel	acceso denegado – compruebe el token de acceso personal
 by file name	nach Dateiname	d'après le nom de fichier	según el nombre del archivo
 changed, not saved	geändert, nicht gespeichert	modifié, non enregistré	modificado, sin guardar
@@ -635,6 +656,7 @@ unchanged if empty	unverändert, wenn leer	inchangé si vide	sin cambios si est�
 unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta inesperada: {}
 you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}

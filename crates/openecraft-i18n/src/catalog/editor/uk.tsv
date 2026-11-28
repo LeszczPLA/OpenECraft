@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = ще немає на схемі
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Базова версія зберігає весь проєкт (сторінки, пристрої, вироби, параметри). Затвердження ревізії зберігає базову версію.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
+A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельний ввід для кожного кабелю, що виходить із шафи й не знаходить вільного відповідного вводу
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
@@ -1570,6 +1571,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Частково збережено на сервері проєктів (ревізія {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Збережено частково: сервер проєктів пропустив частину змін. Вашу версію збережено нижче; на сервері їх не збережено.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Вироби можна перетягувати лише на сторінки, які можна змінювати; ця випущена, заблокована або згенерована
+Parts import	Імпорт виробів
 Parts management	Керування виробами
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Вироби з позначкою монтажу на підлогу (насоси, баки, компресори): виберіть один, потім клацніть місце на підлозі приміщення
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Вироби групи продуктів ПЛК також надають описи (технічні дані: Inputs, Outputs, Slots, Bus, Ports).
@@ -1727,6 +1729,7 @@ Reading {}	Читання {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Реальна довжина на міліметр сторінки, напр. 10 для креслення 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Реальна довжина на міліметр сторінки: у ній показуються розміри фігур і вимірюють нові розміри
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Задній лівий кут ряду на підлозі, як у 3D-вигляді з усіма корпусами
+Reason: {}	Причина: {}
 Recent projects	Останні проєкти
 Recently used	Нещодавно використані
 Recommended height of manual actuators (10.1.2)	Рекомендована висота ручних органів керування (10.1.2)
@@ -2044,6 +2047,7 @@ Show connection point designations	Показувати позначення т�
 Show connectors	Показувати роз’єми
 Show device tag and cross references	Показувати позначення пристрою та перехресні посилання
 Show in panel layout ({})	Показати в компонуванні шафи ({})
+Show in parts management	Показати в керуванні виробами
 Show in schematic	Показати на схемі
 Show in the schematic	Показати на схемі
 Show on the pages	Показувати на сторінках
@@ -2237,6 +2241,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показана шафа чи приміщення (назва) та вигляд: сторона, план або 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Корпус стоїть лівою стороною впритул до правої сторони вибраного; проводи проходять між ними через кабельні проходи
+The file could not be imported as parts.	Не вдалося імпортувати файл як вироби.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не належить до жодного з форматів, з яких читаються вироби: CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP-пакет конфігуратора корпусів.
 The horizontal wire	Горизонтальний провід
 The items are selected and moved together	Елементи вибираються й переміщуються разом
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Останнє збереження не вдалося: {}. Ваші зміни не збережено на сервері проєктів; автоматичне збереження повторить спробу.
@@ -2653,6 +2659,7 @@ x y	x y
 {} corner points	Кутових точок: {}
 {} corners	Кутів: {}
 {} corners, {} m², {} m round	{} кутів, {} м², периметр {} м
+{} could not be imported as parts.	Не вдалося імпортувати {} як вироби.
 {} could not be imported.	Не вдалося імпортувати {}.
 {} details	{} – подробиці
 {} device descriptions imported	Імпортовано описів пристроїв: {}
@@ -2735,6 +2742,7 @@ x y	x y
 {} parts added to the database	Додано виробів до бази даних: {}
 {} parts of the database updated – synchronize the project parts in parts management	Оновлено виробів бази даних: {} – синхронізуйте вироби проєкту в керуванні виробами
 {} parts of the network	Частин мережі: {}
+{} parts were not imported completely	Виробів імпортовано не повністю: {}
 {} pieces	{} шт.
 {} pins used	Зайнято штирів: {}
 {} placed as {}	{} розміщено як {}

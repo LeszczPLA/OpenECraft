@@ -73,6 +73,45 @@ fn assemblies_place_their_parts() {
     assert_size(&parse_step(assembly_file(CUBOID_MM, &[50.0]).as_bytes()).unwrap(), [10.0, 20.0, 30.0]);
 }
 
+/// The second use of the part turned a quarter about z (its x along y) and moved 50 mm
+/// along x: the part of 10 × 20 from the origin then lies at x 30 … 50 and y 0 … 10.
+fn turned_assembly() -> String {
+    assembly_file(CUBOID_MM, &[0.0, 50.0]).replacen("#1111 = AXIS2_PLACEMENT_3D('',#1110,#1007,#1008);", "#1111 = AXIS2_PLACEMENT_3D('',#1110,#1007,#1012);\n#1012 = DIRECTION('',(0.,1.,0.));", 1)
+}
+
+#[test]
+fn turned_parts_are_placed() {
+    assert_size(&parse_step(turned_assembly().as_bytes()).unwrap(), [50.0, 20.0, 30.0]);
+}
+
+#[test]
+fn placements_written_from_the_assembly_to_the_part_are_read() {
+    // As SolidWorks writes them: the assembly's representation first, and the
+    // transformation from the placement in the assembly to the origin of the part,
+    // an item of the part's representation.
+    let mut file = turned_assembly()
+        .replacen("#10 = SHAPE_REPRESENTATION('', (#16), #11);", "#10 = SHAPE_REPRESENTATION('', (#16,#980), #11);\n#980 = AXIS2_PLACEMENT_3D('',#1006,#1007,#1008);", 1)
+        .replace("REPRESENTATION_RELATIONSHIP('','',#10,#1004)", "REPRESENTATION_RELATIONSHIP('','',#1004,#10)");
+    for placement in [1101, 1111] {
+        file = file.replacen(&format!("ITEM_DEFINED_TRANSFORMATION('','',#1009,#{placement});"), &format!("ITEM_DEFINED_TRANSFORMATION('','',#{placement},#980);"), 1);
+    }
+    assert!(file.contains("#980);") && !file.contains("'',#1009,#11"), "{file}");
+    let found = entities(&file);
+    assert_eq!(reversed_placements(&found), HashSet::from([1102, 1112]));
+    assert!(reversed_placements(&entities(&turned_assembly())).is_empty());
+    // Read the other way round the second part would lie along y.
+    assert_size(&parse_step(file.as_bytes()).unwrap(), [50.0, 20.0, 30.0]);
+}
+
+/// A STEP assembly of the issue 280 (SolidWorks, 12 uses of 10 parts: a PLC of
+/// 150 × 110 × 88 mm); the file is not part of the repository
+/// (`OPENECRAFT_SOLIDWORKS_STEP=<path to CP1H_X40DT_D.step>`).
+#[test]
+fn solidworks_assembly_has_the_size_of_its_device() {
+    let Ok(path) = std::env::var("OPENECRAFT_SOLIDWORKS_STEP") else { return };
+    assert_size(&parse_step(&std::fs::read(path).unwrap()).unwrap(), [150.0, 110.0, 88.0]);
+}
+
 #[test]
 fn skipped_products_are_left_out() {
     // The second use is a keep-out body.
@@ -144,7 +183,7 @@ fn products_linked_through_a_further_representation_are_placed() {
         1,
     );
     assert_ne!(indirect, CUBOID_MM);
-    let links = representation_links(&indirect);
+    let links = representation_links(&entities(&indirect));
     assert_eq!(links.get(&7), Some(&vec![990, 16]));
     assert_size(&parse_step(assembly_file(&indirect, &[0.0, 50.0]).as_bytes()).unwrap(), [60.0, 20.0, 30.0]);
 }

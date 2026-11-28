@@ -1,6 +1,9 @@
 # English<TAB>Українська – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(перейменовано з {})
 19-inch module technology	19-дюймова конструктивна система
+2D front view from the EPLAN macro: {} elements	2D-фронтальний вигляд з макросу EPLAN: елементів: {}
+2D front view: {} elements	2D-фронтальний вигляд: елементів: {}
+3D model: {} triangles, {} × {} × {} mm	3D-модель: трикутників: {}, {} × {} × {} мм
 A catalog id must not be empty or contain blanks	Ідентифікатор каталогу не може бути порожнім або містити пробіли
 A directory id must not be empty or contain blanks or ':'	Id служби каталогів не може бути порожнім або містити пробіли чи ':'
 A grant needs a user or a group	Призначенню потрібен користувач або група
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Ім’я користувача
 Accept any certificate (test installations only)	Приймати будь-який сертифікат (лише тестові встановлення)
 Access rights	Права доступу
 Access settings saved	Параметри доступу збережено
+Accessories: {}	Аксесуари: {}
 Accumulator blocks	Блоки акумуляторів
 Accumulators	Акумулятори
 Actuators, general	Виконавчі механізми, загальні
@@ -81,10 +85,12 @@ Choose logo…	Вибрати логотип…
 Circuit breaker	Автоматичний вимикач
 Closed	Закрито
 Complete power units	Комплектні агрегати
+Components: {}	Компоненти: {}
 Compressed air filters	Фільтри стисненого повітря
 Compressors	Компресори
 Condensate drain	Конденсатовідвідник
 Connect to a parts server	Підключитися до сервера виробів
+Connection points: {}	Точки підключення: {}
 Connection splicer / line connector	Розгалужувач / з’єднувач ліній
 Contact block	Контактний блок
 Contact insert	Контактна вставка
@@ -139,11 +145,16 @@ Display device	Пристрій індикації
 Document holder	Кишеня для документації
 Door handle	Дверна ручка
 Drawings box	Кишеня для документації
+Drilling pattern: {} holes	Схема свердління: отворів: {}
 Dryer	Сушарка
 Dummy plate	Заглушка
 Duplex switch filters	Здвоєні перемикні фільтри
 Duration	Тривалість
+EDZ archive (7-Zip)	Архів EDZ (7-Zip)
+EDZ archive (ZIP)	Архів EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	Макрос EPLAN: представлень: {}, з них для схеми: {}
+EPLAN parts XML	XML виробів EPLAN
 Edit catalog {}	Редагувати каталог {}
 Edit catalogs	Редагувати каталоги
 Edit directory {}	Змінити службу каталогів {}
@@ -199,6 +210,7 @@ Fluid power components	Компоненти гідропневматики
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Для облікового запису сервер зберігає ім’я користувача, роль, групи та пароль лише у вигляді хешу. Для облікового запису зі служби каталогів пароль перевіряє і групи повідомляє служба каталогів.
 Former	Формувальна машина
 Front view (2D)	Фронтальний вигляд (2D)
+Function templates: {}	Шаблони функцій: {}
 Funnel	Лійка
 Furnace	Піч
 Generator	Генератор
@@ -259,6 +271,7 @@ Logos	Логотипи
 Looks the users up; empty: users bind with their own name (below)	Шукає користувачів; порожньо: користувачі прив'язуються своїм ім'ям (нижче)
 Male insert	Вставка зі штирями
 Managers of a project give rights on it themselves (Permissions on the project).	Керівники проєкту самі надають права на нього (Дозволи проєкту).
+Manufacturer: {}	Виробник: {}
 Measurement system	Вимірювальна система
 Measuring connection points	Вимірювальні приєднання
 Measuring couplings	Вимірювальні муфти
@@ -285,6 +298,8 @@ New user	Новий користувач
 Newer version	Новіша версія
 Next	Далі
 Next circuit	Наступне коло
+No 2D front view: a plain rectangle is drawn	Немає 2D-фронтального вигляду: малюється простий прямокутник
+No 3D model: a box of the mounting dimensions is drawn	Немає 3D-моделі: малюється паралелепіпед за монтажними розмірами
 No devices found	Пристроїв не знайдено
 No ended sessions	Немає завершених сеансів
 No grants: the rights by manufacturer apply	Немає призначень: діють права за виробником
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Файли виробу (доку
 Part {} exists already	Виріб {} вже існує
 Part {} not found	Артикул {} не знайдено
 Partition	Розділювальна пластина
+Parts import failed: {}	Помилка імпорту виробів: {}
 Parts per catalog	Вироби за каталогами
 Parts per manufacturer	Вироби за виробниками
 Parts per product group	Вироби за групами продуктів
@@ -477,6 +493,7 @@ Single-phase motor	Однофазний двигун
 Single-stage filters	Одноступеневі фільтри
 Siphon	Сифон
 Size of the files	Розмір файлів
+Size: {} × {} × {} mm	Розмір: {} × {} × {} мм
 Solenoid valve	Електромагнітний клапан
 Someone saved this meanwhile. Check the values and save again.	Хтось тим часом зберіг це. Перевірте значення та збережіть знову.
 Sorter	Сортувальник
@@ -506,6 +523,7 @@ Terminators, filters	Кінцеві пристрої, фільтри
 Test	Перевірити
 Test accessories	Аксесуари для випробувань
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal пропонує лише пошук і читання виробів
+The EPLAN macro {} of the part is not in the file	Макросу EPLAN {} виробу немає у файлі
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-архів не є пакетом корпусу: у ньому немає специфікації (bill-of-material.csv)
 The access settings would leave nobody who manages users	З такими параметрами доступу ніхто не зможе керувати користувачами
 The access token is only needed for changes; it is not stored.	Токен доступу потрібен лише для змін; він не зберігається.
@@ -521,6 +539,7 @@ The file holds no access settings	Файл не містить параметр�
 The groups would leave nobody who manages users	Після зміни груп не залишиться нікого, хто керує користувачами
 The last administrator cannot lose the right to manage users	Останній адміністратор не може втратити право керувати користувачами
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Логотип компанії: PNG, JPEG, GIF, WebP або SVG, не більше 512 кБ
+The macro {} was not read completely: {}	Макрос {} прочитано не повністю: {}
 The password needs at least {} characters	Пароль має містити щонайменше {} символів
 The passwords do not match	Паролі не збігаються
 The project has no devices	У проєкті немає пристроїв
@@ -563,6 +582,7 @@ Transmitter	Вимірювальний перетворювач
 Transporter	Транспортер
 Undefined	Не визначено
 Under the part (base)	Під виробом (основа)
+Unknown format	Невідомий формат
 Uploading {} to Vault ({} %)…	Передавання {} у Vault ({} %)…
 Uploading {} to Vault…	Передавання {} у Vault…
 User account	Обліковий запис
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Обліковий запи
 Your account was created. An administrator has to approve it before you can sign in.	Обліковий запис створено. Адміністратор має схвалити його, перш ніж ви зможете увійти.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Ваш браузер зберігає вибрані вами мову та параметри сторінки, а поки ви виконали вхід - ключ вашого сеансу. Під час виходу ключ видаляється; очищення даних сайту в браузері видаляє все.
 Your rights	Ваші права
+ZIP package of an enclosure configurator	ZIP-пакет конфігуратора корпусів
 access denied – check the personal access token	доступ заборонено – перевірте персональний маркер доступу
 by file name	за назвою файлу
 changed, not saved	змінено, не збережено
@@ -623,6 +644,7 @@ unchanged if empty	без змін, якщо порожньо
 unexpected answer: {}	неочікувана відповідь: {}
 you	ви
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	У символах макросу EPLAN бракує підключень: {}
 {} has no checksum in SHA256SUMS	Для {} немає контрольної суми в SHA256SUMS
 {} parts in {} catalogs, revision {}	Виробів: {}, каталогів: {}, ревізія {}
 {} parts, {} catalogs, {}	Виробів: {}, каталогів: {}, {}

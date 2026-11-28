@@ -13,7 +13,7 @@ pub(super) enum Done {
     Model { name: String, model: Result<pe::Model, String> },
     /// Parts read from a parts file; `merge`: EPLAN data (EDZ, parts XML, enclosure
     /// package), merged into the parts already known.
-    Parts { list: Result<Vec<parts::Part>, String>, merge: bool },
+    Parts { list: Result<Vec<parts::Part>, String>, merge: bool, source: openecraft_edz::report::Source },
     /// The sheets of a floor plan for a level (its id).
     FloorPlan { level: u64, name: String, sheets: Result<Vec<openecraft_scan::Sheet>, String> },
 }
@@ -267,7 +267,7 @@ impl App {
                     };
                     self.notify(ctx, msg);
                 }
-                Ok(Done::Parts { list, merge }) => self.add_parts(ctx, list, merge),
+                Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
                     let msg = self.buildings_ui.floor.read(&mut self.session.prj, level, name, sheets);
                     self.notify(ctx, msg);
@@ -598,21 +598,30 @@ impl App {
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
-            let package = if openecraft_edz::package::is_zip(&bytes) {
-                openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
-            } else {
-                openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, &mappings)
-            };
+            let source = openecraft_edz::report::Source::read(&path, &bytes);
+            // A reader that stops on a file is a failed import its dialog reports.
+            let package = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                if openecraft_edz::package::is_zip(&bytes) {
+                    openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
+                } else {
+                    openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, &mappings)
+                }
+            }))
+            .unwrap_or_else(|panic| {
+                let text = panic.downcast_ref::<String>().cloned().or_else(|| panic.downcast_ref::<&str>().map(|s| s.to_string())).unwrap_or_default();
+                Err(format!("the reader stopped with an error: {text}"))
+            });
             let merge = openecraft_edz::is_edz(&bytes) || openecraft_edz::package::is_zip(&bytes) || parts::is_eplan_xml(&openecraft_edz::decode_text(&bytes));
-            Done::Parts { list: package.map(|package| package.parts), merge }
+            Done::Parts { list: package.map(|package| package.parts), merge, source }
         }));
     }
 
     /// Adds the parts read from a parts file to the database; EPLAN data (`merge`)
     /// merged into the parts of the database and of the shipped catalogs they are
-    /// ([`parts::merge`]).
-    fn add_parts(&mut self, ctx: &egui::Context, list: Result<Vec<parts::Part>, String>, merge: bool) {
-        match list {
+    /// ([`parts::merge`]). The dialog of the import tells what each part got.
+    pub(super) fn add_parts(&mut self, ctx: &egui::Context, list: Result<Vec<parts::Part>, String>, merge: bool, source: openecraft_edz::report::Source) {
+        use openecraft_edz::report::{PartFacts, Report};
+        match list.and_then(|list| if list.is_empty() { Err("the file contains no parts".to_string()) } else { Ok(list) }) {
             Ok(list) => {
                 let merged = if merge {
                     let shipped: Vec<parts::Part> = parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
@@ -621,19 +630,8 @@ impl App {
                     parts::merge::Merged { parts: list, ..Default::default() }
                 };
                 let list = merged.parts;
-                let n = list.len();
-                // One part by its number and description, more by their count and numbers.
-                let (text, detail) = match &list[..] {
-                    [p] => (tr_fmt!("Imported {} into the parts database", p.number), p.description.clone()),
-                    more => {
-                        let mut numbers: Vec<&str> = more.iter().take(5).map(|p| p.number.as_str()).collect();
-                        if more.len() > 5 {
-                            numbers.push("…");
-                        }
-                        (tr_fmt!("Imported {} parts into the database", n), numbers.join(", "))
-                    }
-                };
-                let detail = if merged.merged == 0 { detail } else { format!("{detail}\n{}", tr_fmt!("Merged with the parts already known: {}", merged.merged)) };
+                let front_views = openecraft_core::symlib::front_views();
+                let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
                 for p in list {
                     // A part the project has already takes what the import brings.
                     parts::refresh_in_project(&mut self.session.prj, &p);
@@ -642,9 +640,9 @@ impl App {
                 self.parts_db.sort();
                 parts::link_unassigned_plc_parts(&mut self.session.prj, &self.parts_db, None);
                 self.session.prj.refresh_rail_mounts();
-                self.notify_popup(ctx, Message { text, detail, level: crate::style::Level::Ok });
+                self.show_parts_import(ctx, Report { source, outcome: Ok(facts), merged: merged.merged });
             }
-            Err(e) => self.notify_popup(ctx, Message { text: tr_fmt!("Parts import failed: {}", e), detail: String::new(), level: crate::style::Level::Error }),
+            Err(e) => self.show_parts_import(ctx, Report::failed(source, e)),
         }
     }
 

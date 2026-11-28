@@ -10,6 +10,13 @@ use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
 use openecraft_ui::portal::{self, Browser, BrowserEvent};
 
+/// The data portal browser, with the front views of the EPLAN macros of its parts.
+fn browser() -> Browser {
+    let mut browser = Browser::new();
+    browser.front_view = Some(openecraft_core::symlib::front_views());
+    browser
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Source {
     Database,
@@ -97,7 +104,7 @@ impl Default for PartsUi {
             source: Source::Database,
             filter: PartFilter::default(),
             selected: None,
-            editor: EditorState::default(),
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
             select: None,
             sel_filter: PartFilter::default(),
             sel_matching: true,
@@ -105,7 +112,7 @@ impl Default for PartsUi {
             server: ServerClient::default(),
             show_server: false,
             show_portal: false,
-            portal: Browser::new(),
+            portal: browser(),
             model_target: None,
         }
     }
@@ -165,7 +172,7 @@ impl PartsUi {
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 if portal::kind_choice(ui, &mut self.server) {
-                    self.portal = Browser::new();
+                    self.portal = browser();
                 }
                 ui.label(tr("Server URL"));
                 ui.add(egui::TextEdit::singleline(&mut self.server.url).desired_width(280.0));
@@ -200,7 +207,7 @@ impl PartsUi {
         egui::Grid::new("server").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Server type"));
             if portal::kind_choice(ui, &mut self.server) {
-                self.portal = Browser::new();
+                self.portal = browser();
             }
             ui.end_row();
             ui.label(tr("Server URL"));

@@ -420,3 +420,24 @@ fn an_arc_passes_its_middle_point() {
     assert!(pts.iter().any(|q| q.dist(crate::geom::p(0.0, -8.0)) < 1e-3));
     assert!(pts[0].dist(crate::geom::p(8.0, 0.0)) < 1e-3 && pts[pts.len() - 1].dist(crate::geom::p(-8.0, 0.0)) < 1e-3);
 }
+
+#[test]
+fn an_arc_passes_a_middle_point_off_its_centre() {
+    // A quarter circle whose middle point lies at 25 degrees, not on an even division.
+    let pts = super::sym::import(
+        "(kicad_symbol_lib (symbol \"A\" (symbol \"A_0_1\" (arc (start 2.54 0) (mid 2.302022 1.07345) (end 0 2.54) (stroke (width 0)) (fill (type none))))))",
+        "",
+    )
+    .unwrap()[0]
+        .prims
+        .iter()
+        .find_map(|x| match x {
+            Prim::Poly { pts, .. } => Some(pts.clone()),
+            _ => None,
+        })
+        .unwrap();
+    assert!(pts.iter().all(|q| (q.len() - 8.0).abs() < 1e-3 && q.x > -1e-3 && q.y < 1e-3), "{pts:?}");
+    assert!(pts.iter().any(|q| q.dist(crate::geom::p(7.250_462, -3.380_946)) < 1e-3), "{pts:?}");
+    assert!(pts[0].dist(crate::geom::p(8.0, 0.0)) < 1e-3 && pts[pts.len() - 1].dist(crate::geom::p(0.0, -8.0)) < 1e-3);
+    assert!(pts.windows(2).all(|w| w[0].dist(w[1]) > 1e-3), "{pts:?}");
+}

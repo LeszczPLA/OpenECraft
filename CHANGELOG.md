@@ -22,6 +22,27 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   ([#277](https://github.com/nilres/OpenECraft/issues/277),
   [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
   [file format](docs/epr-format.md), [plugins](docs/plugins.md)).
+- **A dialog after every import of parts:** importing a parts file (CSV, JSON, BMEcat,
+  EPLAN XML, EDZ, the ZIP package of an enclosure configurator) ends in a dialog
+  instead of a box that disappears. It lists the parts and, for each of them, what it
+  got: function templates, connection points, drilling pattern, picture, 2D front
+  view, 3D model and the representations of its EPLAN macro, and what could not be
+  read (a 3D macro without a mesh, connections missing in the symbols of a macro, a
+  macro the file lacks). *Show in parts management* opens the part there. A failed
+  import says why, and *Report a bug…* opens the bug report filled in with what the
+  import knows about the file: its kind, the files of an archive, the versions of
+  its macros and the parts with their problems; the file itself is not sent
+  ([#280](https://github.com/nilres/OpenECraft/issues/280)).
+- **Part models from EDZ, STEP and SVG files:** an EDZ file whose 3D macro was written
+  by EPLAN 2.7 or 2.8 gave its part no 3D model; its mesh is read now. Where a part has
+  no 2D front view of its own, the *Graphics* tab, the connection points and the data
+  portal show the one of its EPLAN macro, as the panel layout draws it. STEP assemblies
+  written by SolidWorks place their parts where they belong (they were placed the
+  other way round and came out scattered). An SVG file imported as 2D front view is
+  read with the transforms of its elements and groups and with its Bézier curves, and
+  the view is the drawing instead of the page it lies on, so that a view exported from
+  FreeCAD's TechDraw fits the part
+  ([#280](https://github.com/nilres/OpenECraft/issues/280)).
 - **Share links:** *File › Copy share link* copies an address of the web editor that
   holds the whole project (`…#project=…`, compressed): whoever opens it sees the
   project in the browser, with nothing uploaded, as the part of an address after `#`

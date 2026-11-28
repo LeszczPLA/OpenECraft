@@ -224,6 +224,7 @@ up to {} mm²	enintään {} mm²
 {} parts found	{} osaa löytyi
 {} wires per connection point	{} johtoa liitäntäpistettä kohti
 {} × {} mm, {} elements	{} × {} mm, {} elementtiä
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} mm, {} elementtiä, osan EPLAN-makrosta
 {} × {} × {} mm	{} × {} × {} mm
 {} × {} × {} mm, {} triangles	{} × {} × {} mm, {} kolmiota
 {}, {} wires per connection point	{}, {} johtoa liitäntäpistettä kohti

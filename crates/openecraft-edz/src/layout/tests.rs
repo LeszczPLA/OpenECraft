@@ -29,6 +29,9 @@ fn meshes_are_read() {
     let m = mesh(SQUARE).unwrap();
     assert_eq!(m.vertices, [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0]]);
     assert_eq!(m.triangles, [[0, 1, 2], [0, 2, 3]]);
+    // The class is a number of the file: 33 in macros of EPLAN 2.7 and 2.8.
+    assert_eq!(mesh(&SQUARE.replacen("{20,", "{33,", 1)), Some(m.clone()));
+    assert!(mesh(&SQUARE.replacen("{20,2,", "{20,5,", 1)).is_none(), "another version");
     // Boxes of restricted areas and damaged streams are no meshes.
     assert!(mesh("#,1,1{21,5,16,1>{}{15,0,16,0,0,0}{10,0,16{3,0,16,0/0/-1.51,0,0,1,0}4,600,1.52}0}").is_none());
     assert!(mesh(&SQUARE.replace(",2,5,3,6,", ",2,5,9,6,")).is_none(), "vertex out of range");

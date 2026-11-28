@@ -218,6 +218,7 @@ up to {} mm²	до {} мм²
 {} parts found	Найдено изделий: {}
 {} wires per connection point	{} проводов на точку подключения
 {} × {} mm, {} elements	{} × {} мм, элементов: {}
+{} × {} mm, {} elements, from the EPLAN macro of the part	{} × {} мм, элементов: {}, из макроса EPLAN изделия
 {} × {} × {} mm	{} × {} × {} мм
 {} × {} × {} mm, {} triangles	{} × {} × {} мм, треугольников: {}
 {}, {} wires per connection point	{}, {} проводов на точку подключения

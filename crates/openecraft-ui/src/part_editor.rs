@@ -9,7 +9,7 @@ use crate::view_cube::{Action, ViewCube};
 use openecraft_parts::vec3::{cross, dot, norm, quarter_turn, sub, view_from, Orbit};
 use openecraft_parts::{
     default_connection_points, distinct_values, parse_mesh, parse_svg, natural_cmp, ConnectionPoint, Exit, FnKind, FunctionTemplate, Grouping,
-    Component, Cutout, Mesh3d, Model2d, MountingData, Part, PartFilter, PlacedCutout, Prim2d, RestrictedArea, Restriction, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
+    Component, Cutout, Mesh3d, Model2d, MountingData, Part, PartFilter, PlacedCutout, Prim2d, RestrictedArea, Restriction, Shared, TopGroup, ENCLOSURE_FACES, MOUNTING_KEYS, PRODUCT_GROUPS,
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
@@ -84,6 +84,16 @@ pub enum PartTab {
     Portal,
 }
 
+/// The 2D front view a part without one of its own is drawn with: the applications
+/// give the drawing of its EPLAN macro (`openecraft_core::symlib::SymbolCache::front_view`),
+/// as the panel layout draws it.
+pub type FrontView = Box<dyn Fn(&Part) -> Option<Shared<Model2d>>>;
+
+/// The 2D front view of a part: its own, else the one `front_view` finds.
+pub fn front_view_of(part: &Part, front_view: Option<&FrontView>) -> Option<Shared<Model2d>> {
+    part.model_2d.clone().or_else(|| front_view.and_then(|find| find(part)))
+}
+
 /// Editor settings kept between frames.
 pub struct EditorState {
     pub tab: PartTab,
@@ -91,11 +101,13 @@ pub struct EditorState {
     pub model_scale: f32,
     /// Connection point placed by clicking into the front view.
     pub point: Option<usize>,
+    /// Shown for parts without a 2D front view of their own.
+    pub front_view: Option<FrontView>,
 }
 
 impl Default for EditorState {
     fn default() -> Self {
-        EditorState { tab: PartTab::General, model_scale: 25.4, point: None }
+        EditorState { tab: PartTab::General, model_scale: 25.4, point: None, front_view: None }
     }
 }
 
@@ -776,8 +788,8 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
                 part.components.push(Component { number: n, quantity: 1.0 });
             }
         }
-        PartTab::Connections => connections_tab(ui, part, &mut state.point),
-        PartTab::Graphics => request = graphics_tab(ui, part, &mut state.model_scale),
+        PartTab::Connections => connections_tab(ui, part, &mut state.point, state.front_view.as_ref()),
+        PartTab::Graphics => request = graphics_tab(ui, part, &mut state.model_scale, state.front_view.as_ref()),
         PartTab::Portal => portal_tab(ui, part, all_numbers),
     });
     request
@@ -882,7 +894,7 @@ fn exit_title(exit: Exit) -> &'static str {
 }
 
 /// Where the wires are connected in the panel layout.
-fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usize>) {
+fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usize>, front_view: Option<&FrontView>) {
     ui.weak(tr("Where the wires are connected in the panel layout: the designation as in the function template, the position in the front view (x from the left, y from the top, z above the mounting surface) and the direction the wire leaves in. Parts without own connection points get them from the function template."));
     ui.add_space(4.0);
     let own = !part.connection_points.is_empty();
@@ -891,7 +903,8 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
     }
     let shown = if own { part.connection_points.clone() } else { default_connection_points(part) };
     ui.horizontal(|ui| {
-        let clicked = connection_preview(ui, part, &shown, if own { *selected } else { None }, vec2(240.0, 220.0));
+        let front = front_view_of(part, front_view);
+        let clicked = connection_preview(ui, part, front.as_deref(), &shown, if own { *selected } else { None }, vec2(240.0, 220.0));
         if let (Some([x, y]), Some(c)) = (clicked, selected.and_then(|i| part.connection_points.get_mut(i))) {
             c.pos[0] = x;
             c.pos[1] = y;
@@ -965,7 +978,7 @@ fn connections_tab(ui: &mut egui::Ui, part: &mut Part, selected: &mut Option<usi
 
 /// Front view of the part with its connection points. Returns the clicked position
 /// in part coordinates (mm, rounded to 0.5 mm).
-fn connection_preview(ui: &mut egui::Ui, part: &Part, points: &[ConnectionPoint], selected: Option<usize>, size: egui::Vec2) -> Option<[f32; 2]> {
+fn connection_preview(ui: &mut egui::Ui, part: &Part, front: Option<&Model2d>, points: &[ConnectionPoint], selected: Option<usize>, size: egui::Vec2) -> Option<[f32; 2]> {
     let (resp, painter) = ui.allocate_painter(size, Sense::click());
     let visuals = ui.visuals();
     painter.rect_filled(resp.rect, 4.0, visuals.extreme_bg_color);
@@ -978,7 +991,7 @@ fn connection_preview(ui: &mut egui::Ui, part: &Part, points: &[ConnectionPoint]
     let map = |q: [f32; 2]| origin + vec2(q[0], q[1]) * zoom;
     let ink = visuals.text_color();
     painter.rect_filled(egui::Rect::from_two_pos(map([0.0, 0.0]), map([w, h])), 0.0, visuals.widgets.inactive.bg_fill);
-    if let Some(m) = part.model_2d.as_ref().filter(|m| m.width > 0.0 && m.height > 0.0) {
+    if let Some(m) = front.filter(|m| m.width > 0.0 && m.height > 0.0) {
         // The front view is fitted to the mounting data, like in the panel layout.
         let (sx, sy) = (w / m.width, h / m.height);
         paint_model_2d(&painter, m, &|q| map([q[0] * sx, q[1] * sy]), zoom * sx.min(sy), Stroke::new(1.0, ink.gamma_multiply(0.6)));
@@ -1009,17 +1022,19 @@ fn connection_preview(ui: &mut egui::Ui, part: &Part, points: &[ConnectionPoint]
 }
 
 /// 2D front view and 3D model of a part.
-fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32) -> Option<ModelKind> {
+fn graphics_tab(ui: &mut egui::Ui, part: &mut Part, model_scale: &mut f32, front_view: Option<&FrontView>) -> Option<ModelKind> {
     let mut request = None;
     ui.weak(tr("The 2D front view is used in the panel front view and on mounting layout pages, the 3D model in the 3D panel view. Both are fitted to the mounting data (width × height × depth)."));
     ui.add_space(4.0);
     ui.label(RichText::new(tr("2D front view")).strong());
     ui.horizontal(|ui| {
-        model_2d_preview(ui, part.model_2d.as_deref(), vec2(180.0, 140.0));
+        let front = front_view_of(part, front_view);
+        model_2d_preview(ui, front.as_deref(), vec2(180.0, 140.0));
         ui.vertical(|ui| {
-            match &part.model_2d {
-                Some(m) => ui.label(tr_fmt!("{} × {} mm, {} elements", format!("{:.1}", m.width), format!("{:.1}", m.height), m.prims.len())),
-                None => ui.weak(tr("none – a plain rectangle is drawn")),
+            match (&part.model_2d, &front) {
+                (Some(m), _) => ui.label(tr_fmt!("{} × {} mm, {} elements", format!("{:.1}", m.width), format!("{:.1}", m.height), m.prims.len())),
+                (None, Some(m)) => ui.label(tr_fmt!("{} × {} mm, {} elements, from the EPLAN macro of the part", format!("{:.1}", m.width), format!("{:.1}", m.height), m.prims.len())),
+                (None, None) => ui.weak(tr("none – a plain rectangle is drawn")),
             };
             if ui.button(tr("Import SVG…")).clicked() {
                 request = Some(ModelKind::Front2d);

@@ -101,7 +101,7 @@ impl ManagerApp {
         ManagerApp {
             client,
             session: Session::default(),
-            editor: EditorState::default(),
+            editor: EditorState { front_view: Some(openecraft_core::symlib::front_views()), ..Default::default() },
             io: FileIo::default(),
             filter: PartFilter::default(),
             confirm: None,

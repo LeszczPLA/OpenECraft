@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = inte i schemat ännu
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	En baslinje lagrar hela projektet (sidor, apparater, artiklar, inställningar). När en revision frisläpps lagras en.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Ett kretskort konstruerat i KiCad som apparatbox med en anslutningspunkt för varje stift i dess kontaktdon, utifrån dess nätlista
+A bug report takes along what the import knows about the file; the file itself is not sent.	En felrapport tar med det som importen vet om filen; själva filen skickas inte.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelförskruvning för varje kabel som lämnar ett skåp och inte hittar någon ledig förskruvning som tar den
 A cable of the bus type for every connection without cable	En kabel av busstypen för varje anslutning utan kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	En kabel som lämnar ett skåp och inte hittar någon ledig förskruvning får en i sin storlek: i taket för en apparat i rummet, i botten för fältet eller ett skåp som hänger på väggen
@@ -1571,6 +1572,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Delvis sparat på projektservern (revision {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Delvis sparat: projektservern utelämnade ändringar. Din version av dem behålls nedan; de är inte sparade på servern.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Artiklar kan bara släppas på sidor som kan ändras; den här är frisläppt, låst eller genererad
+Parts import	Artikelimport
 Parts management	Artikelhantering
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Artiklar märkta för golvmontage (pumpar, tankar, kompressorer): välj en och klicka där den ska stå på rummets golv
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artiklar i produktgruppen PLC ger också beskrivningar (tekniska data: Inputs, Outputs, Slots, Bus, Ports).
@@ -1728,6 +1730,7 @@ Reading {}	Läser {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Verklig längd per millimeter på sidan, t.ex. 10 för en ritning i 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Verklig längd per millimeter på sidan: storlekarna på former visas i den, nya måttsättningar mäter i den
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Skåpsradens bakre vänstra hörn på golvet, som i 3D-vyn med alla kapslingar
+Reason: {}	Orsak: {}
 Recent projects	Senaste projekt
 Recently used	Senast använda
 Recommended height of manual actuators (10.1.2)	Rekommenderad höjd för manuella manöverdon (10.1.2)
@@ -2045,6 +2048,7 @@ Show connection point designations	Visa anslutningspunktsbeteckningar
 Show connectors	Visa kontaktdon
 Show device tag and cross references	Visa apparatbeteckning och korsreferenser
 Show in panel layout ({})	Visa i skåplayouten ({})
+Show in parts management	Visa i artikelhanteringen
 Show in schematic	Visa i schemat
 Show in the schematic	Visa i schemat
 Show on the pages	Visa på sidorna
@@ -2238,6 +2242,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet ritas bara när denna text med sina platshållare inte är tom, t.ex. raderna i en revisionstabell
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
+The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The horizontal wire	Den vågräta ledningen
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den senaste sparningen misslyckades: {}. Dina ändringar är inte sparade på projektservern; den automatiska sparningen försöker igen.
@@ -2654,6 +2660,7 @@ x y	x y
 {} corner points	{} hörnpunkter
 {} corners	{} hörn
 {} corners, {} m², {} m round	{} hörn, {} m², omkrets {} m
+{} could not be imported as parts.	{} kunde inte importeras som artiklar.
 {} could not be imported.	{} kunde inte importeras.
 {} details	{} detaljer
 {} device descriptions imported	{} enhetsbeskrivningar importerade
@@ -2736,6 +2743,7 @@ x y	x y
 {} parts added to the database	{} artiklar tillagda i databasen
 {} parts of the database updated – synchronize the project parts in parts management	{} artiklar i databasen uppdaterade – synkronisera projektartiklarna i artikelhanteringen
 {} parts of the network	{} delnät
+{} parts were not imported completely	{} artiklar importerades inte fullständigt
 {} pieces	{} st.
 {} pins used	{} stift använda
 {} placed as {}	{} placerad som {}

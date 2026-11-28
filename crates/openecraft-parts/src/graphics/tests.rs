@@ -133,3 +133,73 @@ fn svg_elements_units_and_paths() {
 fn number_lists() {
     assert_eq!(numbers("10,20 -5-6 1e2 .5.5"), vec![10.0, 20.0, -5.0, -6.0, 100.0, 0.5, 0.5]);
 }
+
+fn close_2d(a: [f32; 2], b: [f32; 2]) -> bool {
+    (a[0] - b[0]).abs() < 1e-3 && (a[1] - b[1]).abs() < 1e-3
+}
+
+#[test]
+fn svg_transforms_of_elements_and_groups_are_applied() {
+    let svg = r#"<svg width="100mm" height="50mm" viewBox="0 0 1000 500">
+ <g transform="translate(500,250)">
+  <g transform="scale(2)"><line x1="-50" y1="-25" x2="50" y2="25"/></g>
+  <rect x="-100" y="-50" width="200" height="100" transform="rotate(90)"/>
+ </g>
+ <circle cx="450" cy="200" r="50" transform="matrix(1,0,0,1,0,0)"/>
+</svg>"#;
+    let m = parse_svg(svg).unwrap();
+    // On the page the line runs from 40 / 20 to 60 / 30 mm, the turned rectangle from
+    // 45 / 15 to 55 / 35 and the circle from 40 / 15 to 50 / 25: the view is their extent.
+    assert!((m.width - 20.0).abs() < 1e-3 && (m.height - 20.0).abs() < 1e-3, "{} x {}", m.width, m.height);
+    let Prim2d::Line { a, b } = m.prims[0] else { panic!("{:?}", m.prims[0]) };
+    assert!(close_2d(a, [0.0, 5.0]) && close_2d(b, [20.0, 15.0]), "{a:?} {b:?}");
+    let Prim2d::Polyline { pts, closed: true, .. } = &m.prims[1] else { panic!("{:?}", m.prims[1]) };
+    for (got, want) in pts.iter().zip([[15.0, 0.0], [15.0, 20.0], [5.0, 20.0], [5.0, 0.0]]) {
+        assert!(close_2d(*got, want), "{pts:?}");
+    }
+    // The group of the line and the rectangle has ended.
+    assert_eq!(m.prims[2], Prim2d::Circle { c: [5.0, 5.0], r: 5.0, fill: false });
+    // A circle scaled unevenly is an ellipse.
+    let oval = parse_svg(r#"<svg viewBox="0 0 40 20"><circle cx="10" cy="10" r="10" transform="scale(2 1)"/></svg>"#).unwrap();
+    assert!(matches!(&oval.prims[0], Prim2d::Polyline { pts, closed: true, .. } if pts.len() == 24 && close_2d(pts[0], [40.0, 10.0])));
+    assert!((oval.width - 40.0).abs() < 1e-3 && (oval.height - 20.0).abs() < 1e-3);
+}
+
+#[test]
+fn svg_view_is_the_drawing_not_its_page() {
+    // As FreeCAD's TechDraw writes a view: in the middle of a sheet, the faces white
+    // without a stroke before the edges, paints and placement on the groups.
+    let svg = r##"<svg width="297mm" height="210mm" viewBox="0 0 2970 2100">
+ <defs><clipPath id="c"><rect x="0" y="0" width="2970" height="2100"/></clipPath></defs>
+ <g fill="none" stroke="black">
+  <g fill="#ffffff" stroke="none" transform="matrix(1,0,0,1,1485,1050)">
+   <path d="M-750,-550 L750,-550 L750,550 L-750,550 Z"/>
+  </g>
+  <g fill="none" stroke="#000000" transform="matrix(1,0,0,1,1485,1050)">
+   <path d="M-750,-550 L750,-550 L750,550 L-750,550 L-750,-550"/>
+  </g>
+  <rect x="1000" y="1000" width="100" height="100" style="stroke: none; fill: #FFF"/>
+ </g>
+</svg>"##;
+    let m = parse_svg(svg).unwrap();
+    assert_eq!((m.width, m.height), (150.0, 110.0));
+    assert_eq!(m.prims, [Prim2d::Polyline { pts: vec![[0.0, 0.0], [150.0, 0.0], [150.0, 110.0], [0.0, 110.0], [0.0, 0.0]], closed: false, fill: false }]);
+    // White with an outline is an outline; another fill stays one without a stroke.
+    let fills = parse_svg(r##"<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff" stroke="black"/><g stroke="none" fill="red"><circle cx="5" cy="5" r="2"/></g></svg>"##).unwrap();
+    assert_eq!(fills.prims, [Prim2d::Rect { min: [0.0, 0.0], max: [10.0, 10.0], fill: false }, Prim2d::Circle { c: [5.0, 5.0], r: 2.0, fill: true }]);
+    // Nothing visible is no drawing.
+    assert!(parse_svg(r#"<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="none" stroke="none"/></svg>"#).is_err());
+}
+
+#[test]
+fn svg_curves_are_drawn_with_short_lines() {
+    let cubic = &path_polylines("M 0 0 C 0 10 10 10 10 0")[0].0;
+    assert_eq!(cubic.len(), 1 + CURVE_STEPS);
+    assert!(close_2d(cubic[CURVE_STEPS / 2], [5.0, 7.5]) && close_2d(cubic[CURVE_STEPS], [10.0, 0.0]), "{cubic:?}");
+    // A smooth curve mirrors the control point before it: 10 / -10 here.
+    let smooth = &path_polylines("M 0 0 c 0 10 10 10 10 0 s 10 -10 10 0")[0].0;
+    assert!(close_2d(smooth[CURVE_STEPS + CURVE_STEPS / 2], [15.0, -7.5]) && close_2d(smooth[2 * CURVE_STEPS], [20.0, 0.0]), "{smooth:?}");
+    let quadratic = &path_polylines("M 0 0 Q 5 10 10 0 T 20 0 L 30 0")[0].0;
+    assert_eq!(quadratic.len(), 2 + 2 * CURVE_STEPS);
+    assert!(close_2d(quadratic[CURVE_STEPS / 2], [5.0, 5.0]) && close_2d(quadratic[CURVE_STEPS + CURVE_STEPS / 2], [15.0, -5.0]), "{quadratic:?}");
+}
