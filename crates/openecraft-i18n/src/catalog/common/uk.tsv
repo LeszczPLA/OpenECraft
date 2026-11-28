@@ -403,6 +403,8 @@ PCT loop overview	Огляд контурів КВПіА
 PELV	ЗННН
 PL	PL
 PLC	ПЛК
+PLC address {} used on several cards: {}	Адресу ПЛК {} використано на кількох платах: {}
+PLC address {} used {} times on card {}	Адресу ПЛК {} використано {} разів на платі {}
 PLC card	Плата ПЛК
 PV array	Фотоелектричне поле
 PVC (70 °C)	ПВХ (70 °C)

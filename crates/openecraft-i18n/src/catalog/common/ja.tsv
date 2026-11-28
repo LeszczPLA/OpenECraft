@@ -400,6 +400,8 @@ PCT loop overview	計装ループ概要
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	PLC アドレス {} が複数のカードで使用されています: {}
+PLC address {} used {} times on card {}	PLC アドレス {0} がカード {2} で {1} 回使用されています
 PLC card	PLC カード
 PV array	PVアレイ
 PVC (70 °C)	PVC (70 °C)

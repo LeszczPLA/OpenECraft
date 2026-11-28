@@ -1104,7 +1104,6 @@ PE	PE
 PE terminal	Svorka PE
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartách: {}
 PLC analog input	Analogový vstup PLC
 PLC analog output	Analogový výstup PLC
 PLC assignment list	Seznam přiřazení PLC

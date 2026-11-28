@@ -1104,7 +1104,6 @@ PE	PE
 PE terminal	PE-sorkapocs
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	A(z) {} PLC-cím több kártyán is használatban van: {}
 PLC analog input	PLC analóg bemenet
 PLC analog output	PLC analóg kimenet
 PLC assignment list	PLC-hozzárendelési lista

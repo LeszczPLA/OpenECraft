@@ -34,12 +34,13 @@ fn repeating_a_card_uses_each_channel_then_starts_a_new_device() {
     let db = parts::PartsDb { parts: vec![part.clone(), other.clone()] };
     let mut prj = Project::new_default();
     let mut tags = Vec::new();
-    for (article, i) in (0..9).map(|i| (&part, i % 8)).chain(std::iter::once((&other, 0))) {
+    for (k, (article, i)) in (0..9).map(|i| (&part, i % 8)).chain(std::iter::once((&other, 0))).enumerate() {
         let (key, physical) = part_symbol(&mut prj, article, None).unwrap();
         let def = prj.symbol(key).unwrap();
         let ctx = ops::PlaceCtx { plc_article: Some(article.number.clone()), ..Default::default() };
         let inst = ops::new_symbol(&mut prj, 0, &ctx, &def, p(40., 40.), 0, false);
-        assert_eq!(inst.label, format!("I0.{i}"));
+        // A new card starts after the bytes of the cards before it.
+        assert_eq!(inst.label, format!("I{}.{i}", k.saturating_sub(7)));
         assert_eq!(def.plc_channel.as_ref().unwrap().signal_terminal(), Some(pins[i]));
         assert_eq!(physical, ["GND", pins[i]]);
         parts::assign_placed_part(&mut prj, &db, key, &inst.tag, &article.number);
@@ -56,7 +57,7 @@ fn repeating_a_card_uses_each_channel_then_starts_a_new_device() {
         let key = loose.next_picker_symbol(&vs[0].symbol.key).unwrap();
         let def = loose.symbol(key).unwrap();
         let s = ops::new_symbol(&mut loose, 0, &Default::default(), &def, p(40., 40.), 0, false);
-        assert_eq!(s.label, format!("I0.{}", i % 8));
+        assert_eq!(s.label, format!("I{}.{}", i / 8, i % 8));
         loose.pages[0].symbols.push(s);
     }
     assert_ne!(loose.pages[0].symbols[0].tag, loose.pages[0].symbols[8].tag);

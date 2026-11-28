@@ -1104,7 +1104,6 @@ PE	PE
 PE terminal	Zacisk PE
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	Adres PLC {} użyty na kilku kartach: {}
 PLC analog input	Wejście analogowe PLC
 PLC analog output	Wyjście analogowe PLC
 PLC assignment list	Lista przyporządkowań PLC

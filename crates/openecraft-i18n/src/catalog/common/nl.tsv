@@ -403,6 +403,8 @@ PCT loop overview	Overzicht PCT-lussen
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebruikt: {}
+PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)

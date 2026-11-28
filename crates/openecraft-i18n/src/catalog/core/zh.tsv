@@ -1076,7 +1076,6 @@ PE	PE
 PE terminal	PE 端子
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	PLC 地址 {} 用于多个卡件：{}
 PLC analog input	PLC 模拟量输入
 PLC analog output	PLC 模拟量输出
 PLC assignment list	PLC 分配列表

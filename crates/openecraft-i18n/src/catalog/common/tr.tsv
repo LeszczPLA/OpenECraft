@@ -403,6 +403,8 @@ PCT loop overview	PCT döngüsü genel bakışı
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kullanılıyor: {}
+PLC address {} used {} times on card {}	PLC adresi {0}, {2} kartında {1} kez kullanılıyor
 PLC card	PLC kartı
 PV array	PV dizisi
 PVC (70 °C)	PVC (70 °C)

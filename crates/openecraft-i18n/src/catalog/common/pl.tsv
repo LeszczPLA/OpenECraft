@@ -403,6 +403,8 @@ PCT loop overview	Przegląd pętli AKPiA
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	Adres PLC {} użyty na kilku kartach: {}
+PLC address {} used {} times on card {}	Adres PLC {} użyty {} razy na karcie {}
 PLC card	Karta PLC
 PV array	Instalacja PV
 PVC (70 °C)	PVC (70 °C)

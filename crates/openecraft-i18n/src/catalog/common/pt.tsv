@@ -403,6 +403,8 @@ PCT loop overview	Visão geral das malhas de instrumentação
 PELV	PELV
 PL	PL
 PLC	CLP
+PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários cartões: {}
+PLC address {} used {} times on card {}	Endereço de CLP {} usado {} vezes no cartão {}
 PLC card	Cartão de CLP
 PV array	Sistema fotovoltaico
 PVC (70 °C)	PVC (70 °C)
