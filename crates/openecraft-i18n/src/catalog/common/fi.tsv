@@ -422,7 +422,6 @@ Part number already exists	Osanumero on jo olemassa
 Part {}	Osa {}
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Osien tuonti epäonnistui: {}
 Passed	Hyväksytty
 Password	Salasana
 Phase sequence	Vaihejärjestys
@@ -460,6 +459,7 @@ Previous page	Edellinen sivu
 Price	Hinta
 Price unit	Hintayksikkö
 Privacy	Tietosuoja
+Problems	Ongelmat
 Process engineering	Prosessitekniikka
 Product group	Tuoteryhmä
 Product subgroup	Tuotealaryhmä

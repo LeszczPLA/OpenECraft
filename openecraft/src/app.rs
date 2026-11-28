@@ -36,6 +36,7 @@ mod backstage;
 mod cables_ui;
 mod cable_rename;
 mod bug_report_ui;
+mod parts_import_ui;
 mod check_ui;
 mod command_search;
 mod commands_ui;
@@ -314,6 +315,10 @@ pub struct App {
     bug_report: openecraft_ui::bug_report::Report,
     /// Report a bug was chosen: the form opens when the frame's windows are drawn.
     bug_report_wanted: bool,
+    /// What the report is about, when a dialog opened it: filled in for the user.
+    bug_report_about: Option<openecraft_edz::report::Issue>,
+    /// The dialog of the last import of parts.
+    parts_import: Option<parts_import_ui::PartsImport>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
     structure_ui: structure_ui::StructureUi,
@@ -405,9 +410,6 @@ pub struct App {
     /// Section whose properties are shown.
     section_props: Option<u64>,
     message: Option<(Message, f64)>,
-    /// A result the user waits for (an import), shown in a box until clicked or for a
-    /// few seconds, and the time it came.
-    popup: Option<(Message, f64)>,
     /// The messages of this session (status bar › messages).
     messages: Vec<Message>,
     title: String,
@@ -628,6 +630,8 @@ impl App {
             rename_cable: None,
             bug_report: Default::default(),
             bug_report_wanted: false,
+            bug_report_about: None,
+            parts_import: None,
             work_area: String::new(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
@@ -696,7 +700,6 @@ impl App {
             section_props: None,
             message: None,
             messages: Vec::new(),
-            popup: None,
             title: String::new(),
             shown_lang: openecraft_i18n::lang(),
             remote,
@@ -876,13 +879,6 @@ impl App {
     /// A failure told in a plain sentence, the technical `detail` on hover.
     fn notify_failure(&mut self, ctx: &egui::Context, msg: impl Into<String>, detail: impl Into<String>) {
         self.post(ctx, Message { text: msg.into(), detail: detail.into(), level: crate::style::Level::Error });
-    }
-
-    /// A result the user waits for (an import): a message, also shown in a box at the
-    /// bottom right until clicked or for a few seconds.
-    fn notify_popup(&mut self, ctx: &egui::Context, msg: Message) {
-        self.post(ctx, msg.clone());
-        self.popup = Some((msg, ctx.input(|i| i.time)));
     }
 
     fn post(&mut self, ctx: &egui::Context, msg: Message) {
@@ -1170,7 +1166,6 @@ impl App {
         self.panel_ui.status.clear();
         self.vault.status.clear();
         self.message = None;
-        self.popup = None;
     }
 
     /// Clears the flag that asks for `pane` (the pane was closed).

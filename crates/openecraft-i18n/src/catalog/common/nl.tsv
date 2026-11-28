@@ -422,7 +422,6 @@ Part number already exists	Artikelnummer bestaat al
 Part {}	Artikel {}
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Artikelen importeren mislukt: {}
 Passed	Goedgekeurd
 Password	Wachtwoord
 Phase sequence	Fasevolgorde
@@ -460,6 +459,7 @@ Previous page	Vorige pagina
 Price	Prijs
 Price unit	Prijseenheid
 Privacy	Privacy
+Problems	Problemen
 Process engineering	Procestechniek
 Product group	Productgroep
 Product subgroup	Productsubgroep

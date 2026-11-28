@@ -5,6 +5,17 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - unreleased
 
+- **A dialog after every import of parts:** importing a parts file (CSV, JSON, BMEcat,
+  EPLAN XML, EDZ, the ZIP package of an enclosure configurator) ends in a dialog
+  instead of a box that disappears. It lists the parts and, for each of them, what it
+  got: function templates, connection points, drilling pattern, picture, 2D front
+  view, 3D model and the representations of its EPLAN macro, and what could not be
+  read (a 3D macro without a mesh, connections missing in the symbols of a macro, a
+  macro the file lacks). *Show in parts management* opens the part there. A failed
+  import says why, and *Report a bug…* opens the bug report filled in with what the
+  import knows about the file: its kind, the files of an archive, the versions of
+  its macros and the parts with their problems; the file itself is not sent
+  ([#280](https://github.com/nilres/OpenECraft/issues/280)).
 - **Part models from EDZ, STEP and SVG files:** an EDZ file whose 3D macro was written
   by EPLAN 2.7 or 2.8 gave its part no 3D model; its mesh is read now. Where a part has
   no 2D front view of its own, the *Graphics* tab, the connection points and the data

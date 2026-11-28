@@ -422,7 +422,6 @@ Part number already exists	Parça numarası zaten var
 Part {}	Parça {}
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
 Passed	Geçti
 Password	Parola
 Phase sequence	Faz sırası
@@ -460,6 +459,7 @@ Previous page	Önceki sayfa
 Price	Fiyat
 Price unit	Fiyat birimi
 Privacy	Gizlilik
+Problems	Sorunlar
 Process engineering	Proses mühendisliği
 Product group	Ürün grubu
 Product subgroup	Ürün alt grubu

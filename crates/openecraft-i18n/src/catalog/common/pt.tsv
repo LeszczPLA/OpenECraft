@@ -422,7 +422,6 @@ Part number already exists	O número da peça já existe
 Part {}	Peça {}
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Falha na importação de peças: {}
 Passed	Aprovado
 Password	Senha
 Phase sequence	Sequência de fases
@@ -460,6 +459,7 @@ Previous page	Página anterior
 Price	Preço
 Price unit	Unidade de preço
 Privacy	Privacidade
+Problems	Problemas
 Process engineering	Engenharia de processos
 Product group	Grupo de produtos
 Product subgroup	Subgrupo de produtos

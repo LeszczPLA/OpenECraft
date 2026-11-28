@@ -422,7 +422,6 @@ Part number already exists	Номер виробу вже існує
 Part {}	Виріб {}
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Помилка імпорту виробів: {}
 Passed	Пройдено
 Password	Пароль
 Phase sequence	Чергування фаз
@@ -460,6 +459,7 @@ Previous page	Попередня сторінка
 Price	Ціна
 Price unit	Одиниця ціни
 Privacy	Конфіденційність
+Problems	Проблеми
 Process engineering	Технологія процесів
 Product group	Група продуктів
 Product subgroup	Підгрупа продуктів

@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = még nincs a kapcsolási rajzon
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Az alapállapot a teljes projektet tárolja (oldalak, készülékek, alkatrészek, beállítások). Egy revízió kiadása létrehoz egyet.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
+A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Tömszelence minden kábelhez, amely kilép egy szekrényből, és nem talál őt fogadó szabad tömszelencét
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
@@ -1566,6 +1567,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Részben mentve a projektszerverre ({}. revízió)
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Részben mentve: a projektszerver kihagyott módosításokat. Az Ön változata lent megmarad; ezek nincsenek mentve a szerverre.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Alkatrészt csak módosítható oldalra lehet ejteni; ez az oldal kiadott, zárolt vagy generált
+Parts import	Alkatrészimportálás
 Parts management	Alkatrészkezelés
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Padlóra szerelésre jelölt alkatrészek (szivattyúk, tartályok, kompresszorok): válasszon egyet, majd kattintson a helyére a helyiség padlóján
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	A PLC termékcsoport alkatrészei is adnak leírást (műszaki adatok: Inputs, Outputs, Slots, Bus, Ports).
@@ -1722,6 +1724,7 @@ Reading {}	{} beolvasása
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Valós hossz az oldal milliméterenként, pl. 10 egy 1:10 léptékű rajznál
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Valós hossz az oldal milliméterenként: ebben jelennek meg az alakzatok méretei, és ebben mérnek az új méretezések
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	A szekrénysor hátsó bal sarka a padlón, mint az összes szekrényt mutató 3D-nézetben
+Reason: {}	Ok: {}
 Recent projects	Legutóbbi projektek
 Recently used	Legutóbb használt
 Recommended height of manual actuators (10.1.2)	Kézi kezelőelemek ajánlott magassága (10.1.2)
@@ -2039,6 +2042,7 @@ Show connection point designations	Csatlakozásmegnevezések megjelenítése
 Show connectors	Csatlakozók megjelenítése
 Show device tag and cross references	Készülékazonosító és kereszthivatkozások megjelenítése
 Show in panel layout ({})	Megjelenítés a szekrényelrendezésben ({})
+Show in parts management	Megjelenítés az alkatrészkezelésben
 Show in schematic	Megjelenítés a kapcsolási rajzon
 Show in the schematic	Megjelenítés a kapcsolási rajzon
 Show on the pages	Megjelenítés az oldalakon
@@ -2233,6 +2237,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Az elem csak akkor jelenik meg, ha ez a szöveg a helyőrzőivel nem üres, pl. egy revíziós táblázat sorai
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	A megjelenített szekrény vagy helyiség (a neve) és a nézete: egy oldal, az alaprajz vagy a 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	A szekrény bal oldalával a kiválasztott szekrény jobb oldalához áll; a vezetékek kábelátvezetéseken át futnak közöttük
+The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
 The horizontal wire	A vízszintes vezeték
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} sarokpont
 {} corners	{} sarok
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
+{} could not be imported as parts.	A(z) {} fájlt nem sikerült alkatrészként importálni.
 {} details	{} részlet
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
@@ -2730,6 +2737,7 @@ x y	x y
 {} parts added to the database	{} alkatrész hozzáadva az adatbázishoz
 {} parts of the database updated – synchronize the project parts in parts management	Az adatbázis {} alkatrésze frissítve – szinkronizálja a projektalkatrészeket az alkatrészkezelésben
 {} parts of the network	{} részhálózat
+{} parts were not imported completely	{} alkatrész nem lett teljesen importálva
 {} pieces	{} db
 {} pins used	{} érintkezőtű foglalt
 {} placed as {}	{} elhelyezve: {}

@@ -197,3 +197,26 @@ fn environment_names_app_version_and_language() {
     assert!(text.starts_with("- OpenECraft 9.9.9\n- System: "));
     assert!(text.contains(&format!("- Language: {}\n", openecraft_i18n::lang().code())));
 }
+
+#[test]
+fn a_report_about_something_is_filled_in_and_keeps_what_was_written() {
+    let ctx = egui::Context::default();
+    let mut report = Report::default();
+    let _ = run(&ctx, Default::default(), |ui| report.begin_about(ui.ctx(), "- details".into(), "Import failed", "Importing `a.edz` failed", "1. Import"));
+    assert!(report.capturing());
+    let draft = report.draft.as_ref().unwrap();
+    assert_eq!((draft.title.as_str(), draft.what.as_str(), draft.steps.as_str(), draft.expected.as_str()), ("Import failed", "Importing `a.edz` failed", "1. Import", ""));
+    assert_eq!(draft.issue_title(), "Import failed");
+    assert!(draft.issue_body().contains("## What happened\nImporting `a.edz` failed\n\n## Steps to reproduce\n1. Import\n"));
+
+    // About something else while a report is written: the answers stay, the details
+    // are the new ones and the empty answers are filled in.
+    let draft = report.draft.as_mut().unwrap();
+    draft.what = "It also crashed".into();
+    draft.steps = "  ".into();
+    draft.expected = "No crash".into();
+    let _ = run(&ctx, Default::default(), |ui| report.begin_about(ui.ctx(), "- other details".into(), "Other", "Other failed", "1. Other"));
+    let draft = report.draft.as_ref().unwrap();
+    assert_eq!((draft.title.as_str(), draft.what.as_str(), draft.steps.as_str(), draft.expected.as_str()), ("Import failed", "It also crashed", "1. Other", "No crash"));
+    assert_eq!(draft.details, "- other details");
+}

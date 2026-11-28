@@ -49,7 +49,7 @@ fn is_zip_edz(bytes: &[u8]) -> bool {
 pub const MAX_UNPACKED: u64 = 1 << 30;
 
 /// The files of the archive: path (with `/`) and content.
-fn unpack(bytes: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
+pub(crate) fn unpack(bytes: &[u8]) -> Result<Vec<(String, Vec<u8>)>, String> {
     unpack_with_limit(bytes, MAX_UNPACKED)
 }
 
@@ -92,7 +92,7 @@ pub fn text(data: &[u8]) -> String {
     }
 }
 
-fn file_name(path: &str) -> &str {
+pub(crate) fn file_name(path: &str) -> &str {
     path.rsplit(['/', '\\']).next().unwrap_or(path)
 }
 

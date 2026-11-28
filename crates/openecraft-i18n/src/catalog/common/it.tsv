@@ -422,7 +422,6 @@ Part number already exists	Il codice articolo esiste già
 Part {}	Articolo {}
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
-Parts import failed: {}	Importazione articoli non riuscita: {}
 Passed	Superato
 Password	Password
 Phase sequence	Senso ciclico delle fasi
@@ -460,6 +459,7 @@ Previous page	Pagina precedente
 Price	Prezzo
 Price unit	Unità di prezzo
 Privacy	Privacy
+Problems	Problemi
 Process engineering	Ingegneria di processo
 Product group	Gruppo prodotti
 Product subgroup	Sottogruppo prodotti

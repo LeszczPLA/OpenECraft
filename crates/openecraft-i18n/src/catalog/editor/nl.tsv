@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = nog niet in het schema
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Een baseline slaat het hele project op (pagina's, apparaten, artikelen, instellingen). Bij het vrijgeven van een revisie wordt er een opgeslagen.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Een in KiCad ontworpen printplaat als apparaatbox met een aansluitpunt voor elke pen van de connectoren, op basis van de netlijst
+A bug report takes along what the import knows about the file; the file itself is not sent.	Een foutmelding neemt mee wat de import over het bestand weet; het bestand zelf wordt niet verzonden.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Een kabelwartel voor elke kabel die een kast verlaat en geen vrije wartel vindt die hem opneemt
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
@@ -1566,6 +1567,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Gedeeltelijk opgeslagen op de projectserver (revisie {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Gedeeltelijk opgeslagen: de projectserver heeft wijzigingen overgeslagen. Uw versie ervan wordt hieronder bewaard; ze zijn niet op de server opgeslagen.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Artikelen kunnen alleen op wijzigbare pagina's worden neergezet; deze is vrijgegeven, vergrendeld of gegenereerd
+Parts import	Artikelen importeren
 Parts management	Artikelbeheer
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Artikelen gemarkeerd voor vloermontage (pompen, tanks, compressoren): kies er een en klik waar het op de vloer van de ruimte staat
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artikelen van de productgroep PLC leveren ook beschrijvingen (technische gegevens: Inputs, Outputs, Slots, Bus, Ports).
@@ -1722,6 +1724,7 @@ Reading {}	{} lezen
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Werkelijke lengte per millimeter op de pagina, bijv. 10 voor een tekening op 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Werkelijke lengte per millimeter op de pagina: de afmetingen van vormen worden erin getoond, nieuwe maatvoeringen meten erin
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Linkerachterhoek van de kastrij op de vloer, zoals in de 3D-weergave met alle behuizingen
+Reason: {}	Reden: {}
 Recent projects	Recente projecten
 Recently used	Recent gebruikt
 Recommended height of manual actuators (10.1.2)	Aanbevolen hoogte van handbedieningselementen (10.1.2)
@@ -2039,6 +2042,7 @@ Show connection point designations	Aansluitbenamingen weergeven
 Show connectors	Connectoren weergeven
 Show device tag and cross references	Apparaataanduiding en kruisverwijzingen weergeven
 Show in panel layout ({})	Weergeven in kastlay-out ({})
+Show in parts management	In artikelbeheer tonen
 Show in schematic	Weergeven in het schema
 Show in the schematic	Weergeven in het schema
 Show on the pages	Weergeven op de pagina's
@@ -2233,6 +2237,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Het element wordt alleen getekend als deze tekst met zijn plaatshouders niet leeg is, bijv. de rijen van een revisietabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
+The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The horizontal wire	De horizontale draad
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	De laatste opslag is mislukt: {}. Uw wijzigingen zijn niet op de projectserver opgeslagen; de automatische opslag probeert het opnieuw.
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} hoekpunten
 {} corners	{} hoeken
 {} corners, {} m², {} m round	{} hoeken, {} m², {} m omtrek
+{} could not be imported as parts.	{} kon niet als artikelen worden geïmporteerd.
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten
@@ -2730,6 +2737,7 @@ x y	x y
 {} parts added to the database	{} artikelen aan de database toegevoegd
 {} parts of the database updated – synchronize the project parts in parts management	{} artikelen van de database bijgewerkt – synchroniseer de projectartikelen in het artikelbeheer
 {} parts of the network	{} deelnetten
+{} parts were not imported completely	{} artikelen zijn niet volledig geïmporteerd
 {} pieces	{} stuks
 {} pins used	{} pennen gebruikt
 {} placed as {}	{} geplaatst als {}

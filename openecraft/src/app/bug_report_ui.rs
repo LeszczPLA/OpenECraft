@@ -117,8 +117,14 @@ impl App {
     /// open: what was written is only dropped by Close.
     pub(super) fn bug_report_window(&mut self, ctx: &egui::Context) {
         if std::mem::take(&mut self.bug_report_wanted) {
-            let details = self.bug_report_details(ctx);
-            self.bug_report.begin(ctx, details);
+            let mut details = self.bug_report_details(ctx);
+            match self.bug_report_about.take() {
+                Some(issue) => {
+                    details.push_str(&issue.details);
+                    self.bug_report.begin_about(ctx, details, &issue.title, &issue.what, &issue.steps);
+                }
+                None => self.bug_report.begin(ctx, details),
+            }
         }
         self.bug_report.poll(ctx);
         if self.bug_report.draft.is_none() || self.bug_report.capturing() {

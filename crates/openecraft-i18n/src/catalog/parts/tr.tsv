@@ -1,6 +1,9 @@
 # English<TAB>Türkçe – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(önceki adı: {})
 19-inch module technology	19 inç modül teknolojisi
+2D front view from the EPLAN macro: {} elements	EPLAN makrosundan 2D ön görünüm: {} öğe
+2D front view: {} elements	2D ön görünüm: {} öğe
+3D model: {} triangles, {} × {} × {} mm	3D model: {} üçgen, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Katalog kimliği boş olamaz veya boşluk içeremez
 A directory id must not be empty or contain blanks or ':'	Dizin hizmeti kimliği boş olamaz, boşluk veya ':' içeremez
 A grant needs a user or a group	Bir yetki atamasının bir kullanıcıya veya gruba ihtiyacı vardır
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Kullanıcı adı boş olamaz vey
 Accept any certificate (test installations only)	Her sertifikayı kabul et (yalnızca test kurulumları)
 Access rights	Erişim hakları
 Access settings saved	Erişim ayarları kaydedildi
+Accessories: {}	Aksesuarlar: {}
 Accumulator blocks	Akümülatör blokları
 Accumulators	Akümülatörler
 Actuators, general	Aktüatörler, genel
@@ -81,10 +85,12 @@ Choose logo…	Logo seç…
 Circuit breaker	Minyatür devre kesici
 Closed	Kapatıldı
 Complete power units	Komple güç üniteleri
+Components: {}	Bileşenler: {}
 Compressed air filters	Basınçlı hava filtreleri
 Compressors	Kompresörler
 Condensate drain	Kondensat tahliyesi
 Connect to a parts server	Bir parça sunucusuna bağlan
+Connection points: {}	Bağlantı noktaları: {}
 Connection splicer / line connector	Hat dağıtıcı / hat bağlayıcı
 Contact block	Kontak bloğu
 Contact insert	Kontak ucu
@@ -139,11 +145,16 @@ Display device	Gösterge cihazı
 Document holder	Doküman cebi
 Door handle	Kapı kolu
 Drawings box	Çizim kutusu
+Drilling pattern: {} holes	Delik şablonu: {} delik
 Dryer	Kurutucu
 Dummy plate	Kör flanş
 Duplex switch filters	Çift değiştirmeli filtreler
 Duration	Süre
+EDZ archive (7-Zip)	EDZ arşivi (7-Zip)
+EDZ archive (ZIP)	EDZ arşivi (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN makrosu: {} gösterim, bunların {} tanesi şema için
+EPLAN parts XML	EPLAN parça XML'i
 Edit catalog {}	{} kataloğunu düzenle
 Edit catalogs	Katalogları düzenle
 Edit directory {}	{} dizin hizmetini düzenle
@@ -199,6 +210,7 @@ Fluid power components	Akışkan gücü bileşenleri
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Bir kullanıcı hesabı için sunucu kullanıcı adını, rolü, grupları ve yalnızca karma (hash) olarak parolayı saklar. Bir dizin hizmetinin hesabında parolayı dizin hizmeti denetler ve grupları o bildirir.
 Former	Şekillendirici
 Front view (2D)	Ön görünüm (2D)
+Function templates: {}	Fonksiyon şablonları: {}
 Funnel	Huni
 Furnace	Fırın
 Generator	Jeneratör
@@ -259,6 +271,7 @@ Logos	Logolar
 Looks the users up; empty: users bind with their own name (below)	Kullanıcıları arar; boş: kullanıcılar kendi adlarıyla bağlanır (aşağıda)
 Male insert	Erkek uç
 Managers of a project give rights on it themselves (Permissions on the project).	Bir projenin yöneticileri, proje üzerindeki hakları kendileri verir (Projenin izinleri).
+Manufacturer: {}	Üretici: {}
 Measurement system	Ölçüm sistemi
 Measuring connection points	Ölçüm bağlantı noktaları
 Measuring couplings	Ölçüm kaplinleri
@@ -285,6 +298,8 @@ New user	Yeni kullanıcı
 Newer version	Daha yeni sürüm
 Next	İleri
 Next circuit	Sonraki devre
+No 2D front view: a plain rectangle is drawn	2D ön görünüm yok: basit bir dikdörtgen çizilir
+No 3D model: a box of the mounting dimensions is drawn	3D model yok: montaj boyutlarında bir kutu çizilir
 No devices found	Cihaz bulunamadı
 No ended sessions	Sona eren oturum yok
 No grants: the rights by manufacturer apply	Yetki ataması yok: üreticiye göre haklar geçerlidir
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Parça dosyaları (belgeler, gör
 Part {} exists already	{} parçası zaten var
 Part {} not found	{} parçası bulunamadı
 Partition	Ayırma plakası
+Parts import failed: {}	Parça içe aktarma başarısız oldu: {}
 Parts per catalog	Kataloğa göre parçalar
 Parts per manufacturer	Üreticiye göre parçalar
 Parts per product group	Ürün grubuna göre parçalar
@@ -477,6 +493,7 @@ Single-phase motor	Tek fazlı motor
 Single-stage filters	Tek kademeli filtreler
 Siphon	Sifon
 Size of the files	Dosyaların boyutu
+Size: {} × {} × {} mm	Boyut: {} × {} × {} mm
 Solenoid valve	Solenoid valf
 Someone saved this meanwhile. Check the values and save again.	Biri bu arada bunu kaydetti. Değerleri kontrol edip yeniden kaydedin.
 Sorter	Ayıklayıcı
@@ -506,6 +523,7 @@ Terminators, filters	Sonlandırıcılar, filtreler
 Test	Test et
 Test accessories	Test aksesuarları
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal yalnızca parça arama ve okuma sunar
+The EPLAN macro {} of the part is not in the file	Parçanın {} EPLAN makrosu dosyada yok
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP arşivi bir pano paketi değil: malzeme listesi içermiyor (bill-of-material.csv)
 The access settings would leave nobody who manages users	Bu erişim ayarlarıyla kullanıcıları yönetebilecek kimse kalmaz
 The access token is only needed for changes; it is not stored.	Erişim belirteci yalnızca değişiklikler için gereklidir; saklanmaz.
@@ -521,6 +539,7 @@ The file holds no access settings	Dosya erişim ayarı içermiyor
 The groups would leave nobody who manages users	Gruplar, kullanıcıları yöneten kimseyi bırakmaz
 The last administrator cannot lose the right to manage users	Son yönetici, kullanıcıları yönetme hakkını kaybedemez
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Şirketin logosu: PNG, JPEG, GIF, WebP veya SVG, en fazla 512 kB
+The macro {} was not read completely: {}	{} makrosu tam olarak okunamadı: {}
 The password needs at least {} characters	Parola en az {} karakter olmalıdır
 The passwords do not match	Parolalar eşleşmiyor
 The project has no devices	Projede cihaz yok
@@ -563,6 +582,7 @@ Transmitter	Transmiter
 Transporter	Taşıyıcı
 Undefined	Tanımsız
 Under the part (base)	Parçanın altında (taban)
+Unknown format	Bilinmeyen biçim
 Uploading {} to Vault ({} %)…	{} Vault'a yükleniyor ({} %)…
 Uploading {} to Vault…	{} Vault'a yükleniyor…
 User account	Kullanıcı hesabı
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Hesabınız bir yöneticini
 Your account was created. An administrator has to approve it before you can sign in.	Hesabınız oluşturuldu. Oturum açabilmeniz için bir yöneticinin onaylaması gerekir.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Tarayıcınız seçtiğiniz dili ve sayfa ayarlarını, oturumunuz açık olduğu sürece de oturumunuzun anahtarını tutar. Oturumu kapatmak anahtarı kaldırır; tarayıcının site verilerini temizlemek bunların tümünü kaldırır.
 Your rights	Haklarınız
+ZIP package of an enclosure configurator	Bir pano yapılandırıcısının ZIP paketi
 access denied – check the personal access token	erişim reddedildi – kişisel erişim belirtecini kontrol edin
 by file name	dosya adına göre
 changed, not saved	değiştirildi, kaydedilmedi
@@ -623,6 +644,7 @@ unchanged if empty	boşsa değişmez
 unexpected answer: {}	beklenmeyen yanıt: {}
 you	siz
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN makrosunun {} bağlantısı sembollerinde eksik
 {} has no checksum in SHA256SUMS	{} için SHA256SUMS içinde sağlama toplamı yok
 {} parts in {} catalogs, revision {}	{} katalogda {} parça, revizyon {}
 {} parts, {} catalogs, {}	{} parça, {} katalog, {}

@@ -1,6 +1,9 @@
 # English<TAB>简体中文 – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	（由 {} 重命名）
 19-inch module technology	19 英寸模块技术
+2D front view from the EPLAN macro: {} elements	来自 EPLAN 宏的 2D 正视图：{} 个元素
+2D front view: {} elements	2D 正视图：{} 个元素
+3D model: {} triangles, {} × {} × {} mm	3D 模型：{} 个三角形，{} × {} × {} mm
 A catalog id must not be empty or contain blanks	目录标识不能为空，也不能包含空格
 A directory id must not be empty or contain blanks or ':'	目录服务 ID 不能为空，也不能包含空格或“:”
 A grant needs a user or a group	授权需要用户或组
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	用户名不能为空，也不�
 Accept any certificate (test installations only)	接受任何证书（仅限测试安装）
 Access rights	访问权限
 Access settings saved	访问设置已保存
+Accessories: {}	附件：{}
 Accumulator blocks	蓄能器块
 Accumulators	蓄能器
 Actuators, general	执行器，通用
@@ -80,10 +84,12 @@ Choose logo…	选择标志…
 Circuit breaker	断路器
 Closed	已关闭
 Complete power units	成套动力单元
+Components: {}	构件：{}
 Compressed air filters	压缩空气过滤器
 Compressors	压缩机
 Condensate drain	疏水阀
 Connect to a parts server	连接到部件服务器
+Connection points: {}	连接点：{}
 Connection splicer / line connector	线路分接器 / 线路连接器
 Contact block	触点元件
 Contact insert	触点插芯
@@ -138,11 +144,16 @@ Display device	显示设备
 Document holder	文件夹
 Door handle	门把手
 Drawings box	图纸盒
+Drilling pattern: {} holes	钻孔图：{} 个孔
 Dryer	干燥机
 Dummy plate	盲板
 Duplex switch filters	双筒切换过滤器
 Duration	持续时间
+EDZ archive (7-Zip)	EDZ 存档 (7-Zip)
+EDZ archive (ZIP)	EDZ 存档 (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN 宏：{} 种表示，其中 {} 种用于原理图
+EPLAN parts XML	EPLAN 部件 XML
 Edit catalog {}	编辑目录 {}
 Edit catalogs	编辑目录
 Edit directory {}	编辑目录服务 {}
@@ -198,6 +209,7 @@ Fluid power components	流体动力组件
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	对于用户帐户，服务器存储用户名、角色和组，密码仅以散列形式存储。对于目录服务的帐户，由目录服务检查密码并给出组。
 Former	成型机
 Front view (2D)	正视图 (2D)
+Function templates: {}	功能模板：{}
 Funnel	漏斗
 Furnace	炉
 Generator	发电机
@@ -258,6 +270,7 @@ Logos	标志
 Looks the users up; empty: users bind with their own name (below)	用于查找用户；为空：用户以自己的名称认证（见下方）
 Male insert	公头插芯
 Managers of a project give rights on it themselves (Permissions on the project).	项目经理自行授予其项目的权限（项目的权限）。
+Manufacturer: {}	制造商：{}
 Measurement system	测量系统
 Measuring connection points	测量接口
 Measuring couplings	测压接头
@@ -284,6 +297,8 @@ New user	新建用户
 Newer version	有更新版本
 Next	下一页
 Next circuit	下一个回路
+No 2D front view: a plain rectangle is drawn	无 2D 正视图：绘制一个简单矩形
+No 3D model: a box of the mounting dimensions is drawn	无 3D 模型：绘制一个安装尺寸的长方体
 No devices found	未找到设备
 No ended sessions	没有已结束的会话
 No grants: the rights by manufacturer apply	没有授权：按制造商的权限生效
@@ -341,6 +356,7 @@ Part files (documents, images, models, macros)	部件文件（文档、图像、
 Part {} exists already	部件 {} 已存在
 Part {} not found	未找到部件 {}
 Partition	隔板
+Parts import failed: {}	部件导入失败：{}
 Parts per catalog	按目录统计部件
 Parts per manufacturer	按制造商统计部件
 Parts per product group	按产品组统计部件
@@ -476,6 +492,7 @@ Single-phase motor	单相电机
 Single-stage filters	单级过滤器
 Siphon	虹吸管
 Size of the files	文件大小
+Size: {} × {} × {} mm	尺寸：{} × {} × {} mm
 Solenoid valve	电磁阀
 Someone saved this meanwhile. Check the values and save again.	其他人在此期间保存了此内容。请检查数值后重新保存。
 Sorter	分选机
@@ -505,6 +522,7 @@ Terminators, filters	终端器、滤波器
 Test	测试
 Test accessories	测试附件
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal 仅支持搜索和读取部件
+The EPLAN macro {} of the part is not in the file	部件的 EPLAN 宏 {} 不在文件中
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 压缩包不是机柜包：其中没有物料清单（bill-of-material.csv）
 The access settings would leave nobody who manages users	这些访问设置将导致没有人可以管理用户
 The access token is only needed for changes; it is not stored.	访问令牌仅在更改时需要；不会被存储。
@@ -520,6 +538,7 @@ The file holds no access settings	该文件不包含访问设置
 The groups would leave nobody who manages users	这些组将不再留下任何管理用户的人
 The last administrator cannot lose the right to manage users	最后一个管理员不能失去管理用户的权限
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	公司的标志：PNG、JPEG、GIF、WebP 或 SVG，最大 512 kB
+The macro {} was not read completely: {}	宏 {} 未完整读取：{}
 The password needs at least {} characters	密码至少需要 {} 个字符
 The passwords do not match	两次输入的密码不一致
 The project has no devices	该项目没有设备
@@ -561,6 +580,7 @@ Transmission paths	传输路径
 Transmitter	变送器
 Transporter	运输机
 Undefined	未定义
+Unknown format	未知格式
 Uploading {} to Vault ({} %)…	正在将 {} 上传到 Vault ({} %)…
 Uploading {} to Vault…	正在将 {} 上传到 Vault…
 User account	用户帐户
@@ -601,6 +621,7 @@ Your account awaits the approval of an administrator	您的帐户正在等待管
 Your account was created. An administrator has to approve it before you can sign in.	您的帐户已创建。管理员批准后您才能登录。
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	您的浏览器会保存您选择的语言和页面设置，并在您登录期间保存会话的密钥。注销会删除该密钥；清除浏览器的网站数据会删除所有这些内容。
 Your rights	您的权限
+ZIP package of an enclosure configurator	机柜配置器的 ZIP 包
 access denied – check the personal access token	访问被拒绝 – 请检查个人访问令牌
 by file name	按文件名
 changed, not saved	已更改，未保存
@@ -621,6 +642,7 @@ unchanged if empty	留空则不更改
 unexpected answer: {}	意外的响应：{}
 you	您
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN 宏的 {} 个连接在其符号中缺失
 {} has no checksum in SHA256SUMS	SHA256SUMS 中没有 {} 的校验和
 {} parts in {} catalogs, revision {}	{1} 个目录中共 {0} 个部件，修订 {2}
 {} parts, {} catalogs, {}	{} 个部件，{} 个目录，{}

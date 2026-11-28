@@ -446,7 +446,6 @@ Part number already exists	Artikelnummer existiert bereits	Le numéro d'article 
 Part {}	Artikel {}	Article {}	Artículo {}
 Parts	Artikel	Articles	Artículos
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
-Parts import failed: {}	Artikelimport fehlgeschlagen: {}	Échec de l'import des articles : {}	Error al importar artículos: {}
 Passed	Bestanden	Conforme	Aprobado
 Password	Passwort	Mot de passe	Contraseña
 Phase sequence	Drehfeld	Ordre des phases	Secuencia de fases
@@ -485,6 +484,7 @@ Previous page	Vorherige Seite	Page précédente	Página anterior
 Price	Preis	Prix	Precio
 Price unit	Preiseinheit	Unité de prix	Unidad de precio
 Privacy	Datenschutz	Confidentialité	Privacidad
+Problems	Probleme	Problèmes	Problemas
 Process engineering	Verfahrenstechnik	Génie des procédés	Ingeniería de procesos
 Product group	Produktgruppe	Groupe de produits	Grupo de productos
 Product subgroup	Produktuntergruppe	Sous-groupe de produits	Subgrupo de productos

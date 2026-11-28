@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = endnu ikke i diagrammet
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	En baseline gemmer hele projektet (sider, enheder, artikler, indstillinger). Når en revision frigives, gemmes en.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Et printkort designet i KiCad som enhedsboks med et tilslutningspunkt for hvert ben på dets stik, ud fra dets netliste
+A bug report takes along what the import knows about the file; the file itself is not sent.	En fejlrapport tager det med, som importen ved om filen; selve filen sendes ikke.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	En kabelforskruning til hvert kabel, der forlader et skab og ikke finder nogen ledig forskruning, der tager det
 A cable of the bus type for every connection without cable	Et kabel af bustypen til hver forbindelse uden kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Et kabel, der forlader et skab og ikke finder nogen ledig forskruning, får en i sin størrelse: i taget for en enhed i rummet, i bunden for feltet eller et skab, der hænger på væggen
@@ -1566,6 +1567,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Delvist gemt på projektserveren (revision {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Delvist gemt: projektserveren udelod ændringer. Din version af dem opbevares nedenfor; de er ikke gemt på serveren.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Artikler kan kun slippes på sider, der kan ændres; denne er frigivet, låst eller genereret
+Parts import	Artikelimport
 Parts management	Artikelstyring
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Artikler markeret til gulvmontage (pumper, tanke, kompressorer): vælg en, og klik, hvor den skal stå på rummets gulv
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artikler i produktgruppen PLC leverer også beskrivelser (tekniske data: Inputs, Outputs, Slots, Bus, Ports).
@@ -1722,6 +1724,7 @@ Reading {}	Læser {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Faktisk længde pr. millimeter på siden, f.eks. 10 for en tegning i 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Faktisk længde pr. millimeter på siden: størrelserne af figurer vises i den, nye målsætninger måler i den
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Sammenbygningens bageste venstre hjørne på gulvet, som i 3D-visningen med alle kapslinger
+Reason: {}	Årsag: {}
 Recent projects	Seneste projekter
 Recently used	Senest brugt
 Recommended height of manual actuators (10.1.2)	Anbefalet højde for manuelle betjeningselementer (10.1.2)
@@ -2039,6 +2042,7 @@ Show connection point designations	Vis tilslutningsbetegnelser
 Show connectors	Vis stik
 Show device tag and cross references	Vis enhedsmærkning og krydsreferencer
 Show in panel layout ({})	Vis i tavlelayoutet ({})
+Show in parts management	Vis i artikelstyringen
 Show in schematic	Vis i diagrammet
 Show in the schematic	Vis i diagrammet
 Show on the pages	Vis på siderne
@@ -2233,6 +2237,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet tegnes kun, når denne tekst med sine pladsholdere ikke er tom, f.eks. rækkerne i en revisionstabel
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Det viste skab eller rum (dets navn) og visningen: en side, plantegningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin venstre side mod den valgtes højre side; ledninger føres mellem dem gennem kabelgennemføringer
+The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
 The horizontal wire	Den vandrette ledning
 The items are selected and moved together	Elementerne markeres og flyttes samlet
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Den seneste lagring mislykkedes: {}. Dine ændringer er ikke gemt på projektserveren; den automatiske lagring prøver igen.
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} hjørnepunkter
 {} corners	{} hjørner
 {} corners, {} m², {} m round	{} hjørner, {} m², omkreds {} m
+{} could not be imported as parts.	{} kunne ikke importeres som artikler.
 {} details	{} detaljer
 {} device descriptions imported	{} enhedsbeskrivelser importeret
 {} devices	{} enheder
@@ -2730,6 +2737,7 @@ x y	x y
 {} parts added to the database	{} artikler tilføjet til databasen
 {} parts of the database updated – synchronize the project parts in parts management	{} artikler i databasen er opdateret – synkronisér projektartiklerne i artikelstyringen
 {} parts of the network	{} dele af nettet
+{} parts were not imported completely	{} artikler blev ikke importeret fuldstændigt
 {} pieces	{} stk.
 {} pins used	{} ben i brug
 {} placed as {}	{} placeret som {}

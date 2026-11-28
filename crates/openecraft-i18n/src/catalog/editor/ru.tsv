@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = пока нет на схеме
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Базовая версия хранит весь проект (листы, устройства, изделия, настройки). При выпуске ревизии она создаётся автоматически.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, разработанная в KiCad, как блок устройства с точкой подключения для каждого контакта её разъёмов, по её списку цепей
+A bug report takes along what the import knows about the file; the file itself is not sent.	Сообщение об ошибке содержит то, что импорт знает о файле; сам файл не отправляется.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Кабельный ввод для каждого кабеля, который выходит из шкафа и не находит свободного подходящего ввода
 A cable of the bus type for every connection without cable	Кабель шинного типа для каждого соединения без кабеля
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, выходящий из шкафа и не находящий свободного ввода, получает ввод своего размера: в крыше для устройства в помещении, в днище для поля или шкафа, висящего на стене
@@ -1565,6 +1566,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Частично сохранено на сервере проектов (ревизия {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Сохранено частично: сервер проектов пропустил часть изменений. Ваша версия хранится ниже; на сервере они не сохранены.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Изделия можно перетаскивать только на изменяемые страницы; эта выпущена, заблокирована или сгенерирована
+Parts import	Импорт изделий
 Parts management	Управление изделиями
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Изделия с отметкой напольного монтажа (насосы, баки, компрессоры): выберите одно, затем щёлкните место на полу помещения
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Изделия группы продуктов ПЛК также дают описания (технические данные: Inputs, Outputs, Slots, Bus, Ports).
@@ -1721,6 +1723,7 @@ Reading {}	Чтение {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Реальная длина на миллиметр листа, например 10 для чертежа 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Реальная длина на миллиметр листа: в ней показываются размеры фигур и измеряют новые размерные линии
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Задний левый угол ряда корпусов на полу, как в 3D-виде со всеми корпусами
+Reason: {}	Причина: {}
 Recent projects	Последние проекты
 Recently used	Недавно использованные
 Recommended height of manual actuators (10.1.2)	Рекомендуемая высота органов ручного управления (10.1.2)
@@ -2038,6 +2041,7 @@ Show connection point designations	Показывать обозначения �
 Show connectors	Показывать разъёмы
 Show device tag and cross references	Показывать обозначение устройства и перекрёстные ссылки
 Show in panel layout ({})	Показать в компоновке шкафа ({})
+Show in parts management	Показать в управлении изделиями
 Show in schematic	Показать на схеме
 Show in the schematic	Показать на схеме
 Show on the pages	Показывать на листах
@@ -2232,6 +2236,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Элемент рисуется, только если этот текст с заполнителями не пуст, например строки таблицы изменений
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показанный шкаф или помещение (его имя) и его вид: сторона, план или 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Шкаф стоит левой стороной к правой стороне выбранного; провода проходят между ними через кабельные проходы
+The file could not be imported as parts.	Не удалось импортировать файл как изделия.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The horizontal wire	Горизонтальный провод
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Последнее сохранение не удалось: {}. Ваши изменения не сохранены на сервере проектов; автоматическое сохранение повторит попытку.
@@ -2648,6 +2654,7 @@ x y	x y
 {} corner points	Угловых точек: {}
 {} corners	Углов: {}
 {} corners, {} m², {} m round	{} углов, {} м², периметр {} м
+{} could not be imported as parts.	Не удалось импортировать {} как изделия.
 {} details	{} – подробности
 {} device descriptions imported	Импортировано описаний устройств: {}
 {} devices	Устройства: {}
@@ -2729,6 +2736,7 @@ x y	x y
 {} parts added to the database	Добавлено изделий в базу данных: {}
 {} parts of the database updated – synchronize the project parts in parts management	Обновлено изделий базы данных: {} – синхронизируйте изделия проекта в управлении изделиями
 {} parts of the network	Частей сети: {}
+{} parts were not imported completely	Изделий импортировано не полностью: {}
 {} pieces	{} шт.
 {} pins used	Занято контактов: {}
 {} placed as {}	{} размещено как {}

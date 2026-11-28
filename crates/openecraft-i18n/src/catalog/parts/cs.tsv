@@ -1,6 +1,9 @@
 # English<TAB>Čeština – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(přejmenováno z {})
 19-inch module technology	19palcová modulová technika
+2D front view from the EPLAN macro: {} elements	2D čelní pohled z makra EPLAN: prvky: {}
+2D front view: {} elements	2D čelní pohled: prvky: {}
+3D model: {} triangles, {} × {} × {} mm	3D model: trojúhelníky: {}, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Identifikátor katalogu nesmí být prázdný ani obsahovat mezery
 A directory id must not be empty or contain blanks or ':'	Id adresářové služby nesmí být prázdné ani obsahovat mezery nebo ':'
 A grant needs a user or a group	Přidělení potřebuje uživatele nebo skupinu
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Uživatelské jméno nesmí být
 Accept any certificate (test installations only)	Přijmout jakýkoli certifikát (jen testovací instalace)
 Access rights	Přístupová práva
 Access settings saved	Nastavení přístupu uloženo
+Accessories: {}	Příslušenství: {}
 Accumulator blocks	Bloky akumulátorů
 Accumulators	Akumulátory
 Actuators, general	Akční členy, obecně
@@ -81,10 +85,12 @@ Choose logo…	Vybrat logo…
 Circuit breaker	Jistič
 Closed	Zavřena
 Complete power units	Kompletní agregáty
+Components: {}	Komponenty: {}
 Compressed air filters	Filtry stlačeného vzduchu
 Compressors	Kompresory
 Condensate drain	Odvaděč kondenzátu
 Connect to a parts server	Připojit k serveru artiklů
+Connection points: {}	Přípojné body: {}
 Connection splicer / line connector	Rozbočovač / spojka vedení
 Contact block	Kontaktní prvek
 Contact insert	Kontaktní vložka
@@ -139,11 +145,16 @@ Display device	Zobrazovací přístroj
 Document holder	Kapsa na dokumentaci
 Door handle	Klika dveří
 Drawings box	Kapsa na výkresy
+Drilling pattern: {} holes	Vrtací schéma: otvory: {}
 Dryer	Sušárna
 Dummy plate	Zaslepovací deska
 Duplex switch filters	Zdvojené přepínatelné filtry
 Duration	Doba trvání
+EDZ archive (7-Zip)	Archiv EDZ (7-Zip)
+EDZ archive (ZIP)	Archiv EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: zobrazení: {}, z toho pro schéma: {}
+EPLAN parts XML	XML artiklů EPLAN
 Edit catalog {}	Upravit katalog {}
 Edit catalogs	Upravovat katalogy
 Edit directory {}	Upravit adresářovou službu {}
@@ -199,6 +210,7 @@ Fluid power components	Komponenty tekutinové techniky
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	U uživatelského účtu server ukládá uživatelské jméno, roli, skupiny a heslo pouze jako hash. U účtu z adresářové služby ověřuje heslo a uvádí skupiny adresářová služba.
 Former	Tvarovací stroj
 Front view (2D)	Čelní pohled (2D)
+Function templates: {}	Šablony funkcí: {}
 Funnel	Násypka
 Furnace	Pec
 Generator	Generátor
@@ -259,6 +271,7 @@ Logos	Loga
 Looks the users up; empty: users bind with their own name (below)	Vyhledává uživatele; prázdné: uživatelé se vážou vlastním jménem (níže)
 Male insert	Kolíková vložka
 Managers of a project give rights on it themselves (Permissions on the project).	Vedoucí projektu sami udělují práva na svůj projekt (Oprávnění projektu).
+Manufacturer: {}	Výrobce: {}
 Measurement system	Měřicí zařízení
 Measuring connection points	Měřicí přípojky
 Measuring couplings	Měřicí spojky
@@ -285,6 +298,8 @@ New user	Nový uživatel
 Newer version	Novější verze
 Next	Další
 Next circuit	Další obvod
+No 2D front view: a plain rectangle is drawn	Žádný 2D čelní pohled: vykreslí se prostý obdélník
+No 3D model: a box of the mounting dimensions is drawn	Žádný 3D model: vykreslí se kvádr s montážními rozměry
 No devices found	Nebyly nalezeny žádné přístroje
 No ended sessions	Žádné ukončené relace
 No grants: the rights by manufacturer apply	Žádná přidělení: platí práva podle výrobce
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Soubory artiklů (dokumenty, obr�
 Part {} exists already	Artikl {} již existuje
 Part {} not found	Artikl {} nenalezen
 Partition	Přepážka
+Parts import failed: {}	Import artiklů se nezdařil: {}
 Parts per catalog	Artikly podle katalogu
 Parts per manufacturer	Artikly podle výrobce
 Parts per product group	Artikly podle skupiny produktů
@@ -477,6 +493,7 @@ Single-phase motor	Jednofázový motor
 Single-stage filters	Jednoduché filtry
 Siphon	Sifon
 Size of the files	Velikost souborů
+Size: {} × {} × {} mm	Rozměry: {} × {} × {} mm
 Solenoid valve	Elektromagnetický ventil
 Someone saved this meanwhile. Check the values and save again.	Někdo to mezitím uložil. Zkontrolujte hodnoty a uložte znovu.
 Sorter	Třídič
@@ -506,6 +523,7 @@ Terminators, filters	Zakončení, filtry
 Test	Otestovat
 Test accessories	Zkušební příslušenství
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal nabízí pouze vyhledávání a čtení artiklů
+The EPLAN macro {} of the part is not in the file	Makro EPLAN {} artiklu není v souboru
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Archiv ZIP není balíček skříně: neobsahuje kusovník (bill-of-material.csv)
 The access settings would leave nobody who manages users	S tímto nastavením přístupu by nikdo nemohl spravovat uživatele
 The access token is only needed for changes; it is not stored.	Přístupový token je potřeba jen pro změny; neukládá se.
@@ -521,6 +539,7 @@ The file holds no access settings	Soubor neobsahuje nastavení přístupu
 The groups would leave nobody who manages users	Skupiny by nenechaly nikoho, kdo spravuje uživatele
 The last administrator cannot lose the right to manage users	Poslední správce nemůže přijít o právo spravovat uživatele
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP nebo SVG, nejvýše 512 kB
+The macro {} was not read completely: {}	Makro {} nebylo načteno celé: {}
 The password needs at least {} characters	Heslo musí mít alespoň {} znaků
 The passwords do not match	Hesla se neshodují
 The project has no devices	Projekt nemá žádné přístroje
@@ -563,6 +582,7 @@ Transmitter	Převodník
 Transporter	Transportér
 Undefined	Nedefinováno
 Under the part (base)	Pod dílem (základna)
+Unknown format	Neznámý formát
 Uploading {} to Vault ({} %)…	Nahrávání {} do Vault ({} %)…
 Uploading {} to Vault…	Nahrávání {} do Vault…
 User account	Uživatelský účet
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Váš účet čeká na schv
 Your account was created. An administrator has to approve it before you can sign in.	Váš účet byl vytvořen. Než se budete moci přihlásit, musí jej schválit správce.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Váš prohlížeč uchovává jazyk a nastavení stránky, které jste zvolili, a po dobu vašeho přihlášení také klíč vaší relace. Odhlášením se klíč odstraní; vymazáním dat webu v prohlížeči se odstraní vše.
 Your rights	Vaše práva
+ZIP package of an enclosure configurator	Balíček ZIP konfigurátoru skříní
 access denied – check the personal access token	přístup odepřen – zkontrolujte osobní přístupový token
 by file name	podle názvu souboru
 changed, not saved	změněno, neuloženo
@@ -623,6 +644,7 @@ unchanged if empty	beze změny, pokud je prázdné
 unexpected answer: {}	neočekávaná odpověď: {}
 you	vy
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	V symbolech makra EPLAN chybí přípoje: {}
 {} has no checksum in SHA256SUMS	{} nemá kontrolní součet v SHA256SUMS
 {} parts in {} catalogs, revision {}	Artikly: {}, katalogy: {}, revize {}
 {} parts, {} catalogs, {}	Artikly: {}, katalogy: {}, {}

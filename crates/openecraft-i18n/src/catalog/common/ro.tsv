@@ -422,7 +422,6 @@ Part number already exists	Numărul de articol există deja
 Part {}	Articolul {}
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)
-Parts import failed: {}	Importul articolelor nu a reușit: {}
 Passed	Admis
 Password	Parolă
 Phase sequence	Succesiunea fazelor
@@ -460,6 +459,7 @@ Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
 Privacy	Confidențialitate
+Problems	Probleme
 Process engineering	Inginerie de proces
 Product group	Grupă de produse
 Product subgroup	Subgrupă de produse

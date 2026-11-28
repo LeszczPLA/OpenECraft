@@ -46,6 +46,7 @@
 ? = not in the schematic yet	? = zatím není ve schématu
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Základní verze uchovává celý projekt (stránky, přístroje, artikly, nastavení). Uvolnění revize jednu vytvoří.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Deska navržená v KiCadu jako box zařízení s připojovacím bodem pro každý pin jejích konektorů, podle jejího seznamu sítí
+A bug report takes along what the import knows about the file; the file itself is not sent.	Hlášení chyby obsahuje to, co import o souboru ví; samotný soubor se neodesílá.
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	Kabelová vývodka pro každý kabel, který opouští skříň a nenajde volnou vývodku, která jej pojme
 A cable of the bus type for every connection without cable	Kabel typu sběrnice pro každé spojení bez kabelu
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kabel, který opouští skříň a nenajde volnou vývodku, dostane vývodku své velikosti: ve stropě pro přístroj v místnosti, ve dně pro pole nebo skříň zavěšenou na stěně
@@ -1566,6 +1567,7 @@ Partly saved (revision {}). Not saved, locked or changed by another user: {}. Yo
 Partly saved to the project server (revision {})	Částečně uloženo na projektový server (revize {})
 Partly saved: the project server left changes out. Your version of them is kept below; they are not saved on the server.	Uloženo částečně: projektový server některé změny vynechal. Vaše verze je uchována níže; na serveru uloženy nejsou.
 Parts can only be dropped onto pages that can be changed; this one is released, locked or generated	Artikly lze pustit jen na stránky, které lze měnit; tato je uvolněná, zamčená nebo generovaná
+Parts import	Import artiklů
 Parts management	Správa artiklů
 Parts marked for floor mounting (pumps, tanks, compressors): choose one, then click where it stands on the floor of the room	Artikly označené pro montáž na podlahu (čerpadla, nádrže, kompresory): zvolte jeden a klikněte, kde stojí na podlaze místnosti
 Parts of the product group PLC give descriptions as well (technical data: Inputs, Outputs, Slots, Bus, Ports).	Artikly skupiny produktů PLC poskytují také popisy (technické údaje: Inputs, Outputs, Slots, Bus, Ports).
@@ -1722,6 +1724,7 @@ Reading {}	Čtení {}
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Skutečná délka na milimetr stránky, např. 10 pro výkres 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Skutečná délka na milimetr stránky: v ní se zobrazují velikosti tvarů a měří nové kóty
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	Zadní levý roh řady skříní na podlaze, jako ve 3D zobrazení se všemi skříněmi
+Reason: {}	Důvod: {}
 Recent projects	Poslední projekty
 Recently used	Naposledy použité
 Recommended height of manual actuators (10.1.2)	Doporučená výška ručních ovládacích prvků (10.1.2)
@@ -2039,6 +2042,7 @@ Show connection point designations	Zobrazit označení přípojných bodů
 Show connectors	Zobrazit konektory
 Show device tag and cross references	Zobrazit označení přístroje a křížové odkazy
 Show in panel layout ({})	Zobrazit v rozvržení rozváděče ({})
+Show in parts management	Zobrazit ve správě artiklů
 Show in schematic	Zobrazit ve schématu
 Show in the schematic	Zobrazit ve schématu
 Show on the pages	Zobrazit na stránkách
@@ -2233,6 +2237,8 @@ The door seen from the inside (mirrored): cable ducts and the wiring behind the 
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Prvek se kreslí jen tehdy, když tento text se zástupnými symboly není prázdný, např. řádky tabulky revizí
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
+The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
+The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The horizontal wire	Vodorovný vodič
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Poslední uložení se nezdařilo: {}. Vaše změny nejsou uloženy na projektovém serveru; automatické ukládání to zkusí znovu.
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	Rohové body: {}
 {} corners	{} rohů
 {} corners, {} m², {} m round	{} rohů, {} m², obvod {} m
+{} could not be imported as parts.	{} se nepodařilo importovat jako artikly.
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
@@ -2730,6 +2737,7 @@ x y	x y
 {} parts added to the database	Do databáze přidáno artiklů: {}
 {} parts of the database updated – synchronize the project parts in parts management	Aktualizováno {} artiklů databáze – synchronizujte artikly projektu ve správě artiklů
 {} parts of the network	{} částí sítě
+{} parts were not imported completely	Neúplně importované artikly: {}
 {} pieces	{} ks
 {} pins used	Obsazené kolíky: {}
 {} placed as {}	{} umístěn jako {}

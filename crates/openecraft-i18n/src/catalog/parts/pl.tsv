@@ -1,6 +1,9 @@
 # English<TAB>Polski – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(zmieniono nazwę z {})
 19-inch module technology	Technika zabudowy 19-calowej
+2D front view from the EPLAN macro: {} elements	Widok 2D z przodu z makra EPLAN: elementy: {}
+2D front view: {} elements	Widok 2D z przodu: elementy: {}
+3D model: {} triangles, {} × {} × {} mm	Model 3D: trójkąty: {}, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	Identyfikator katalogu nie może być pusty ani zawierać spacji
 A directory id must not be empty or contain blanks or ':'	Id usługi katalogowej nie może być puste ani zawierać spacji lub ':'
 A grant needs a user or a group	Przydział wymaga użytkownika lub grupy
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Nazwa użytkownika nie może by�
 Accept any certificate (test installations only)	Akceptuj każdy certyfikat (tylko instalacje testowe)
 Access rights	Prawa dostępu
 Access settings saved	Zapisano ustawienia dostępu
+Accessories: {}	Akcesoria: {}
 Accumulator blocks	Bloki akumulatorów
 Accumulators	Akumulatory
 Actuators, general	Elementy wykonawcze, ogólne
@@ -81,10 +85,12 @@ Choose logo…	Wybierz logo…
 Circuit breaker	Wyłącznik nadprądowy
 Closed	Zamknięta
 Complete power units	Agregaty kompletne
+Components: {}	Komponenty: {}
 Compressed air filters	Filtry sprężonego powietrza
 Compressors	Sprężarki
 Condensate drain	Odwadniacz kondensatu
 Connect to a parts server	Połącz z serwerem artykułów
+Connection points: {}	Punkty połączeń: {}
 Connection splicer / line connector	Rozdzielacz / łącznik przewodów
 Contact block	Blok styków
 Contact insert	Wkład stykowy
@@ -139,11 +145,16 @@ Display device	Urządzenie wskazujące
 Document holder	Kieszeń na dokumentację
 Door handle	Uchwyt drzwi
 Drawings box	Kieszeń na dokumentację
+Drilling pattern: {} holes	Wzór wierceń: otwory: {}
 Dryer	Suszarka
 Dummy plate	Zaślepka
 Duplex switch filters	Filtry podwójne przełączalne
 Duration	Czas trwania
+EDZ archive (7-Zip)	Archiwum EDZ (7-Zip)
+EDZ archive (ZIP)	Archiwum EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	Makro EPLAN: reprezentacje: {}, w tym dla schematu: {}
+EPLAN parts XML	XML artykułów EPLAN
 Edit catalog {}	Edytuj katalog {}
 Edit catalogs	Edycja katalogów
 Edit directory {}	Edytuj usługę katalogową {}
@@ -199,6 +210,7 @@ Fluid power components	Komponenty techniki płynowej
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Dla konta użytkownika serwer przechowuje nazwę użytkownika, rolę, grupy oraz hasło wyłącznie w postaci skrótu. W przypadku konta z usługi katalogowej to usługa katalogowa sprawdza hasło i podaje grupy.
 Former	Formierka
 Front view (2D)	Widok z przodu (2D)
+Function templates: {}	Szablony funkcji: {}
 Funnel	Lej
 Furnace	Piec
 Generator	Generator
@@ -259,6 +271,7 @@ Logos	Loga
 Looks the users up; empty: users bind with their own name (below)	Wyszukuje użytkowników; puste: użytkownicy wiążą się własną nazwą (poniżej)
 Male insert	Wkład stykowy męski
 Managers of a project give rights on it themselves (Permissions on the project).	Kierownicy projektu sami nadają prawa do niego (Uprawnienia projektu).
+Manufacturer: {}	Producent: {}
 Measurement system	Układ pomiarowy
 Measuring connection points	Przyłącza pomiarowe
 Measuring couplings	Złącza pomiarowe
@@ -285,6 +298,8 @@ New user	Nowy użytkownik
 Newer version	Nowsza wersja
 Next	Dalej
 Next circuit	Następny obwód
+No 2D front view: a plain rectangle is drawn	Brak widoku 2D z przodu: rysowany jest zwykły prostokąt
+No 3D model: a box of the mounting dimensions is drawn	Brak modelu 3D: rysowany jest prostopadłościan o wymiarach montażowych
 No devices found	Nie znaleziono urządzeń
 No ended sessions	Brak zakończonych sesji
 No grants: the rights by manufacturer apply	Brak przydziałów: obowiązują prawa według producenta
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Pliki artykułów (dokumenty, obr
 Part {} exists already	Artykuł {} już istnieje
 Part {} not found	Nie znaleziono artykułu {}
 Partition	Przegroda
+Parts import failed: {}	Import artykułów nie powiódł się: {}
 Parts per catalog	Artykuły według katalogu
 Parts per manufacturer	Artykuły według producenta
 Parts per product group	Artykuły według grupy produktów
@@ -477,6 +493,7 @@ Single-phase motor	Silnik jednofazowy
 Single-stage filters	Filtry pojedyncze
 Siphon	Syfon
 Size of the files	Rozmiar plików
+Size: {} × {} × {} mm	Wymiary: {} × {} × {} mm
 Solenoid valve	Zawór elektromagnetyczny
 Someone saved this meanwhile. Check the values and save again.	Ktoś w międzyczasie to zapisał. Sprawdź wartości i zapisz ponownie.
 Sorter	Sortownik
@@ -506,6 +523,7 @@ Terminators, filters	Terminatory, filtry
 Test	Testuj
 Test accessories	Akcesoria testowe
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal umożliwia tylko wyszukiwanie i odczyt artykułów
+The EPLAN macro {} of the part is not in the file	Makra EPLAN {} artykułu nie ma w pliku
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Archiwum ZIP nie jest pakietem obudowy: nie zawiera zestawienia materiałów (bill-of-material.csv)
 The access settings would leave nobody who manages users	Przy tych ustawieniach dostępu nikt nie mógłby zarządzać użytkownikami
 The access token is only needed for changes; it is not stored.	Token dostępu jest potrzebny tylko do wprowadzania zmian; nie jest zapisywany.
@@ -521,6 +539,7 @@ The file holds no access settings	Plik nie zawiera ustawień dostępu
 The groups would leave nobody who manages users	Grupy nie zostawiłyby nikogo, kto zarządza użytkownikami
 The last administrator cannot lose the right to manage users	Ostatni administrator nie może utracić prawa do zarządzania użytkownikami
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Logo firmy: PNG, JPEG, GIF, WebP lub SVG, najwyżej 512 kB
+The macro {} was not read completely: {}	Makro {} nie zostało odczytane w całości: {}
 The password needs at least {} characters	Hasło musi mieć co najmniej {} znaków
 The passwords do not match	Hasła nie są zgodne
 The project has no devices	Projekt nie ma urządzeń
@@ -563,6 +582,7 @@ Transmitter	Przetwornik pomiarowy
 Transporter	Transporter
 Undefined	Niezdefiniowane
 Under the part (base)	Pod artykułem (podstawa)
+Unknown format	Nieznany format
 Uploading {} to Vault ({} %)…	Przekazywanie {} do Vault ({} %)…
 Uploading {} to Vault…	Przekazywanie {} do Vault…
 User account	Konto użytkownika
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Konto oczekuje na zatwierdz
 Your account was created. An administrator has to approve it before you can sign in.	Konto zostało utworzone. Administrator musi je zatwierdzić, zanim będzie można się zalogować.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Państwa przeglądarka przechowuje wybrany język i ustawienia strony oraz, dopóki są Państwo zalogowani, klucz Państwa sesji. Wylogowanie usuwa klucz; wyczyszczenie danych witryny w przeglądarce usuwa wszystko.
 Your rights	Twoje prawa
+ZIP package of an enclosure configurator	Pakiet ZIP konfiguratora obudów
 access denied – check the personal access token	odmowa dostępu – sprawdź osobisty token dostępu
 by file name	według nazwy pliku
 changed, not saved	zmieniono, nie zapisano
@@ -623,6 +644,7 @@ unchanged if empty	bez zmian, jeśli puste
 unexpected answer: {}	nieoczekiwana odpowiedź: {}
 you	ty
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	W symbolach makra EPLAN brakuje połączeń: {}
 {} has no checksum in SHA256SUMS	{} nie ma sumy kontrolnej w SHA256SUMS
 {} parts in {} catalogs, revision {}	Artykuły: {} w katalogach: {}, rewizja {}
 {} parts, {} catalogs, {}	Artykuły: {}, katalogi: {}, {}

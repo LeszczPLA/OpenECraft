@@ -1,6 +1,9 @@
 # English<TAB>Русский – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	(переименовано из {})
 19-inch module technology	19-дюймовые конструктивы
+2D front view from the EPLAN macro: {} elements	Вид спереди 2D из макроса EPLAN: элементов: {}
+2D front view: {} elements	Вид спереди 2D: элементов: {}
+3D model: {} triangles, {} × {} × {} mm	3D-модель: треугольников: {}, {} × {} × {} мм
 A catalog id must not be empty or contain blanks	Идентификатор каталога не может быть пустым или содержать пробелы
 A directory id must not be empty or contain blanks or ':'	Id службы каталогов не может быть пустым или содержать пробелы или ':'
 A grant needs a user or a group	Назначению нужен пользователь или группа
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	Имя пользователя 
 Accept any certificate (test installations only)	Принимать любой сертификат (только тестовые установки)
 Access rights	Права доступа
 Access settings saved	Настройки доступа сохранены
+Accessories: {}	Принадлежности: {}
 Accumulator blocks	Блоки гидроаккумуляторов
 Accumulators	Гидроаккумуляторы
 Actuators, general	Исполнительные механизмы, общие
@@ -81,10 +85,12 @@ Choose logo…	Выбрать логотип…
 Circuit breaker	Автоматический выключатель
 Closed	Закрыт
 Complete power units	Комплектные агрегаты
+Components: {}	Компоненты: {}
 Compressed air filters	Фильтры сжатого воздуха
 Compressors	Компрессоры
 Condensate drain	Конденсатоотводчик
 Connect to a parts server	Подключиться к серверу изделий
+Connection points: {}	Точки подключения: {}
 Connection splicer / line connector	Распределитель / соединитель линий
 Contact block	Контактный блок
 Contact insert	Контактная вставка
@@ -139,11 +145,16 @@ Display device	Устройство индикации
 Document holder	Карман для документации
 Door handle	Дверная ручка
 Drawings box	Карман для документации
+Drilling pattern: {} holes	Схема сверления: отверстий: {}
 Dryer	Сушилка
 Dummy plate	Глухая шайба
 Duplex switch filters	Сдвоенные переключаемые фильтры
 Duration	Длительность
+EDZ archive (7-Zip)	Архив EDZ (7-Zip)
+EDZ archive (ZIP)	Архив EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	Макрос EPLAN: представлений: {}, из них для схемы: {}
+EPLAN parts XML	XML изделий EPLAN
 Edit catalog {}	Изменить каталог {}
 Edit catalogs	Редактирование каталогов
 Edit directory {}	Изменить службу каталогов {}
@@ -199,6 +210,7 @@ Fluid power components	Компоненты гидропневматики
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	Для учётной записи сервер хранит имя пользователя, роль, группы и пароль только в виде хеша. Для учётной записи из службы каталогов пароль проверяет и группы сообщает служба каталогов.
 Former	Формовочная машина
 Front view (2D)	Вид спереди (2D)
+Function templates: {}	Шаблоны функций: {}
 Funnel	Воронка
 Furnace	Печь
 Generator	Генератор
@@ -259,6 +271,7 @@ Logos	Логотипы
 Looks the users up; empty: users bind with their own name (below)	Ищет пользователей; пусто: пользователи привязываются своим именем (ниже)
 Male insert	Вставка со штырями
 Managers of a project give rights on it themselves (Permissions on the project).	Руководители проекта сами дают права на него (Разрешения проекта).
+Manufacturer: {}	Производитель: {}
 Measurement system	Измерительное устройство
 Measuring connection points	Точки подключения измерений
 Measuring couplings	Измерительные муфты
@@ -285,6 +298,8 @@ New user	Новый пользователь
 Newer version	Более новая версия
 Next	Далее
 Next circuit	Следующая цепь
+No 2D front view: a plain rectangle is drawn	Нет вида спереди 2D: рисуется простой прямоугольник
+No 3D model: a box of the mounting dimensions is drawn	Нет 3D-модели: рисуется параллелепипед по монтажным размерам
 No devices found	Устройства не найдены
 No ended sessions	Нет завершённых сеансов
 No grants: the rights by manufacturer apply	Нет назначений: действуют права по производителю
@@ -342,6 +357,7 @@ Part files (documents, images, models, macros)	Файлы изделия (док
 Part {} exists already	Изделие {} уже существует
 Part {} not found	Артикул {} не найден
 Partition	Разделительная пластина
+Parts import failed: {}	Ошибка импорта изделий: {}
 Parts per catalog	Изделия по каталогам
 Parts per manufacturer	Изделия по производителям
 Parts per product group	Изделия по группам продуктов
@@ -477,6 +493,7 @@ Single-phase motor	Однофазный двигатель
 Single-stage filters	Одинарные фильтры
 Siphon	Сифон
 Size of the files	Размер файлов
+Size: {} × {} × {} mm	Размер: {} × {} × {} мм
 Solenoid valve	Электромагнитный клапан
 Someone saved this meanwhile. Check the values and save again.	Кто-то сохранил это тем временем. Проверьте значения и сохраните снова.
 Sorter	Сортировщик
@@ -506,6 +523,7 @@ Terminators, filters	Оконечные устройства, фильтры
 Test	Проверить
 Test accessories	Принадлежности для испытаний
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal позволяет только искать и читать изделия
+The EPLAN macro {} of the part is not in the file	Макроса EPLAN {} изделия нет в файле
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-архив не является пакетом корпуса: в нём нет спецификации (bill-of-material.csv)
 The access settings would leave nobody who manages users	С такими настройками доступа никто не сможет управлять пользователями
 The access token is only needed for changes; it is not stored.	Маркер доступа нужен только для изменений; он не сохраняется.
@@ -521,6 +539,7 @@ The file holds no access settings	Файл не содержит настрое�
 The groups would leave nobody who manages users	После изменения групп не останется никого, кто управляет пользователями
 The last administrator cannot lose the right to manage users	Последний администратор не может лишиться права управлять пользователями
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	Логотип компании: PNG, JPEG, GIF, WebP или SVG, не более 512 кБ
+The macro {} was not read completely: {}	Макрос {} прочитан не полностью: {}
 The password needs at least {} characters	Пароль должен содержать не менее {} символов
 The passwords do not match	Пароли не совпадают
 The project has no devices	В проекте нет устройств
@@ -563,6 +582,7 @@ Transmitter	Измерительный преобразователь
 Transporter	Транспортер
 Undefined	Не определено
 Under the part (base)	Под изделием (основание)
+Unknown format	Неизвестный формат
 Uploading {} to Vault ({} %)…	Выгрузка {} в Vault ({} %)…
 Uploading {} to Vault…	Выгрузка {} в Vault…
 User account	Учётная запись
@@ -603,6 +623,7 @@ Your account awaits the approval of an administrator	Учётная запись
 Your account was created. An administrator has to approve it before you can sign in.	Учётная запись создана. Администратор должен одобрить её, прежде чем вы сможете войти.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Ваш браузер хранит выбранные вами язык и настройки страницы, а пока вы выполнили вход - ключ вашего сеанса. При выходе ключ удаляется; очистка данных сайта в браузере удаляет всё.
 Your rights	Ваши права
+ZIP package of an enclosure configurator	ZIP-пакет конфигуратора корпусов
 access denied – check the personal access token	доступ запрещён – проверьте персональный маркер доступа
 by file name	по имени файла
 changed, not saved	изменено, не сохранено
@@ -623,6 +644,7 @@ unchanged if empty	без изменений, если пусто
 unexpected answer: {}	непредвиденный ответ: {}
 you	вы
 {} ({}, {})	{} ({}, {})
+{} connections of the EPLAN macro are missing in its symbols	В символах макроса EPLAN отсутствуют подключения: {}
 {} has no checksum in SHA256SUMS	Для {} нет контрольной суммы в SHA256SUMS
 {} parts in {} catalogs, revision {}	Изделий: {}, каталогов: {}, ревизия {}
 {} parts, {} catalogs, {}	Изделий: {}, каталогов: {}, {}

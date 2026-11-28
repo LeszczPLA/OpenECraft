@@ -1,6 +1,9 @@
 # English<TAB>한국어 – parts library, parts server, parts manager and clients (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (renamed from {})	({}에서 이름 변경됨)
 19-inch module technology	19인치 모듈 기술
+2D front view from the EPLAN macro: {} elements	EPLAN 매크로의 2D 정면도: 요소 {}개
+2D front view: {} elements	2D 정면도: 요소 {}개
+3D model: {} triangles, {} × {} × {} mm	3D 모델: 삼각형 {}개, {} × {} × {} mm
 A catalog id must not be empty or contain blanks	카탈로그 ID는 비어 있거나 공백을 포함할 수 없습니다
 A directory id must not be empty or contain blanks or ':'	디렉터리 서비스 ID는 비워 둘 수 없으며 공백이나 ':'를 포함할 수 없습니다
 A grant needs a user or a group	권한 부여에는 사용자 또는 그룹이 필요합니다
@@ -14,6 +17,7 @@ A user name must not be empty or contain blanks	사용자 이름은 비어 있�
 Accept any certificate (test installations only)	모든 인증서 허용(테스트 설치 전용)
 Access rights	액세스 권한
 Access settings saved	액세스 설정을 저장했습니다
+Accessories: {}	부속품: {}
 Accumulator blocks	어큐뮬레이터 블록
 Accumulators	어큐뮬레이터
 Actuators, general	액추에이터, 일반
@@ -80,10 +84,12 @@ Choose logo…	로고 선택…
 Circuit breaker	차단기
 Closed	닫힘
 Complete power units	완성형 동력 장치
+Components: {}	구성 요소: {}
 Compressed air filters	압축 공기 필터
 Compressors	압축기
 Condensate drain	응축수 배출기
 Connect to a parts server	부품 서버에 연결
+Connection points: {}	연결 지점: {}
 Connection splicer / line connector	연결 스플라이서 / 라인 커넥터
 Contact block	접점 블록
 Contact insert	접점 인서트
@@ -138,11 +144,16 @@ Display device	표시 장치
 Document holder	문서 홀더
 Door handle	문 손잡이
 Drawings box	도면 보관함
+Drilling pattern: {} holes	드릴 패턴: 구멍 {}개
 Dryer	건조기
 Dummy plate	블라인드 플레이트
 Duplex switch filters	듀플렉스 전환 필터
 Duration	지속 시간
+EDZ archive (7-Zip)	EDZ 아카이브 (7-Zip)
+EDZ archive (ZIP)	EDZ 아카이브 (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN macro: {} representations, {} of them for the schematic	EPLAN 매크로: 표현 {}개, 그중 회로도용 {}개
+EPLAN parts XML	EPLAN 부품 XML
 Edit catalog {}	카탈로그 {} 편집
 Edit catalogs	카탈로그 편집
 Edit directory {}	디렉터리 서비스 {} 편집
@@ -198,6 +209,7 @@ Fluid power components	유체 동력 구성 요소
 For a user account the server stores the user name, the role, the groups and the password as a hash only. With an account of a directory, the directory checks the password and names the groups.	사용자 계정에 대해 서버는 사용자 이름, 역할, 그룹을 저장하고 암호는 해시로만 저장합니다. 디렉터리 서비스의 계정인 경우 디렉터리 서비스가 암호를 확인하고 그룹을 지정합니다.
 Former	성형기
 Front view (2D)	정면도(2D)
+Function templates: {}	기능 템플릿: {}
 Funnel	깔때기
 Furnace	노
 Generator	발전기
@@ -258,6 +270,7 @@ Logos	로고
 Looks the users up; empty: users bind with their own name (below)	사용자를 조회합니다. 비어 있으면 사용자가 자신의 이름으로 바인딩합니다(아래)
 Male insert	수 인서트
 Managers of a project give rights on it themselves (Permissions on the project).	프로젝트 관리자가 직접 프로젝트에 권한을 부여합니다(프로젝트의 권한).
+Manufacturer: {}	제조업체: {}
 Measurement system	측정 시스템
 Measuring connection points	측정 연결점
 Measuring couplings	측정 커플링
@@ -284,6 +297,8 @@ New user	새 사용자
 Newer version	최신 버전
 Next	다음
 Next circuit	다음 회로
+No 2D front view: a plain rectangle is drawn	2D 정면도 없음: 단순한 사각형이 그려짐
+No 3D model: a box of the mounting dimensions is drawn	3D 모델 없음: 장착 치수의 상자가 그려짐
 No devices found	장치를 찾을 수 없음
 No ended sessions	종료된 세션 없음
 No grants: the rights by manufacturer apply	권한 부여 없음: 제조업체별 권한이 적용됩니다
@@ -341,6 +356,7 @@ Part files (documents, images, models, macros)	부품 파일(문서, 이미지, 
 Part {} exists already	부품 {}이(가) 이미 있습니다
 Part {} not found	부품 {}을(를) 찾을 수 없습니다
 Partition	격벽
+Parts import failed: {}	부품 가져오기 실패: {}
 Parts per catalog	카탈로그별 부품
 Parts per manufacturer	제조업체별 부품
 Parts per product group	제품 그룹별 부품
@@ -476,6 +492,7 @@ Single-phase motor	단상 모터
 Single-stage filters	단단 필터
 Siphon	사이펀
 Size of the files	파일 크기
+Size: {} × {} × {} mm	크기: {} × {} × {} mm
 Solenoid valve	솔레노이드 밸브
 Someone saved this meanwhile. Check the values and save again.	그 사이에 다른 사람이 저장했습니다. 값을 확인하고 다시 저장하세요.
 Sorter	선별기
@@ -505,6 +522,7 @@ Terminators, filters	종단기, 필터
 Test	테스트
 Test accessories	시험 부속품
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal은 부품 검색 및 읽기만 제공합니다
+The EPLAN macro {} of the part is not in the file	부품의 EPLAN 매크로 {}이(가) 파일에 없음
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 아카이브가 외함 패키지가 아닙니다. 자재 명세서(bill-of-material.csv)가 없습니다
 The access settings would leave nobody who manages users	이 액세스 설정으로는 사용자를 관리할 사람이 없게 됩니다
 The access token is only needed for changes; it is not stored.	액세스 토큰은 변경 시에만 필요하며 저장되지 않습니다.
@@ -520,6 +538,7 @@ The file holds no access settings	파일에 액세스 설정이 없습니다
 The groups would leave nobody who manages users	그룹을 변경하면 사용자를 관리할 사람이 남지 않습니다
 The last administrator cannot lose the right to manage users	마지막 관리자의 사용자 관리 권한은 제거할 수 없습니다
 The logo of the company: PNG, JPEG, GIF, WebP or SVG, at most 512 kB	회사 로고: PNG, JPEG, GIF, WebP 또는 SVG, 최대 512 kB
+The macro {} was not read completely: {}	매크로 {}을(를) 완전히 읽지 못함: {}
 The password needs at least {} characters	암호는 {}자 이상이어야 합니다
 The passwords do not match	암호가 일치하지 않습니다
 The project has no devices	프로젝트에 장치가 없습니다
@@ -561,6 +580,7 @@ Transmission paths	전송 경로
 Transmitter	트랜스미터
 Transporter	운반기
 Undefined	정의되지 않음
+Unknown format	알 수 없는 형식
 Uploading {} to Vault ({} %)…	{}을(를) Vault에 업로드하는 중({} %)…
 Uploading {} to Vault…	{}을(를) Vault에 업로드하는 중…
 User account	사용자 계정
@@ -601,6 +621,7 @@ Your account awaits the approval of an administrator	계정이 관리자의 승�
 Your account was created. An administrator has to approve it before you can sign in.	계정을 만들었습니다. 로그인하려면 관리자의 승인이 필요합니다.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	브라우저는 선택한 언어와 페이지 설정을 보관하고, 로그인되어 있는 동안에는 세션 키도 보관합니다. 로그아웃하면 키가 삭제되고, 브라우저의 사이트 데이터를 지우면 모두 삭제됩니다.
 Your rights	내 권한
+ZIP package of an enclosure configurator	외함 구성기의 ZIP 패키지
 access denied – check the personal access token	액세스 거부됨 – 개인 액세스 토큰을 확인하세요
 by file name	파일 이름 기준
 changed, not saved	변경됨, 저장되지 않음
@@ -621,6 +642,7 @@ unchanged if empty	비워 두면 변경 안 함
 unexpected answer: {}	예기치 않은 응답: {}
 you	나
 {} ({}, {})	{}({}, {})
+{} connections of the EPLAN macro are missing in its symbols	EPLAN 매크로의 연결 {}개가 심볼에 없음
 {} has no checksum in SHA256SUMS	SHA256SUMS에 {}의 SHA-256 값이 없습니다
 {} parts in {} catalogs, revision {}	부품 {}개, 카탈로그 {}개, 개정 {}
 {} parts, {} catalogs, {}	부품 {}개, 카탈로그 {}개, {}
