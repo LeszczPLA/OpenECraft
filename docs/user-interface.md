@@ -14,6 +14,7 @@ zoom, language, check results and the messages of the session.
 | Action | How |
 | --- | --- |
 | Find any command | `Ctrl+Shift+P` / `F3` or the search box of the quick access row: every command of the editor and of the plugins by name, tooltip or place, and the entries of the fixed menus (*Align: Left*, *New cover sheet*, …); a menu command (*Align*, *Panes*, *Grid size*, …) opens its menu in a small window |
+| Share a project | *File › Copy share link* copies an address of the web editor that holds the whole project, compressed after `#project=`: whoever opens it sees the project in the browser. Nothing is uploaded, as the part after `#` never leaves the browser; the desktop editor opens such a link given as its argument. Small projects fit into a chat or a forum post, the message says how long the link is (command `share_link`) |
 | Key tips | `Alt` (or `F10`) shows a letter below each tab, a second letter (at the corner of a button) runs a command; `Esc` goes back |
 | Place symbol | *Insert › Insert center* (`Ins`): search (`*` and `?` as placeholders), favorites, recently used, symbols, macros, devices from parts, unplaced functions; click, then click into the page, or drag one into the page to place it once and keep the tool; `R` rotate, `M` mirror, `Esc` stop |
 | Draw wires | `W` (*Insert › Wire*), click start and corner points, ends automatically on a connection point; `Space` flips the corner, `Enter` or a double click ends the wire |

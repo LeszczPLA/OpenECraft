@@ -125,7 +125,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    of Elektroplanung read as a project: the container, its records, the drawing of a
    symbol for a placed symbol, the conversion; `docs/epr-format.md`).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
-   files: the split format for version control), `collab`, `projects`, `verify`, `sample`,
+   files: the split format for version control), `share` (share links: the project in
+   the address of the web editor), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
    conditions, the templates folder; the bundled motor starters are drawn with the
    page builder of `sample`).

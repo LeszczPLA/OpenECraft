@@ -11,10 +11,10 @@ use openecraft_i18n::tr_const;
 pub const PAGES: [&str; 4] = ["panel-builders", "electricians", "education", "compare"];
 
 /// The folders of the pages the build writes beside them (`crates/openecraft-site`,
-/// `docs/website.md`): the symbol library, the examples, the tools, the guides, the
+/// `docs/website.md`): the symbol library, the examples, the circuits, the tools, the guides, the
 /// reference tables, the videos, the documentation, the news and the questions. Every footer
 /// links them.
-pub const WRITTEN: [&str; 9] = ["symbols", "examples", "tools", "how-to", "reference", "videos", "docs", "news", "faq"];
+pub const WRITTEN: [&str; 10] = ["symbols", "examples", "circuits", "tools", "how-to", "reference", "videos", "docs", "news", "faq"];
 
 /// The English texts of the pages: `data-t`, their titles and descriptions.
 pub const TEXTS: &[&str] = &[
@@ -33,6 +33,8 @@ pub const TEXTS: &[&str] = &[
     tr_const!("Building installation"),
     tr_const!("Cable length and voltage drop"),
     tr_const!("Circuits as a single-line diagram"),
+    tr_const!("Circuits explained"),
+    tr_const!("Circuits"),
     tr_const!("Climate of the enclosure"),
     tr_const!("Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants."),
     tr_const!("Coming from EPLAN or AutoCAD Electrical"),
@@ -63,6 +65,7 @@ pub const TEXTS: &[&str] = &[
     tr_const!("Every step is a command as well, so a plan can also be drawn by a script or an AI agent."),
     tr_const!("Example projects, simplest first"),
     tr_const!("Examples"),
+    tr_const!("Exercises for the classroom"),
     tr_const!("FAQ"),
     tr_const!("Reference"),
     tr_const!("Videos"),

@@ -269,7 +269,6 @@ Connections of the conductors	Conexões dos condutores
 Connector pin-outs and flat cables	Pinagens de conectores e cabos planos
 Connector pin-outs: mating faces and pin tables (SVG)	Pinagens dos conectores: faces de acoplamento e tabelas de pinos (SVG)
 Contact material	Material do contato
-Contactor	Contator
 Contactor (single-line)	Contator (unifilar)
 Contactor at least (AC-3)	Contator no mínimo (AC-3)
 Contactor coil KM (GB)	Bobina de contator KM (GB)
@@ -282,7 +281,6 @@ Contents	Conteúdo
 Continued on the next page	Continua na próxima página
 Contour milling	Fresamento de contorno
 Contractor	Contratada
-Control	Comando
 Control cabinet	Painel de comando
 Control circuit {}	Circuito de comando {}
 Control mode	Modo de controle
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Transformador de comando T (GOST)
 Control transformer T (JIS)	Transformador de comando T (JIS)
 Control transformer TC (GB)	Transformador de comando TC (GB)
 Control valve	Válvula de controle
-Control voltage	Tensão de comando
 Control voltage type	Tipo de tensão de comando
 Conventional touch voltage limit UL (V)	Tensão de contato limite convencional UL (V)
 Converted from file format {} to {}: {}	Convertido do formato de arquivo {} para {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Ponto de orvalho (°C)
 Diagnostic coverage (DC)	Cobertura de diagnóstico (DC)
 Diagnostics	Diagnóstico
 Diagrams, warning notices and similar information present	Diagramas, avisos e informações semelhantes presentes
-Diameter (mm)	Diâmetro (mm)
 Different wire numbers in one connection: {}	Números de fio diferentes em uma conexão: {}
 Digital input / output module	Módulo de entrada / saída digital
 Digital input module	Módulo de entrada digital
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Bobina de contator eletromagnético MC (
 Electronic (LSI)	Eletrônico (LSI)
 Element	Elemento
 Embedded document: attached to this page in the PDF export	Documento incorporado: anexado a esta página na exportação PDF
-Emergency stop	Parada de emergência
 Emergency stop NC	Parada de emergência NF
 Emergency stop NC, key reset	Parada de emergência NF, desbloqueio com chave
 Emergency stop NC, pull to reset	Parada de emergência NF, desbloqueio por tração
@@ -591,7 +586,6 @@ Free air (mm)	Ao ar livre (mm)
 Free run	Instalação livre
 FreeCAD panel layout (macro, .FCStd)	Layout do painel para FreeCAD (macro, .FCStd)
 Freestanding on posts	No solo sobre estacas
-Frequency converter	Inversor de frequência
 Frequency meter	Frequencímetro
 From end	A partir do fim
 From start	A partir do início
@@ -926,7 +920,6 @@ Motor data	Dados do motor
 Motor operator of a circuit breaker	Acionamento motorizado de um disjuntor
 Motor protection	Proteção do motor
 Motor protection (class 10)	Proteção de motor (classe 10)
-Motor protection switch	Disjuntor-motor
 Motor protection switch (single-line)	Disjuntor-motor (unifilar)
 Motor protection switch 1-pole	Disjuntor-motor unipolar
 Motor protection switch 2-pole	Disjuntor-motor bipolar
@@ -1317,7 +1310,6 @@ Pulse counter	Contador de pulsos
 Pulse counter, electrical reset	Contador de pulsos, reset elétrico
 Pulse counter, manual reset	Contador de pulsos, reset manual
 Pulse frequency	Frequência de pulsos
-Pump	Bomba
 Pumps	Bombas
 Punching	Puncionamento
 Punching machine	Puncionadeira
@@ -1363,7 +1355,6 @@ Rated short-circuit breaking capacity	Capacidade nominal de interrupção em cur
 Rated short-time withstand current	Corrente suportável nominal de curta duração
 Rated speed	Velocidade nominal
 Rated torque	Torque nominal
-Rated voltage	Tensão nominal
 Rectangular punch	Punção retangular
 Rectifier / inverter AC/DC, bidirectional	Retificador / inversor CA/CC, bidirecional
 Redline	Redline
@@ -1525,7 +1516,6 @@ Silencer	Silenciador
 Single, free-standing	Individual, autoportante
 Single, wall mounted	Individual, montado na parede
 Single-line / overview	Unifilar / visão geral
-Single-line diagram	Diagrama unifilar
 Single-pole switching devices in the line conductors	Dispositivos de manobra unipolares nos condutores de fase
 Siren	Sirene
 Site address	Endereço do local de instalação
@@ -1557,7 +1547,6 @@ Speed	Velocidade
 Spiral	Caracol
 Stainless steel	Aço inoxidável
 Stainless steel V4A	Aço inoxidável V4A
-Standard	Norma
 Star	Estrela
 Star contactor	Contator de estrela
 Star time	Tempo em estrela
@@ -1573,7 +1562,6 @@ Station {}: bus system {} does not exist	Estação {}: o sistema de barramento {
 Steam	Vapor
 Steel, hot-dip galvanised	Aço galvanizado a quente
 Stock	Estoque
-Stop	Desligar
 Stop category	Categoria de parada
 Storage temperature range	Faixa de temperatura de armazenamento
 Straight	Reta

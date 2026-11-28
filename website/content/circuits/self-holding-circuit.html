@@ -1,0 +1,59 @@
+title: Self-holding circuit with start and stop – OpenECraft
+description: How a self-holding (latching) circuit works: a relay holds itself through its own contact after Start until Stop. Schematic, devices and a live demo to try.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Self-holding circuit</h1>
+        <p class="lead" data-t>A push button starts a relay, and the relay keeps itself on through one of its own contacts until Stop is pressed. It is the start and stop circuit of nearly every machine.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=self_holding_relay&amp;page=2#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/self-holding-relay/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/self-holding-relay/page-2.svg" alt="Self-holding circuit with stop button -S1, start button -S2 and relay -K1" data-t-alt="Self-holding circuit with stop button -S1, start button -S2 and relay -K1" /><figcaption data-t>Control circuit</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>Pressing Start -S2 closes the circuit from +24V through the closed Stop button -S1 to the coil of -K1.</li>
+        <li data-t>-K1 picks up and closes its contact 13/14, which lies in parallel to the start button.</li>
+        <li data-t>When Start is released, the current flows on through 13/14: the relay holds itself.</li>
+        <li data-t>Pressing Stop -S1 opens the circuit, -K1 drops out and opens 13/14: the circuit stays off until Start is pressed again.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>Stop is a normally closed contact, so a broken wire to it stops the machine as well.</li>
+        <li data-t>After a power failure the relay stays off when the voltage returns: the machine does not start again by itself.</li>
+        <li data-t>The lamps show the state: -P1 through the normally open contact 53/54 while -K1 is on, -P2 through the normally closed contact 61/62 while it is off.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-F1</th><td data-t>Miniature circuit breaker</td><td data-t>Protects the control circuit</td></tr>
+            <tr><th>-S1</th><td data-t>Push button, normally closed</td><td data-t>Stop</td></tr>
+            <tr><th>-S2</th><td data-t>Push button, normally open</td><td data-t>Start</td></tr>
+            <tr><th>-K1</th><td data-t>Contactor with auxiliary contacts, 24 V DC coil</td><td data-t>Holds itself through 13/14</td></tr>
+            <tr><th>-X1</th><td data-t>Terminal strip</td><td data-t>Connects the devices in the door</td></tr>
+            <tr><th>-P1, -P2</th><td data-t>Indicator lamps</td><td data-t>Machine on, machine off</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the coil and the contacts of -K1 are one device: the contact image below the coil shows where each contact is used, and the cross references follow when a contact moves. The terminal diagram, the connection list and the bill of materials are written from the same schematic.</p>
+    <div class="actions">
+        <a class="button" href="@/how-to/terminal-diagram/" data-t>Create a terminal diagram</a>
+        <a class="button ghost" href="@/circuits/" data-t>More circuits</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

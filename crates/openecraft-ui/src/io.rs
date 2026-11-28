@@ -266,6 +266,18 @@ pub fn now_text() -> String {
     format!("{} {:02}:{:02} UTC", openecraft_parts::date_from_unix(secs), secs % 86_400 / 3_600, secs % 3_600 / 60)
 }
 
+/// The address of the page the program runs in, without what follows `#`: the web
+/// editor's own address for a share link. None on the desktop.
+pub fn page_address() -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let href = web_sys::window()?.location().href().ok()?;
+        Some(href.split('#').next().unwrap_or_default().to_string())
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    None
+}
+
 fn unix_now() -> u64 {
     #[cfg(not(target_arch = "wasm32"))]
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);

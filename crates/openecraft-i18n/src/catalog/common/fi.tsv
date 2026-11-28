@@ -98,6 +98,9 @@ Connection points	Liitäntäpisteet
 Connections	Yhteydet
 Connector	Liitin
 Contact voltage UB (V)	Kosketusjännite UB (V)
+Contactor	Kontaktori
+Control	Ohjaus
+Control voltage	Ohjausjännite
 Controller	Ohjain
 Cooling	Jäähdytys
 Copper	Kupari
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Piirilevyn laitetunnus (ole
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Laite, johon telineen maadoitusjohdin kulkee (maadoitus- tai potentiaalintasauskisko); tyhjä: ei mitään
 Device {}	Laite {}
 Devices	Laitteet
+Diameter (mm)	Halkaisija (mm)
 Dimensions	Mitat
 Direction	Suunta
 Discard	Hylkää
@@ -162,6 +166,7 @@ Editor	Muokkaaja
 Electrical separation	Sähköinen erotus
 Electro-fluid cross reference	Sähkö-fluidi-ristiviittaukset
 Email	Sähköposti
+Emergency stop	Hätäpysäytys
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tyhjä: oletus. Anna muut arvot, jos standardin painos, jonka mukaan asennus tarkastetaan, poikkeaa.
 Enclosure	Kotelo
 Enclosures	Kotelot
@@ -196,6 +201,7 @@ Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Format	Muoto
+Frequency converter	Taajuusmuuttaja
 From	Mistä
 Function	Toiminto
 Function (=)	Toiminto (=)
@@ -310,6 +316,7 @@ Module	Moduuli
 Modules	Moduulit
 Modules in series	Moduulit sarjassa
 Modules side by side in a row	Moduulit vierekkäin rivissä
+Motor protection switch	Moottorinsuojakytkin
 Mounted	Asennettu
 Mounting	Asennus
 Mounting data	Asennustiedot
@@ -480,6 +487,7 @@ Protection	Suojaus
 Protective conductor (Ω)	Suojajohdin (Ω)
 Protective device	Suojalaite
 Protective measure	Suojaus
+Pump	Pumppu
 Quantity	Määrä
 Quantity (default 1)	Määrä (oletus 1)
 Quantity unit	Määräyksikkö
@@ -492,6 +500,7 @@ Rail	Kisko
 Range	Alue
 Rated current	Mitoitusvirta
 Rated power	Mitoitusteho
+Rated voltage	Mitoitusjännite
 Rear wall	Takaseinä
 Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
@@ -580,6 +589,7 @@ Signed in as {} ({})	Kirjautunut käyttäjänä {} ({})
 Signed out	Kirjauduttu ulos
 Signing in…	Kirjaudutaan sisään…
 Single-line / multi-line	Yksinapainen / moninapainen
+Single-line diagram	Yksinapainen kaavio
 Site	Tontti
 Site plan	Asemapiirros
 Size	Koko
@@ -587,11 +597,13 @@ Socket side	Holkkipuoli
 Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
 Source	Lähde
+Standard	Standardi
 Start	Aloitus
 Start page	Aloitussivu
 Started	Aloitettu
 State	Tila
 Status	Tila
+Stop	Seis
 String	Merkkijono
 Strip	Kuorinta
 Structure	Rakenne
@@ -609,6 +621,7 @@ Symbols	Symbolit
 System	Järjestelmä
 T-junction	T-haara
 Tables	Taulukot
+Tag	Tunnus
 Technical data	Tekniset tiedot
 Terminal	Riviliitin
 Terminal diagram	Riviliitinkaavio

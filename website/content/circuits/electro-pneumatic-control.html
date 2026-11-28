@@ -1,0 +1,61 @@
+title: Electro-pneumatic control: circuit explained – OpenECraft
+description: An electro-pneumatic press explained: pneumatic circuit with 5/2 valves and cylinders, and the electrical control of its solenoid coils and position switches.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Electro-pneumatic control</h1>
+        <p class="lead" data-t>Two cylinders clamp and press a part. The pneumatic circuit and the electrical control are pages of their own but share their devices: a solenoid coil belongs to its valve, a position switch to its cylinder.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=pneumatic_press&amp;page=2#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/pneumatic-press/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/pneumatic-press/page-2.svg" alt="Pneumatic circuit with service unit, two 5/2 valves, flow control valves and two cylinders" data-t-alt="Pneumatic circuit with service unit, two 5/2 valves, flow control valves and two cylinders" /><figcaption data-t>Pneumatic circuit</figcaption></figure>
+        <figure><img loading="lazy" src="~/examples/pneumatic-press/page-4.svg" alt="Electrical control of the press with emergency stop, solenoid coils and position switches" data-t-alt="Electrical control of the press with emergency stop, solenoid coils and position switches" /><figcaption data-t>Control circuit</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>Compressed air of 6 bar passes the service unit -AZ1 to the 5/2 valves -QM1 and -QM2 on the valve terminal -KH1.</li>
+        <li data-t>The selector switch -S2 energizes the coil -MB1: the valve -QM1 switches and the clamping cylinder -MM1 extends.</li>
+        <li data-t>Once the part is clamped, the position switch -BG1 closes. Now the push button -S3 energizes the coil -MB2 and the pressing cylinder -MM2 extends.</li>
+        <li data-t>At the bottom position -BG2 opens and -MB2 drops out: the spring returns the valve and the pressing cylinder retracts.</li>
+        <li data-t>The emergency stop -S1 takes the 24 V from both coils.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>The one-way flow control valves -RN1 to -RN4 throttle the exhaust air and so set the speed of the cylinders.</li>
+        <li data-t>The pressure switch -BP2 lights -P1 while there is air; -BG3 lights -P2 while the press is open.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-AZ1</th><td data-t>Service unit with filter regulator</td><td data-t>Clean air at the set pressure</td></tr>
+            <tr><th>-QM1, -QM2</th><td data-t>5/2 directional valves, solenoid operated, spring return</td><td data-t>Clamp, press</td></tr>
+            <tr><th>-MB1, -MB2</th><td data-t>Solenoid coils, 24 V DC</td><td data-t>Switch -QM1 and -QM2</td></tr>
+            <tr><th>-MM1, -MM2</th><td data-t>Double-acting cylinders</td><td data-t>Clamping, pressing</td></tr>
+            <tr><th>-BG1 … -BG3</th><td data-t>Position switches</td><td data-t>Part clamped, bottom position, top position</td></tr>
+            <tr><th>-S1</th><td data-t>Emergency stop</td><td data-t>Takes the voltage from the coils</td></tr>
+            <tr><th>-S2, -S3</th><td data-t>Selector switch and push button</td><td data-t>Clamp, press</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the electro-fluid cross reference lists which coil switches which valve and which switch reports which cylinder; the hose list and the fluid netlist are written from the pneumatic page.</p>
+    <div class="actions">
+        <a class="button" href="~/docs/fluid-and-process/" data-t>Fluid power in the documentation</a>
+        <a class="button ghost" href="@/circuits/" data-t>More circuits</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

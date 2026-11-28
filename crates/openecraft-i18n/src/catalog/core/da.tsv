@@ -269,7 +269,6 @@ Connections of the conductors	Ledernes forbindelser
 Connector pin-outs and flat cables	Stikforbindelsers benforbindelse og fladkabler
 Connector pin-outs: mating faces and pin tables (SVG)	Stikforbindelsers benforbindelse: stiksider og bentabeller (SVG)
 Contact material	Kontaktmateriale
-Contactor	Kontaktor
 Contactor (single-line)	Kontaktor (enstreget)
 Contactor at least (AC-3)	Kontaktor mindst (AC-3)
 Contactor coil KM (GB)	Kontaktorspole KM (GB)
@@ -282,7 +281,6 @@ Contents	Indhold
 Continued on the next page	Fortsættes på næste side
 Contour milling	Konturfræsning
 Contractor	Entreprenør
-Control	Styring
 Control cabinet	Styretavle
 Control circuit {}	Styrekreds {}
 Control mode	Reguleringsmetode
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Styretransformer T (GOST)
 Control transformer T (JIS)	Styretransformer T (JIS)
 Control transformer TC (GB)	Styretransformer TC (GB)
 Control valve	Reguleringsventil
-Control voltage	Styrespænding
 Control voltage type	Styrespændingstype
 Conventional touch voltage limit UL (V)	Konventionel grænse for berøringsspænding UL (V)
 Converted from file format {} to {}: {}	Konverteret fra filformat {} til {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Dugpunkt (°C)
 Diagnostic coverage (DC)	Diagnosedækning (DC)
 Diagnostics	Diagnose
 Diagrams, warning notices and similar information present	Diagrammer, advarsler og lignende oplysninger til stede
-Diameter (mm)	Diameter (mm)
 Different wire numbers in one connection: {}	Forskellige ledningsnumre i én forbindelse: {}
 Digital input / output module	Digitalt ind-/udgangsmodul
 Digital input module	Digitalt indgangsmodul
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Elektromagnetisk kontaktorspole MC (JIS)
 Electronic (LSI)	Elektronisk (LSI)
 Element	Element
 Embedded document: attached to this page in the PDF export	Integreret dokument: vedhæftet denne side i PDF-eksporten
-Emergency stop	Nødstop
 Emergency stop NC	Nødstop brydekontakt
 Emergency stop NC, key reset	Nødstop, bryde, frigivelse med nøgle
 Emergency stop NC, pull to reset	Nødstop, bryde, frigivelse ved træk
@@ -591,7 +586,6 @@ Free air (mm)	Fri luft (mm)
 Free run	Fri føring
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-tavlelayout (makro, .FCStd)
 Freestanding on posts	Jordmonteret på stolper
-Frequency converter	Frekvensomformer
 Frequency meter	Frekvensmåler
 From end	Fra slut
 From start	Fra start
@@ -926,7 +920,6 @@ Motor data	Motordata
 Motor operator of a circuit breaker	Motordrev til en effektafbryder
 Motor protection	Motorværn
 Motor protection (class 10)	Motorbeskyttelse (klasse 10)
-Motor protection switch	Motorværn
 Motor protection switch (single-line)	Motorværn (enstreget)
 Motor protection switch 1-pole	Motorværn 1-polet
 Motor protection switch 2-pole	Motorværn 2-polet
@@ -1317,7 +1310,6 @@ Pulse counter	Impulstæller
 Pulse counter, electrical reset	Impulstæller, elektrisk nulstilling
 Pulse counter, manual reset	Impulstæller, manuel nulstilling
 Pulse frequency	Pulsfrekvens
-Pump	Pumpe
 Pumps	Pumper
 Punching	Stansning
 Punching machine	Stansemaskine
@@ -1363,7 +1355,6 @@ Rated short-circuit breaking capacity	Mærkekortslutningsbrydeevne
 Rated short-time withstand current	Mærkekorttidsholdestrøm
 Rated speed	Mærkeomdrejningstal
 Rated torque	Mærkemoment
-Rated voltage	Mærkespænding
 Rectangular punch	Rektangulært stempel
 Rectifier / inverter AC/DC, bidirectional	Ensretter / vekselretter AC/DC, tovejs
 Redline	Redline
@@ -1525,7 +1516,6 @@ Silencer	Lyddæmper
 Single, free-standing	Enkelt, fritstående
 Single, wall mounted	Enkelt, vægmonteret
 Single-line / overview	Enstreget / oversigt
-Single-line diagram	Enstregsdiagram
 Single-pole switching devices in the line conductors	Enpolede koblingsudstyr i faselederne
 Siren	Sirene
 Site address	Opstillingsstedets adresse
@@ -1557,7 +1547,6 @@ Speed	Hastighed
 Spiral	Spindeltrappe
 Stainless steel	Rustfrit stål
 Stainless steel V4A	Rustfrit stål V4A
-Standard	Standard
 Star	Stjerne
 Star contactor	Stjernekontaktor
 Star time	Tid i stjernekobling
@@ -1573,7 +1562,6 @@ Station {}: bus system {} does not exist	Station {}: Bussystemet {} findes ikke
 Steam	Damp
 Steel, hot-dip galvanised	Varmforzinket stål
 Stock	Lager
-Stop	Stop
 Stop category	Stopkategori
 Storage temperature range	Opbevaringstemperaturområde
 Straight	Lige

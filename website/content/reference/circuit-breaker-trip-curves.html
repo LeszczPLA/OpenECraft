@@ -1,0 +1,35 @@
+title: Circuit breaker trip curves B, C and D explained – OpenECraft
+description: The trip curves B, C and D of miniature circuit breakers after IEC 60898-1: at what current they trip at once, what they are used for and what it means for the loop.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Reference</p>
+        <h1 data-t>Trip curves of circuit breakers</h1>
+        <p class="lead" data-t>A miniature circuit breaker has two releases: a thermal one for overload and a magnetic one that trips at once on a short circuit. The letter of its curve says at which multiple of the rated current the magnetic release trips.</p>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Curves B, C and D</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Curve</th><th data-t>Trips at once between</th><th data-t>Typical use</th></tr></thead>
+        <tbody>
+            <tr><th>B</th><td data-t>3 and 5 times the rated current</td><td data-t>Socket outlets and lighting in buildings, long cables</td></tr>
+            <tr><th>C</th><td data-t>5 and 10 times the rated current</td><td data-t>Motors, transformers, power supplies and other loads with an inrush current</td></tr>
+            <tr><th>D</th><td data-t>10 and 20 times the rated current</td><td data-t>Transformers and motors with a high inrush current</td></tr>
+        </tbody>
+    </table></div>
+    <ul class="points">
+        <li data-t>Below the lower value the magnetic release does not trip; above the upper value it trips within 0.1 s. In between it may do either.</li>
+        <li data-t>On overload the breaker does not trip within an hour at 1.13 times its rated current, and trips within an hour at 1.45 times, for rated currents up to 63 A.</li>
+        <li data-t>For automatic disconnection the fault loop has to let at least the upper value flow: 5 times the rated current for B, 10 times for C, 20 times for D. A long cable can make that impossible for C and D.</li>
+        <li data-t>Circuit breakers for industrial use after IEC 60947-2 have further curves, such as K and Z, whose values their makers give.</li>
+    </ul>
+    <div class="actions">
+        <a class="button" href="@/tools/short-circuit-calculator/" data-t>Short-circuit current calculator</a>
+        <a class="button ghost" href="@/tools/voltage-drop-calculator/" data-t>Voltage drop calculator</a>
+        <a class="button ghost" href="@/reference/" data-t>More tables</a>
+    </div>
+    <p class="fine" data-t>The table gives the general content of the standard in our own words. It does not replace the standard, which alone is binding.</p>
+</section>

@@ -98,6 +98,9 @@ Connection points	Přípojné body
 Connections	Spojení
 Connector	Konektor
 Contact voltage UB (V)	Dotykové napětí UB (V)
+Contactor	Stykač
+Control	Řízení
+Control voltage	Řídicí napětí
 Controller	Řídicí systém
 Cooling	Chlazení
 Copper	Měď
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Označení přístroje desk
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Zařízení, ke kterému vede uzemňovací vodič konstrukce (uzemňovací nebo ekvipotenciální přípojnice); prázdné: žádné
 Device {}	Přístroj {}
 Devices	Přístroje
+Diameter (mm)	Průměr (mm)
 Dimensions	Rozměry
 Direction	Směr
 Discard	Zahodit
@@ -162,6 +166,7 @@ Editor	Editor
 Electrical separation	Elektrické oddělení
 Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
 Email	E-mail
+Emergency stop	Nouzové zastavení
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Prázdné: výchozí hodnota. Nastavte jiné hodnoty tam, kde se vydání normy, podle které se instalace ověřuje, liší.
 Enclosure	Skříň
 Enclosures	Skříně
@@ -196,6 +201,7 @@ Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Format	Formát
+Frequency converter	Frekvenční měnič
 From	Od
 Function	Funkce
 Function (=)	Funkce (=)
@@ -310,6 +316,7 @@ Module	Modul
 Modules	Moduly
 Modules in series	Moduly v sérii
 Modules side by side in a row	Moduly vedle sebe v řadě
+Motor protection switch	Motorový spouštěč
 Mounted	Namontováno
 Mounting	Montáž
 Mounting data	Montážní data
@@ -480,6 +487,7 @@ Protection	Ochrana
 Protective conductor (Ω)	Ochranný vodič (Ω)
 Protective device	Ochranný přístroj
 Protective measure	Ochranné opatření
+Pump	Čerpadlo
 Quantity	Množství
 Quantity (default 1)	Množství (výchozí 1)
 Quantity unit	Jednotka množství
@@ -492,6 +500,7 @@ Rail	Lišta
 Range	Rozsah
 Rated current	Jmenovitý proud
 Rated power	Jmenovitý výkon
+Rated voltage	Jmenovité napětí
 Rear wall	Zadní stěna
 Reason for the test	Důvod revize
 Rectangle	Obdélník
@@ -580,6 +589,7 @@ Signed in as {} ({})	Přihlášen jako {} ({})
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Single-line / multi-line	Jednopólové / vícepólové
+Single-line diagram	Jednopólové schéma
 Site	Pozemek
 Site plan	Situační plán
 Size	Velikost
@@ -587,11 +597,13 @@ Socket side	Strana zdířek
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
 Source	Zdroj
+Standard	Norma
 Start	Začátek
 Start page	Úvodní stránka
 Started	Zahájeno
 State	Stav
 Status	Stav
+Stop	Stop
 String	String
 Strip	Odizolování
 Structure	Struktura
@@ -609,6 +621,7 @@ Symbols	Symboly
 System	Systém
 T-junction	T-kus
 Tables	Tabulky
+Tag	Označení
 Technical data	Technické údaje
 Terminal	Svorka
 Terminal diagram	Schéma svorkovnice

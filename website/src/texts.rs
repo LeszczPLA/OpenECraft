@@ -18,6 +18,7 @@ pub const TEXTS: &[&str] = &[
     tr_const!("Automation"),
     tr_const!("Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change."),
     tr_const!("Built for scripts and AI agents"),
+    tr_const!("Circuits"),
     tr_const!("Click to explore the panel"),
     tr_const!("Click to work in the editor"),
     tr_const!("Close"),
