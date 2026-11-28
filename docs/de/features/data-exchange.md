@@ -1,6 +1,6 @@
 # Ausgabe und Datenaustausch
 
-PDF-, DXF- / DWG-, SVG- und 3D-Exporte, DXF- / DWG-Import, die Schicht für die Unternehmensintegration (ERP, PDM, PLM, ECAD, MCAD, Beschaffung, Verdrahtungsautomaten), der Austausch mit KiCad und FreeCAD und Autodesk Vault.
+PDF-, DXF- / DWG-, SVG- und 3D-Exporte, DXF- / DWG-Import, die Schicht für die Unternehmensintegration (ERP, PDM, PLM, ECAD, MCAD, Beschaffung, Verdrahtungsautomaten), der Austausch mit KiCad und FreeCAD, Projekte von Elektroplanung und Autodesk Vault.
 
 ## Ausgabe / Datenaustausch
 
@@ -138,6 +138,34 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Projekte von Elektroplanung
+
+Projekte des Freeware-Programms *Elektroplanung* (`.epr`) werden als eigenes Projekt
+geöffnet: *Datei › Import › Projekt eines anderen Programms importieren…*, *Datei › Öffnen*
+oder `import_project` auf der Kommandozeile. Vom alten Programm wird nichts gebraucht: Die
+Datei enthält ihre Symbole, und jedes verwendete wird ein Projektsymbol mit seiner
+Zeichnung und seinen Anschlüssen (Bibliothek *Elektroplanung*), im Bild und mit den
+Zusatzoptionen des gesetzten Symbols.
+
+| In der Datei | Im Projekt |
+| --- | --- |
+| Anlage | Funktion (`=`) ihrer Seiten; eine einzige Anlage ohne Kennzeichen braucht keine |
+| Schaltplanblatt | Schaltplanseite (A4, so viele Spalten wie die Anlage Strompfade hat) mit ihrem Ort (`+`) |
+| Deckblatt, Inhaltsverzeichnis, Klemmenplan, Artikelliste | Deckblatt und Berichtsseiten, von OpenECraft gefüllt |
+| Gesetztes Symbol | Projektsymbol mit BMK, Funktionstext, Wert (*Technische Kenngrößen*) und Artikel |
+| Kontakt mit dem BMK einer Spule oder eines anderen Betriebsmittels | Nebenfunktion dieses Betriebsmittels, in seinem Kontaktspiegel aufgeführt |
+| Leitung, Sammelschiene | Drähte; eine Sammelschiene benennt ihr Potenzial |
+| Klemmstelle | Klemme ihrer Leiste; Klemmen mit derselben Nummer werden die Etagen einer Klemme |
+| Verweis auf ein anderes Blatt | Abbruchstelle, wo eine Leitung an ihm endet, sonst ein Hinweis |
+| Linie, Rechteck, Kreis, Kurve, Text, Tabelle, Bild | Grafik, Texte und Bilder der Seite |
+
+Drähte werden dort verbunden, wo die Datei eine Verbindung nennt, nicht wo sie sich zufällig
+berühren: Die Seiten stehen auf *Explizite Drahtverbindungen verlangen*. Nach dem Import
+nennt eine Meldung, was die Datei enthält und das Projekt nicht: das Schriftfeld des alten
+Programms, die Blätter, die es selbst füllt und die hier kein Gegenstück haben
+(Querverweise, Sicherungsübersicht), und wo Leitungen weitergehen, die an einem Verweis
+enden. Das Dateiformat ist in `docs/epr-format.md` des Repositorys beschrieben.
 
 ## Autodesk Vault
 

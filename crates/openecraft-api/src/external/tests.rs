@@ -74,6 +74,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     "checks": [{ "name": "titled", "title": "Title set" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
+                    "importers": [{ "name": "title_file", "title": "Title file", "extensions": [".TTL"] }],
                 }),
                 ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
                 ("command", _) => {
@@ -89,6 +90,12 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
+                ("import", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    let mut prj = serde_json::to_value(Project::default()).unwrap();
+                    prj["info"]["name"] = json!(String::from_utf8(name).unwrap());
+                    json!({ "project": prj, "left_out": ["the rest"] })
+                }
                 _ => json!({}),
             })
         }),
@@ -170,4 +177,22 @@ fn plugin_programs_that_hang_are_stopped() {
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
     assert!(start.elapsed() < Duration::from_secs(20));
+}
+
+#[test]
+fn external_plugins_import_project_files() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    // The importer is found by its name and by the extension of a file.
+    assert!(p.importer_for("old.oec").is_none() && p.importer("title_file").is_some());
+    let importer = p.importer_for("C:/old/Plant.ttl").unwrap();
+    assert_eq!((importer.name.as_str(), importer.extensions.as_slice()), ("title_file", ["ttl".to_string()].as_slice()));
+    let got = (importer.run)(b"Plant 9").unwrap();
+    assert_eq!((got.project.info.name.as_str(), got.left_out.as_slice()), ("Plant 9", ["the rest".to_string()].as_slice()));
+    // The file goes to the plugin as base64, without a project.
+    let log = log.lock().unwrap();
+    let request = log.last().unwrap();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
+    assert!(request.get("project").is_none());
 }

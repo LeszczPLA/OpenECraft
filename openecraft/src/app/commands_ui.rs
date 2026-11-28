@@ -214,7 +214,7 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open)
+        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
             || (cmd == Cmd::OpenExample && self.pending_example.is_some());
         if replaces {
             self.request_replace(ctx, Replace::Cmd(cmd));
@@ -258,6 +258,7 @@ impl App {
                 }
             },
             Cmd::Open => self.io.open(ctx, Purpose::Project),
+            Cmd::ImportProject => self.io.open(ctx, Purpose::ImportProject),
             Cmd::Save => self.save(ctx, false),
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),

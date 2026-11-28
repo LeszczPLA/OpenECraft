@@ -10,7 +10,7 @@
 //! `{"error": "…"}` is an error. Not available in the browser (no processes).
 
 use crate::params::{Param, Text};
-use crate::{Effect, Export, Registry, Table};
+use crate::{Effect, Export, Imported, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::Project;
 use openecraft_core::issue::{Issue, Severity};
@@ -51,6 +51,7 @@ struct Description {
     checks: Vec<Named>,
     reports: Vec<ReportDesc>,
     exporters: Vec<ExporterDesc>,
+    importers: Vec<ImporterDesc>,
 }
 
 #[derive(Deserialize)]
@@ -88,6 +89,14 @@ struct ExporterDesc {
     extension: String,
     #[serde(default)]
     params: Vec<Param>,
+}
+
+#[derive(Deserialize)]
+struct ImporterDesc {
+    name: String,
+    #[serde(default)]
+    title: String,
+    extensions: Vec<String>,
 }
 
 pub struct External {
@@ -321,6 +330,22 @@ impl Plugin for External {
             reg.exporter_with(e.name.clone(), text(e.title, &e.name), e.extension, false, e.params, move |prj, _, args| {
                 let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj) }))?;
                 answer.get("content").and_then(Value::as_str).map(|s| Export::Text(s.to_string())).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "content"))
+            });
+        }
+        for i in desc.importers {
+            let (t, name) = (self.transport.clone(), i.name.clone());
+            let extensions: Vec<&str> = i.extensions.iter().map(String::as_str).collect();
+            reg.importer(i.name.clone(), text(i.title, &i.name), &extensions, move |bytes| {
+                #[derive(Deserialize)]
+                struct Answer {
+                    project: Value,
+                    #[serde(default)]
+                    left_out: Vec<String>,
+                }
+                let data = openecraft_core::document::base64_encode(bytes);
+                let a: Answer = decode(ask(&t, json!({ "method": "import", "name": name, "data": data }))?)?;
+                let project = Project::from_json(&a.project.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
+                Ok(Imported { project, left_out: a.left_out })
             });
         }
         Ok(())

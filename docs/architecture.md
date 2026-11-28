@@ -113,14 +113,17 @@ Layers, bottom up (a module may use its own layer and the layers below):
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
-   entries), `exporters` (the built-in exports as `Exporter` entries), `ext` (the
-   registry kinds), `cross_select` (what a selection on a page is in the panel layout
+   entries), `exporters` (the built-in exports as `Exporter` entries), `importers` (the
+   built-in importers of project files of other programs as `Importer` entries), `ext`
+   (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
    and back: cross-select mode, Show in schematic).
 7. Output and exchange formats: `render`, `svg`, `pdf`, `dxf`, `dxf_import`, `dwg`,
    `export3d`, `aml`, `integration`, `kbl` (harness data as KBL / VDA 4964),
    `harness_export` (harness interface: JSON, wire processing list, 3D bundle), `kicad`
    (netlists, boards as devices and symbol libraries of KiCad), `freecad` (the panel
-   layout as a FreeCAD macro, device positions from a FreeCAD document).
+   layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
+   of Elektroplanung read as a project: the container, its records, the drawing of a
+   symbol for a placed symbol, the conversion; `docs/epr-format.md`).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control), `collab`, `projects`, `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page

@@ -1190,10 +1190,12 @@ Import macros…	Makros importieren…	Importer des macros…	Importar macros…
 Import page templates…	Seitenvorlagen importieren…	Importer des modèles de page…	Importar plantillas de página…
 Import parts (CSV / JSON)…	Artikel importieren (CSV / JSON)…	Importer des articles (CSV / JSON)…	Importar artículos (CSV / JSON)…
 Import parts…	Artikel importieren…	Importer des articles…	Importar artículos…
+Import project of another program…	Projekt eines anderen Programms importieren…	Importer le projet d'un autre programme…	Importar proyecto de otro programa…
 Import settings…	Einstellungen importieren…	Importer des paramètres…	Importar ajustes…
 Import symbol library…	Symbolbibliothek importieren…	Importer une bibliothèque de symboles…	Importar biblioteca de símbolos…
 Import symbol table…	Symboltabelle importieren…	Importer la table de symboles…	Importar tabla de símbolos…
 Imported	Importiert	Importé	Importado
+Imported {}	{} importiert	{} importé	{} importado
 Imported {} entries of the property library	{} Einträge der Eigenschaftsbibliothek importiert	{} entrées de la bibliothèque de propriétés importées	Se importaron {} entradas de la biblioteca de propiedades
 Imported {} into the parts database	{} in die Artikeldatenbank importiert	{} importé dans la base d'articles	{} importado en la base de datos de artículos
 Imported {} macros	{} Makros importiert	{} macros importées	{} macros importadas
@@ -1202,6 +1204,7 @@ Imported {} parts into the database	{} Artikel in die Datenbank importiert	{} ar
 Imported {} rule sets	{} Regelwerke importiert	{} jeux de règles importés	{} conjuntos de reglas importados
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} Stationen, {} Baugruppen, {} Bussysteme, {} Verbindungen importiert; {} Adressen und {} Texte geändert	{} stations, {} modules, {} systèmes de bus, {} liaisons importés ; {} adresses et {} textes modifiés	Importadas {} estaciones, {} módulos, {} sistemas de bus, {} conexiones; {} direcciones y {} textos cambiados
 Imported {} title blocks and {} report schemes	{} Schriftfelder und {} Auswertungsschemata importiert	{} cartouches et {} schémas de rapport importés	{} cajetines y {} esquemas de informe importados
+Imported {}. Not imported: {}	{} importiert. Nicht importiert: {}	{} importé. Non importé : {}	{} importado. No importado: {}
 Importing {} from the parts server…	{} wird vom Artikelserver übernommen…	Importation de {} depuis le serveur d'articles…	Importando {} desde el servidor de artículos…
 Import…	Importieren…	Importer…	Importar…
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
@@ -1587,6 +1590,7 @@ No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.
 No gesture	Keine Geste	Aucun geste	Sin gesto
 No harnesses defined.	Keine Kabelbäume definiert.	Aucun faisceau défini.	No hay mazos definidos.
 No harnesses yet – Connections › Harnesses	Noch keine Kabelbäume – Verbindungen › Kabelbäume	Pas encore de faisceaux – Liaisons › Faisceaux	Aún no hay mazos – Conexiones › Mazos
+No importer reads {}	Kein Import liest {}	Aucun import ne lit {}	Ninguna importación lee {}
 No inverter	Kein Wechselrichter	Pas d'onduleur	Sin inversor
 No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, Verbindungen haben Punkte	Pas de saut : croisement simple, les jonctions ont des points	Sin salto: cruce simple, las uniones tienen puntos
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
@@ -1746,6 +1750,7 @@ Opens	Öffnet	Ouverture	Apertura
 Opens its properties (in the 3D view: turns the view to it)	Öffnet seine Eigenschaften (in der 3D-Ansicht: dreht die Ansicht dorthin)	Ouvre ses propriétés (dans la vue 3D : tourne la vue vers lui)	Abre sus propiedades (en la vista 3D: gira la vista hacia él)
 Opens the page of the release	Öffnet die Seite der Version	Ouvre la page de la version	Abre la página de la versión
 Opens the pages for printing in the browser with its print dialog	Öffnet die Seiten zum Drucken im Browser mit dessen Druckdialog	Ouvre les pages pour l'impression dans le navigateur avec sa boîte de dialogue d'impression	Abre las páginas para imprimir en el navegador con su diálogo de impresión
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öffnet die Projektdatei eines anderen Programms, etwa von Elektroplanung (.epr), als neues Projekt	Ouvre le fichier de projet d'un autre programme, par exemple Elektroplanung (.epr), comme nouveau projet	Abre el archivo de proyecto de otro programa, como Elektroplanung (.epr), como proyecto nuevo
 Open…	Öffnen…	Ouvrir…	Abrir…
 Operations / year	Schaltspiele / Jahr	Manœuvres / an	Maniobras / año
 Option	Option	Option	Opción
@@ -1965,6 +1970,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektdatei	Fichier de projet	Archivo de proyecto
 Project file…	Projektdatei…	Fichier de projet…	Archivo de proyecto…
 Project information	Projektinformationen	Informations sur le projet	Información del proyecto
+Project of another program	Projekt eines anderen Programms	Projet d'un autre programme	Proyecto de otro programa
 Project on the project server	Projekt auf dem Projektserver	Projet sur le serveur de projets	Proyecto en el servidor de proyectos
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektartikel sind die in diesem Projekt gespeicherten Kopien; sie werden für die Stückliste und die Projektprüfung verwendet.	Les articles du projet sont les copies enregistrées dans ce projet ; ils servent à la nomenclature et au contrôle du projet.	Los artículos del proyecto son las copias guardadas en este proyecto; se usan para la lista de materiales y la comprobación del proyecto.
 Project properties changed in {} projects	Projekteigenschaften in {} Projekten geändert	Propriétés de projet modifiées dans {} projets	Propiedades de proyecto cambiadas en {} proyectos
@@ -3083,6 +3089,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} corner points	{} Eckpunkte	{} sommets	{} vértices
 {} corners	{} Ecken	{} sommets	{} vértices
 {} corners, {} m², {} m round	{} Ecken, {} m², {} m Umfang	{} sommets, {} m², {} m de périmètre	{} esquinas, {} m², {} m de perímetro
+{} could not be imported.	{} konnte nicht importiert werden.	{} n'a pas pu être importé.	{} no se pudo importar.
 {} could not be opened as an OpenECraft project.	{} konnte nicht als OpenECraft-Projekt geöffnet werden.	{} n'a pas pu être ouvert comme projet OpenECraft.	{} no se ha podido abrir como proyecto de OpenECraft.
 {} details	{} Details	{} détails	{} detalles
 {} device descriptions imported	{} Gerätebeschreibungen importiert	{} descriptions d'appareils importées	{} descripciones de dispositivos importadas

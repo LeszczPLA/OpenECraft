@@ -358,3 +358,25 @@ fn commands_that_only_read_leave_the_project_as_it_is() {
     }
     assert!(ran > 60, "{ran}");
 }
+
+#[test]
+fn projects_of_other_programs_are_imported() {
+    let p = Plugins::new(Vec::<String>::new());
+    assert!(p.list().iter().any(|l| l.info.id == "project_imports"));
+    let epr = p.importer_for("Haus.epr").unwrap();
+    assert_eq!(epr.name, "epr");
+    // The smallest file of the program: a project chunk and its end.
+    let name = b"Garage";
+    let mut payload = vec![0u8; 152];
+    payload[..name.len()].copy_from_slice(name);
+    let mut file = b"EP16\x99PRJ".to_vec();
+    file.extend(152u16.to_le_bytes());
+    file.extend((!152u16).to_le_bytes());
+    file.extend(&payload);
+    file.extend(payload.iter().map(|b| *b as i32).sum::<i32>().to_le_bytes());
+    file.extend(b"\x99END");
+    let got = (epr.run)(&file).unwrap();
+    assert_eq!((got.project.info.name.as_str(), got.project.pages.len()), ("Garage", 1));
+    assert!(!got.left_out.is_empty());
+    assert!((epr.run)(b"{}").is_err());
+}

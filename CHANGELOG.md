@@ -5,6 +5,18 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - unreleased
 
+- **Projects of Elektroplanung:** projects of the freeware program *Elektroplanung*
+  (`.epr`) are opened as a project (*File › Import › Import project of another
+  program…*, *File › Open*, `import_project`): the plants as functions, the sheets as
+  pages, the symbols of the file as project symbols with their drawing and connection
+  points, wires, busbars, terminals with their levels, references, drawings, texts and
+  pictures. Contacts with the tag of a coil become its auxiliary functions, and wires
+  are joined exactly where the file names a connection. A message lists what the file
+  holds and the project does not. Plugins can add importers of further project files
+  (`Registry::importer`, request `import` of external plugins)
+  ([#277](https://github.com/nilres/OpenECraft/issues/277),
+  [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
+  [file format](docs/epr-format.md), [plugins](docs/plugins.md)).
 - **Cross-select between the schematic and the panel layout:** *View › Cross-select
   mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
   view in step, both ways and across the windows of panes, for devices, terminals,

@@ -1060,10 +1060,12 @@ Programs	Programme	Programmes	Programas
 Progress (%)	Fortschritt (%)	Avancement (%)	Progreso (%)
 Project checks	Projektprüfungen	Contrôles du projet	Comprobaciones del proyecto
 Project exports	Projektexporte	Exports du projet	Exportaciones del proyecto
+Project imports	Projektimporte	Imports de projets	Importaciones de proyectos
 Project languages, dictionary and translations	Projektsprachen, Wörterbuch und Übersetzungen	Langues du projet, dictionnaire et traductions	Idiomas del proyecto, diccionario y traducciones
 Project reports	Projektauswertungen	Rapports du projet	Informes del proyecto
 Project statistics	Projektstatistik	Statistiques du projet	Estadísticas del proyecto
 Project templates	Projektvorlagen	Modèles de projet	Plantillas de proyecto
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekte anderer Programme als Projekt geöffnet: Elektroplanung (.epr)	Projets d'autres programmes ouverts comme projet : Elektroplanung (.epr)	Proyectos de otros programas abiertos como proyecto: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Eigenschafts- und Funktionsdefinitionen, Eigenschaftswerte und Platzierungsschemata	Définitions de propriétés et de fonctions, valeurs de propriétés et schémas de placement	Definiciones de propiedades y funciones, valores de propiedades y esquemas de colocación
 Property key	Eigenschaftsschlüssel	Clé de propriété	Clave de propiedad
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Eigenschaftsschlüssel und Werte, z. B. {\"device.rated_power\": \"5.5\"}	Clés et valeurs de propriétés, p. ex. {\"device.rated_power\": \"5.5\"}	Claves y valores de propiedades, p. ej. {\"device.rated_power\": \"5.5\"}

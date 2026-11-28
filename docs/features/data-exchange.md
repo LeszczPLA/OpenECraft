@@ -1,6 +1,6 @@
 # Output and data exchange
 
-PDF, DXF / DWG, SVG and 3D exports, DXF / DWG import, the enterprise integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machines), the exchange with KiCad and FreeCAD, and Autodesk Vault.
+PDF, DXF / DWG, SVG and 3D exports, DXF / DWG import, the enterprise integration layer (ERP, PDM, PLM, ECAD, MCAD, procurement, wiring machines), the exchange with KiCad and FreeCAD, projects of Elektroplanung, and Autodesk Vault.
 
 ## Output / data exchange
 
@@ -129,6 +129,34 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Projects of Elektroplanung
+
+Projects of the freeware program *Elektroplanung* (`.epr`) are opened as a project of
+their own: *File › Import › Import project of another program…*, *File › Open*, or
+`import_project` on the command line. Nothing of the old program is needed: the file
+holds its symbols, and each one in use becomes a project symbol with its drawing and
+connection points (library *Elektroplanung*), in the variant and with the options of
+the placed symbol.
+
+| In the file | In the project |
+| --- | --- |
+| Plant | function (`=`) of its pages; a single plant without a designation needs none |
+| Schematic sheet | schematic page (A4, as many columns as the plant has current paths) with its location (`+`) |
+| Cover sheet, table of contents, terminal diagram, parts list | cover page and report pages, filled in by OpenECraft |
+| Placed symbol | project symbol with tag, function text, value (*Technical characteristics*) and part |
+| Contact with the tag of a coil or of another device | auxiliary function of that device, listed in its contact mirror |
+| Wire, busbar | wires; a busbar names its potential |
+| Terminal | terminal of its strip; terminals with the same number become the levels of one terminal |
+| Reference to another sheet | interruption point where a wire ends on it, else a note |
+| Line, rectangle, circle, curve, text, table, picture | graphics, texts and images of the page |
+
+Wires are joined where the file names a connection, not where they happen to touch:
+the pages are set to *Require explicit wire junctions*. After the import a message lists
+what the file holds and the project does not: the title block of the old program, the
+sheets it fills in itself that have no counterpart here (cross references, fuse
+overview), and where wires that end on a reference continue. The file format is
+described in `docs/epr-format.md` of the repository.
 
 ## Autodesk Vault
 

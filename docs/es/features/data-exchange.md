@@ -1,6 +1,6 @@
 # Salida e intercambio de datos
 
-Exportaciones PDF, DXF / DWG, SVG y 3D, importación DXF / DWG, la capa de integración empresarial (ERP, PDM, PLM, ECAD, MCAD, compras, máquinas de cableado), el intercambio con KiCad y FreeCAD y Autodesk Vault.
+Exportaciones PDF, DXF / DWG, SVG y 3D, importación DXF / DWG, la capa de integración empresarial (ERP, PDM, PLM, ECAD, MCAD, compras, máquinas de cableado), el intercambio con KiCad y FreeCAD, los proyectos de Elektroplanung y Autodesk Vault.
 
 ## Salida / intercambio de datos
 
@@ -142,6 +142,34 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Proyectos de Elektroplanung
+
+Los proyectos del programa gratuito *Elektroplanung* (`.epr`) se abren como un proyecto
+propio: *Archivo › Importación › Importar proyecto de otro programa…*, *Archivo › Abrir* o
+`import_project` en la línea de comandos. No hace falta nada del programa antiguo: el
+archivo contiene sus símbolos, y cada uno de los que se usan se convierte en un símbolo
+del proyecto con su dibujo y sus puntos de conexión (biblioteca *Elektroplanung*), en la
+variante y con las opciones del símbolo colocado.
+
+| En el archivo | En el proyecto |
+| --- | --- |
+| Instalación | función (`=`) de sus páginas; una sola instalación sin designación no la necesita |
+| Hoja de esquema | página de esquema (A4, tantas columnas como caminos de corriente tiene la instalación) con su lugar (`+`) |
+| Portada, índice, plano de bornes, lista de artículos | portada y páginas de informe, rellenadas por OpenECraft |
+| Símbolo colocado | símbolo del proyecto con identificador, texto de función, valor (*Características técnicas*) y artículo |
+| Contacto con el identificador de una bobina o de otro dispositivo | función auxiliar de ese dispositivo, listada en su espejo de contactos |
+| Cable, barra | cables; una barra nombra su potencial |
+| Borne | borne de su regleta; los bornes con el mismo número pasan a ser los niveles de un borne |
+| Referencia a otra hoja | punto de interrupción donde un cable termina en ella, si no una nota |
+| Línea, rectángulo, círculo, curva, texto, tabla, imagen | gráficos, textos e imágenes de la página |
+
+Los cables se unen donde el archivo nombra una conexión, no donde se tocan por casualidad:
+las páginas quedan en *Exigir uniones explícitas*. Tras la importación, un mensaje indica
+lo que el archivo contiene y el proyecto no: el cajetín del programa antiguo, las hojas
+que rellena por sí mismo y que no tienen equivalente aquí (referencias cruzadas, resumen
+de fusibles), y dónde continúan los cables que terminan en una referencia. El formato de
+archivo se describe en `docs/epr-format.md` del repositorio.
 
 ## Autodesk Vault
 

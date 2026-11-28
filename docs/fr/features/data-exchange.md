@@ -1,6 +1,6 @@
 # Sorties et échange de données
 
-Exports PDF, DXF / DWG, SVG et 3D, import DXF / DWG, la couche d'intégration d'entreprise (ERP, PDM, PLM, ECAD, MCAD, achats, machines de câblage), l'échange avec KiCad et FreeCAD et Autodesk Vault.
+Exports PDF, DXF / DWG, SVG et 3D, import DXF / DWG, la couche d'intégration d'entreprise (ERP, PDM, PLM, ECAD, MCAD, achats, machines de câblage), l'échange avec KiCad et FreeCAD, les projets d'Elektroplanung et Autodesk Vault.
 
 ## Sorties / échange de données
 
@@ -145,6 +145,34 @@ openecraft-cli -p plant.oec export --format kicad_symbols --path plant.kicad_sym
 openecraft-cli -p plant.oec integration_export --connector freecad --path plant.FCMacro
 openecraft-cli -p plant.oec integration_import --connector freecad --path plant.FCStd --apply
 ```
+
+## Projets d'Elektroplanung
+
+Les projets du logiciel gratuit *Elektroplanung* (`.epr`) s'ouvrent comme un projet à
+part entière : *Fichier › Import › Importer le projet d'un autre programme…*,
+*Fichier › Ouvrir* ou `import_project` en ligne de commande. Rien de l'ancien programme
+n'est nécessaire : le fichier contient ses symboles, et chacun de ceux qui sont utilisés
+devient un symbole du projet avec son dessin et ses points de connexion (bibliothèque
+*Elektroplanung*), dans la variante et avec les options du symbole placé.
+
+| Dans le fichier | Dans le projet |
+| --- | --- |
+| Installation | fonction (`=`) de ses pages ; une seule installation sans repère n'en a pas besoin |
+| Feuille de schéma | page de schéma (A4, autant de colonnes que l'installation a de chemins de courant) avec son lieu (`+`) |
+| Page de garde, sommaire, plan de bornes, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft |
+| Symbole placé | symbole du projet avec repère, texte de fonction, valeur (*Caractéristiques techniques*) et article |
+| Contact portant le repère d'une bobine ou d'un autre appareil | fonction auxiliaire de cet appareil, listée dans son miroir de contacts |
+| Fil, barre | fils ; une barre nomme son potentiel |
+| Borne | borne de son bornier ; les bornes de même numéro deviennent les étages d'une borne |
+| Renvoi vers une autre feuille | point d'interruption là où un fil s'y termine, sinon une note |
+| Ligne, rectangle, cercle, courbe, texte, tableau, image | graphiques, textes et images de la page |
+
+Les fils sont reliés là où le fichier nomme une connexion, pas là où ils se touchent par
+hasard : les pages sont réglées sur *Exiger des jonctions explicites*. Après l'import, un
+message indique ce que le fichier contient et que le projet ne contient pas : le cartouche
+de l'ancien programme, les feuilles qu'il remplit lui-même et qui n'ont pas d'équivalent
+ici (renvois, vue d'ensemble des fusibles), et où continuent les fils qui se terminent sur
+un renvoi. Le format de fichier est décrit dans `docs/epr-format.md` du dépôt.
 
 ## Autodesk Vault
 

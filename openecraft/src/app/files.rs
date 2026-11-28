@@ -383,6 +383,7 @@ impl App {
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
             },
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
+            Purpose::ImportProject => self.import_project(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
             Purpose::FloorPlan(level) => {
@@ -480,8 +481,30 @@ impl App {
         }
     }
 
-    /// A project file or archive replaces the open project.
+    /// The project file of another program replaces the open project: it is read by
+    /// the importer for its file name and is not saved yet.
+    pub(super) fn import_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let name = io::short_name(&loaded.name);
+        let Some(importer) = self.plugins.importer_for(name).cloned() else {
+            return self.notify_error(ctx, tr_fmt!("No importer reads {}", name));
+        };
+        match (importer.run)(&loaded.bytes) {
+            Ok(got) => {
+                self.opened = None;
+                self.replace_project(got.project, None);
+                let note = if got.left_out.is_empty() { tr_fmt!("Imported {}", name) } else { tr_fmt!("Imported {}. Not imported: {}", name, got.left_out.join("; ")) };
+                self.notify_ok(ctx, note);
+            }
+            Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be imported.", name), e),
+        }
+    }
+
+    /// A project file or archive replaces the open project; the file of another
+    /// program an importer reads is imported.
     pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
+            return self.import_project(ctx, loaded);
+        }
         match io::open_project(&loaded.name, &loaded.bytes) {
             Ok((prj, conv, is_archive, tracked)) => {
                 self.opened = tracked;

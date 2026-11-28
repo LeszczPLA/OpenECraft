@@ -25,6 +25,7 @@ pub enum Cmd {
     SaveAsProjectTemplate,
     CloseProject,
     CheckInVault,
+    ImportProject,
     ImportDrawing,
     ImportKicadBoard,
     ImportSettings,
@@ -299,6 +300,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::OpenDemo,
     Cmd::OpenExample,
     Cmd::Open,
+    Cmd::ImportProject,
     Cmd::Settings,
     Cmd::Quit,
     Cmd::CommandSearch,
@@ -486,6 +488,8 @@ pub static ALL: &[Def] = &[
     d(C::ProjectTemplate, "project_template", tr_const!("Template parameters"), I::Template).tool(ToolPane::ProjectTemplate)
         .tip(tr_const!("Name, parameters, formulas and page conditions of the project as a template")),
     d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::Upload),
+    d(C::ImportProject, "import_project", tr_const!("Import project of another program…"), I::Download)
+        .tip(tr_const!("Opens the project file of another program, such as Elektroplanung (.epr), as a new project")),
     d(C::ImportDrawing, "import_drawing", tr_const!("Import DXF / DWG as page…"), I::Download)
         .tip(tr_const!("An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)")),
     d(C::ImportKicadBoard, "import_kicad_board", tr_const!("Import KiCad board as device…"), I::Download)
