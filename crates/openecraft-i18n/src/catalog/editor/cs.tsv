@@ -983,10 +983,12 @@ Import macros…	Importovat makra…
 Import page templates…	Importovat šablony stránek…
 Import parts (CSV / JSON)…	Importovat artikly (CSV / JSON)…
 Import parts…	Importovat artikly…
+Import project of another program…	Importovat projekt jiného programu…
 Import settings…	Importovat nastavení…
 Import symbol library…	Importovat knihovnu symbolů…
 Import symbol table…	Importovat tabulku symbolů…
 Imported	Importováno
+Imported {}	Importováno: {}
 Imported {} entries of the property library	Importováno {} položek knihovny vlastností
 Imported {} into the parts database	Do databáze artiklů importováno: {}
 Imported {} macros	Importováno maker: {}
@@ -995,6 +997,7 @@ Imported {} parts into the database	Do databáze importováno artiklů: {}
 Imported {} rule sets	Importováno sad pravidel: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importováno stanic: {}, modulů: {}, sběrnicových systémů: {}, spojení: {}; změněno adres: {} a textů: {}
 Imported {} title blocks and {} report schemes	Importováno rohových razítek: {} a schémat výkazů: {}
+Imported {}. Not imported: {}	Importováno: {}. Neimportováno: {}
 Importing {} from the parts server…	Import {} ze serveru artiklů…
 Import…	Importovat…
 In development: not released yet	Ve vývoji: dosud nevydáno
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	V této skříni už není volné
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Zatím žádné pozemní FV pole: řady skloněných stolů na beraněných sloupcích na pozemku.
 No gesture	Žádné gesto
 No harnesses defined.	Nejsou definovány žádné kabelové svazky.
+No importer reads {}	Žádný importér nečte {}
 No inverter	Žádný střídač
 No jump: plain crossing, connections have dots	Bez přeskoku: prosté křížení, spojení mají tečky
 No local recovery copy of these changes has been written yet	Místní obnovovací kopie těchto změn ještě nebyla zapsána
@@ -1482,6 +1486,7 @@ Opens	Otevírání
 Opens its properties (in the 3D view: turns the view to it)	Otevře jeho vlastnosti (ve 3D zobrazení: natočí pohled k němu)
 Opens the page of the release	Otevře stránku vydání
 Opens the pages for printing in the browser with its print dialog	Otevře stránky k tisku v prohlížeči s jeho dialogem tisku
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otevře soubor projektu jiného programu, například Elektroplanung (.epr), jako nový projekt
 Open…	Otevřít…
 Operations / year	Operace / rok
 Option	Volba
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Výchozí nas
 Project file	Projektový soubor
 Project file…	Soubor projektu…
 Project information	Informace o projektu
+Project of another program	Projekt jiného programu
 Project on the project server	Projekt na serveru projektů
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Artikly projektu jsou kopie uložené v tomto projektu; používají se pro kusovník a kontrolu projektu.
 Project properties changed in {} projects	Vlastnosti projektu změněny v {} projektech
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	Rohové body: {}
 {} corners	{} rohů
 {} corners, {} m², {} m round	{} rohů, {} m², obvod {} m
+{} could not be imported.	{} se nepodařilo importovat.
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}

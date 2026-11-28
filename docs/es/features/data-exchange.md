@@ -156,20 +156,25 @@ variante y con las opciones del símbolo colocado.
 | --- | --- |
 | Instalación | función (`=`) de sus páginas; una sola instalación sin designación no la necesita |
 | Hoja de esquema | página de esquema (A4, tantas columnas como caminos de corriente tiene la instalación) con su lugar (`+`) |
-| Portada, índice, plano de bornes, lista de artículos | portada y páginas de informe, rellenadas por OpenECraft |
+| Portada, índice, referencias cruzadas, plano de bornes, resumen de fusibles, lista de artículos | portada y páginas de informe, rellenadas por OpenECraft: las referencias cruzadas como lista de dispositivos, el resumen de fusibles como informe *Resumen de fusibles* |
+| Cajetín | cajetín de las páginas con las mismas líneas, textos y marcadores; creado, modificado, autor, número de plano, propietario y cliente son propiedades del proyecto y de sus páginas |
 | Símbolo colocado | símbolo del proyecto con identificador, texto de función, valor (*Características técnicas*) y artículo |
 | Contacto con el identificador de una bobina o de otro dispositivo | función auxiliar de ese dispositivo, listada en su espejo de contactos |
 | Cable, barra | cables; una barra nombra su potencial |
 | Borne | borne de su regleta; los bornes con el mismo número pasan a ser los niveles de un borne |
-| Referencia a otra hoja | punto de interrupción donde un cable termina en ella, si no una nota |
+| Referencia a otra hoja | punto de interrupción donde un cable o una barra termina en ella, con el mismo nombre que la referencia de la otra hoja que apunta de vuelta; si no una nota |
 | Línea, rectángulo, círculo, curva, texto, tabla, imagen | gráficos, textos e imágenes de la página |
 
 Los cables se unen donde el archivo nombra una conexión, no donde se tocan por casualidad:
-las páginas quedan en *Exigir uniones explícitas*. Tras la importación, un mensaje indica
-lo que el archivo contiene y el proyecto no: el cajetín del programa antiguo, las hojas
-que rellena por sí mismo y que no tienen equivalente aquí (referencias cruzadas, resumen
-de fusibles), y dónde continúan los cables que terminan en una referencia. El formato de
-archivo se describe en `docs/epr-format.md` del repositorio.
+las páginas quedan en *Exigir uniones explícitas*. El archivo no dice qué referencia de
+la otra hoja continúa un cable: dos referencias se unen cuando sus textos nombran el
+camino de corriente de la otra (`2.1` y `1.8`), si no en su orden desde arriba. Una hoja
+cuyo dibujo es mayor que el área de dibujo de su página se reduce si la importación lo
+pide (*Reducir las hojas … para que quepan* en el diálogo de la importación, `fit=true`
+en la línea de comandos). Tras la importación, un mensaje indica lo que el archivo
+contiene y el proyecto no, por ejemplo las referencias unidas por su orden o que no
+encontraron otro extremo. El formato de archivo se describe en `docs/epr-format.md` del
+repositorio.
 
 ## Autodesk Vault
 

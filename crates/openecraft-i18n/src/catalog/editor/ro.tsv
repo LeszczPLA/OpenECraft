@@ -983,10 +983,12 @@ Import macros…	Import macro-uri…
 Import page templates…	Import șabloane de pagină…
 Import parts (CSV / JSON)…	Import articole (CSV / JSON)…
 Import parts…	Import articole…
+Import project of another program…	Import proiect al altui program…
 Import settings…	Import setări…
 Import symbol library…	Import bibliotecă de simboluri…
 Import symbol table…	Import tabel de simboluri…
 Imported	Importat
+Imported {}	{} importat
 Imported {} entries of the property library	{} intrări din biblioteca de proprietăți au fost importate
 Imported {} into the parts database	{} a fost importat în baza de date de articole
 Imported {} macros	S-au importat {} macro-uri
@@ -995,6 +997,7 @@ Imported {} parts into the database	S-au importat {} articole în baza de date
 Imported {} rule sets	S-au importat {} seturi de reguli
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	S-au importat {} stații, {} module, {} sisteme de magistrală, {} conexiuni; {} adrese și {} texte modificate
 Imported {} title blocks and {} report schemes	S-au importat {} cartușe și {} scheme de raport
+Imported {}. Not imported: {}	{} importat. Neimportat: {}
 Importing {} from the parts server…	Se importă {} de pe serverul de articole…
 Import…	Import…
 In development: not released yet	În dezvoltare: încă nelansată
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Nu mai este niciun loc liber pent
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Încă niciun câmp PV la sol: rânduri de mese înclinate pe stâlpi bătuți pe teren.
 No gesture	Niciun gest
 No harnesses defined.	Nu sunt definite cablaje.
+No importer reads {}	Niciun importator nu citește {}
 No inverter	Fără invertor
 No jump: plain crossing, connections have dots	Fără salt: încrucișare simplă, joncțiunile au puncte
 No local recovery copy of these changes has been written yet	Nu a fost scrisă încă nicio copie locală de recuperare a acestor modificări
@@ -1482,6 +1486,7 @@ Opens	Deschidere
 Opens its properties (in the 3D view: turns the view to it)	Deschide proprietățile sale (în vederea 3D: rotește vederea spre el)
 Opens the page of the release	Deschide pagina versiunii
 Opens the pages for printing in the browser with its print dialog	Deschide paginile pentru tipărire în browser, cu dialogul de tipărire al acestuia
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Deschide fișierul de proiect al altui program, cum ar fi Elektroplanung (.epr), ca proiect nou
 Open…	Deschidere…
 Operations / year	Manevre / an
 Option	Opțiune
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Valoare impli
 Project file	Fișier de proiect
 Project file…	Fișier de proiect…
 Project information	Informații despre proiect
+Project of another program	Proiect al altui program
 Project on the project server	Proiect pe serverul de proiecte
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Articolele proiectului sunt copiile stocate în acest proiect; ele se folosesc pentru lista de materiale și verificarea proiectului.
 Project properties changed in {} projects	Proprietăți de proiect modificate în {} proiecte
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} colțuri
 {} corners	{} colțuri
 {} corners, {} m², {} m round	{} colțuri, {} m², perimetru {} m
+{} could not be imported.	{} nu a putut fi importat.
 {} details	{} detalii
 {} device descriptions imported	{} descrieri de dispozitiv importate
 {} devices	{} aparate

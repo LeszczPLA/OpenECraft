@@ -113,12 +113,13 @@ fn plants_are_functions_and_computed_sheets_are_report_pages() {
             ("HV", "3", PageKind::Schematic),
             ("HV", "3.2", PageKind::Schematic),
             ("HV", "4", PageKind::Report(ReportKind::TerminalDiagram.into())),
+            ("HV", "5", PageKind::Report(ReportKind::DeviceList.into())),
             ("HV", "6", PageKind::Report(ReportKind::BillOfMaterials.into())),
             ("HV_2", "1", PageKind::Schematic),
             ("A3", "1", PageKind::Schematic),
         ]
     );
-    assert_eq!(got.left_out.iter().filter(|l| l.contains("Blatt")).count(), 1);
+    assert!(got.left_out.is_empty(), "{:?}", got.left_out);
 }
 
 #[test]
@@ -144,4 +145,133 @@ fn terminals_with_the_same_number_are_levels() {
     // The second lies in its wire, which ends on its circle.
     assert_eq!(ends(p(39.2, 50.0)), 1);
     assert!(page.values["page.explicit_wire_junctions"] == "true");
+}
+
+#[test]
+fn title_texts_dates_and_current_paths() {
+    let plant = "{page.function.description}";
+    assert_eq!(title_text("%Projekt", plant), "{project}");
+    assert_eq!(title_text("ZNr.: %ZNR", plant), "ZNr.: {prop:page.drawing_number}");
+    assert_eq!(title_text("%Seite / %Anzahl", plant), "{page.name} / {sheets}");
+    assert_eq!(title_text("%Geändert %Anlage", plant), "{date} {page.function.description}");
+    // Lines kept free for a long value, an unknown placeholder and braces of the text.
+    assert_eq!(title_text("%Owner\r\n\r\n", plant), "{prop:project.end_customer}\n\n");
+    assert_eq!(title_text("%Unbekannt x {b}", plant), " x {{b}}");
+
+    assert_eq!((date(46354.0), date(46354.9), date(45658.0), date(0.0)), ("2026-11-28".to_string(), "2026-11-28".to_string(), "2025-01-01".to_string(), String::new()));
+
+    let eight = Plant { paths: 8, ..Default::default() };
+    let landscape = Sheet::default();
+    assert_eq!((column(&eight, &landscape, 150), column(&eight, &landscape, 2750), column(&eight, &landscape, 9000)), (1, 8, 8));
+    let from_zero = Plant { paths: 8, zero_based: true, ..Default::default() };
+    assert_eq!((column(&from_zero, &landscape, 150), column(&from_zero, &landscape, 2750)), (0, 7));
+    // A sheet with paths of its own, upright.
+    let upright = Sheet { paths: 4, portrait: true, ..Default::default() };
+    assert_eq!(column(&eight, &upright, 1900), 4);
+}
+
+/// A sheet with an id, for references to it.
+fn numbered(id: u64, children: &[Vec<u8>]) -> Vec<u8> {
+    build("BLT", &Rec::new(140).text(0, "Blatt").id(72, id).u8(88, 3).u8(93, id as u8).i32(96, 1900).i32(100, -1).0, children)
+}
+
+/// A reference at a point to a sheet of the plant 1, and a wire to it from `from`.
+fn reference(id: u64, at: (i32, i32), sheet: u64, text_of: &str, from: (i32, i32)) -> Vec<u8> {
+    let object = build("OBJ", &Rec::new(64).id(0, id).u8(20, 2).i32(24, at.0).i32(28, at.1).id(32, 1).id(40, sheet).0, &[text("TIT", text_of)]);
+    let points: Vec<Vec<u8>> = [from, at].iter().map(|q| build("VBP", &Rec::new(8).i32(0, q.0).i32(4, q.1).0, &[])).collect();
+    [build("VBG", &Rec::new(60).u8(20, 6).id(24, id).i32(52, 1).0, &points), object].concat()
+}
+
+#[test]
+fn references_join_wires_across_sheets() {
+    let first = numbered(
+        1,
+        &[
+            // Named by the texts, joined by the order, without another end, and a note.
+            reference(11, (2750, 500), 2, "2.1", (1000, 500)),
+            reference(13, (2750, 700), 2, "", (1000, 700)),
+            reference(15, (2750, 900), 9, "", (1000, 900)),
+            build("OBJ", &Rec::new(64).id(0, 17).u8(20, 2).i32(24, 500).i32(28, 1500).id(32, 1).id(40, 2).i32(56, 900).0, &[text("TIT", "siehe Blatt 2")]),
+        ],
+    );
+    let second = numbered(2, &[reference(12, (150, 500), 1, "1.8", (1000, 500)), reference(14, (150, 700), 1, "", (1000, 700))]);
+    let file = project(&[build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &[first, second])]);
+    let got = convert(&file);
+    let prj = &got.project;
+    let label = |page: usize, x: f32, y: f32| prj.pages[page].symbols.iter().find(|s| s.pos.same(p(x, y))).map(|s| (prj.symbol(&s.sym).unwrap().func, s.label.clone(), s.rot)).unwrap();
+    assert_eq!(label(0, 275.0, 50.0), (Func::Interruption, "1.8 / 2.1".to_string(), 0));
+    assert_eq!(label(1, 15.0, 50.0).1, "1.8 / 2.1");
+    // Without texts: the places of the two, as the old program writes them.
+    assert_eq!((label(0, 275.0, 70.0).1, label(1, 15.0, 70.0).1), ("1.8 / 2.1 (2)".to_string(), "1.8 / 2.1 (2)".to_string()));
+    assert_eq!(label(0, 275.0, 90.0).1, "1.8 ?");
+    // The note points up and joins nothing.
+    assert_eq!(label(0, 50.0, 150.0), (Func::Graphic, "siehe Blatt 2".to_string(), 3));
+    let nl = crate::netlist::Netlist::build(prj, false);
+    let across = nl.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == 0) && n.wires.iter().any(|w| w.0 == 1)).count();
+    assert_eq!(across, 2);
+    assert!(got.left_out.iter().any(|l| l.contains("1 pairs of references")), "{:?}", got.left_out);
+    assert!(got.left_out.iter().any(|l| l.contains("Where 1 wires")), "{:?}", got.left_out);
+}
+
+#[test]
+fn a_drawing_larger_than_the_page_is_scaled_down_on_request() {
+    // A lamp far to the right of an A4 sheet with a wire down from it.
+    let lamp = placed(11, 1, 4000, "-E1");
+    let points: Vec<Vec<u8>> = [(4000, 500), (4000, 2500)].iter().map(|q| build("VBP", &Rec::new(8).i32(0, q.0).i32(4, q.1).0, &[])).collect();
+    let wire = build("VBG", &Rec::new(60).u8(0, 1).id(8, 11).i32(16, 1).i32(52, 1).0, &points);
+    let line = build("ZCN", &record(1, &[(200, 200), (4000, 200)], &[]), &[]);
+    let file = project(&[build("ANL", &Rec::new(204).text(0, "Anlage 1").id(136, 1).i32(176, 8).0, &[numbered(1, &[lamp, wire, line])])]);
+
+    let as_drawn = convert(&file);
+    assert_eq!(as_drawn.project.pages[0].wires[0].b, p(400.0, 250.0));
+    assert!(as_drawn.left_out.iter().any(|l| l.contains("1 sheets is larger")), "{:?}", as_drawn.left_out);
+
+    let fitted = convert_with(&file, Options { fit: true });
+    assert!(fitted.left_out.is_empty(), "{:?}", fitted.left_out);
+    let (prj, page) = (&fitted.project, &fitted.project.pages[0]);
+    let area = crate::frame::of_page(prj, 0).area();
+    for q in page.wires.iter().flat_map(|w| [w.a, w.b]).chain(page.shapes.iter().flat_map(|s| [s.a, s.b])) {
+        assert!(q.x >= area.min.x - 0.01 && q.x <= area.max.x + 0.01 && q.y >= area.min.y - 0.01 && q.y <= area.max.y + 0.01, "{q:?} {area:?}");
+    }
+    // The symbol is as much smaller as the sheet, and the wire still ends on it.
+    let lamp = &page.symbols[0];
+    let factor = (page.shapes[0].b.x - page.shapes[0].a.x) / 380.0;
+    assert!(factor < 0.8 && lamp.sym == crate::symlib::scaled_key("user:epr_leuchte", 1.5 * factor), "{factor} {}", lamp.sym);
+    assert!(prj.symbol(&lamp.sym).unwrap().pin_world(0, lamp.pos, lamp.rot, lamp.mirror).same(page.wires[0].a));
+}
+
+#[test]
+fn the_title_block_of_the_file_is_the_form_of_its_pages() {
+    let texts: Vec<u8> = "%Projekt\0Blatt %Seite\0".chars().map(|c| c as u8).collect();
+    let records = [
+        record(1, &[(0, 0), (10000, 0)], &[]),
+        record(6, &[(0, 0), (5000, 5000)], &[(16, 1), (28, 1)]),
+        record(6, &[(5000, 0), (10000, 10000)], &[(16, 2), (28, 2)]),
+        record(12, &[(0, 5000), (2000, 10000)], &[]),
+    ]
+    .concat();
+    let title = build("FUS", &Rec::new(16).i32(0, 150).0, &[build("GRS", &records, &[]), build("STR", &texts, &[])]);
+    let plant = build("ANL", &Rec::new(204).text(0, "Anlage 1").text(116, "ZN-7").id(136, 1).i32(152, 2100).i32(156, 2970).i32(176, 8).0, &[numbered(1, &[])]);
+    let prj = build("PRJ", &Rec::new(152).text(0, "Haus").put(120, &46354.0f64.to_le_bytes()).put(136, &46360.5f64.to_le_bytes()).0, &[title, plant]);
+    let file = File::read(&chunk::read(&[b"EP16".to_vec(), prj].concat()).unwrap());
+    let got = convert(&file).project;
+    assert_eq!((got.info.date.as_str(), got.info.properties["Created"].as_str()), ("2026-12-04", "2026-11-28"));
+    assert_eq!(got.pages[0].values["page.drawing_number"], "ZN-7");
+
+    let frame = crate::frame::of_page(&got, 0);
+    let form = &got.forms.title_blocks[0];
+    assert_eq!((frame.title_block.as_str(), form.items.len()), (form.name.as_str(), 4));
+    // 15 mm high at the bottom of the block, as wide as the border: the form is drawn
+    // 287 / 400 as large.
+    let scale = 287.0 / 400.0;
+    let top = 32.0 - 15.0 / scale;
+    let FormItem::Line { a, b, .. } = &form.items[0] else { panic!() };
+    assert!(a.same(p(0.0, top)) && b.same(p(400.0, top)), "{a:?} {b:?}");
+    let FormItem::Text { pos, text, size, anchor, max_width, .. } = &form.items[1] else { panic!() };
+    assert_eq!((text.as_str(), *anchor), ("{project}", Anchor::Center));
+    assert!((size - 7.5 / scale * 0.7).abs() < 0.001 && (pos.x - 100.0).abs() < 0.001 && *max_width < 200.0, "{size} {pos:?}");
+    let FormItem::Text { pos, text, anchor, .. } = &form.items[2] else { panic!() };
+    assert_eq!((text.as_str(), *anchor), ("Blatt {page.name}", Anchor::Right));
+    assert!(pos.x < 400.0 && pos.x > 398.0);
+    assert!(matches!(&form.items[3], FormItem::Image { picture: None, .. }));
 }

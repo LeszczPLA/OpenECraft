@@ -73,6 +73,7 @@ File content instead of a file	Filindhold i stedet for en fil
 File id (see the attachments of parts_get)	Fil-id (se attachments i parts_get)
 File name in the vault	Filnavn i vaulten
 File of the common ancestor (%O of git)	Den fælles forfaders fil (%O i git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Fil fra det andet program, f.eks. et projekt fra Elektroplanung (.epr)
 File of the other side (%B of git)	Den anden sides fil (%B i git)
 File of this side, replaced by the result (%A of git)	Denne sides fil, erstattes af resultatet (%A i git)
 File to embed	Fil, der skal integreres
@@ -140,6 +141,7 @@ Maximum number of hits (default 50)	Maksimalt antal resultater (standard 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Fletter to versioner af en fil i et opdelt projekt post for post (gits flettedriver): resultatet erstatter denne sides fil; hvor siderne er forskellige, bevares dens værdier, og kommandoen mislykkes
 Name of a built-in template (list_structure_templates)	Navn på en indbygget skabelon (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Navn på en skabelon (list_project_templates) eller en skabelonfil
+Name of the importer (default: chosen by the extension)	Importørens navn (standard: vælges efter filendelsen)
 Name of the knowledge vault (default Vault)	Navnet på vaulten (standard Vault)
 Name of the template (default: its template name, otherwise the project name)	Skabelonens navn (standard: dens skabelonnavn, ellers projektnavnet)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nye konti venter på godkendelse af en administrator (true) eller logger på med det samme (false)
@@ -148,6 +150,8 @@ New pages for every value of the group column (default true)	Nye sider for hver 
 New part number	Nyt artikelnummer
 New report block {} needs a kind	Den nye rapportblok {} kræver en kind
 No grant of {} found	Ingen tildeling for {} fundet
+No importer named {} (importers: {})	Ingen importør med navnet {} (importører: {})
+No importer reads {} (importers: {})	Ingen importør læser {} (importører: {})
 No profile named {}	Ingen profil med navnet {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
 No role {} defined	Ingen rolle {} defineret
@@ -165,6 +169,7 @@ Open (true) or close (false) the registration	Åbn (true) eller luk (false) regi
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Åbn selve skabelonen for at ændre den: pladsholdere, parametre og sidebetingelser bevares (save_project_template gemmer den)
 Opens a project file or archive (files of older versions are converted)	Åbner en projektfil eller et arkiv (filer fra ældre versioner konverteres)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Åbner en projektfil eller et arkiv fra vaulten; vault_upload uden mål tjekker en ny version af den ind
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Åbner projektfilen fra et andet program, f.eks. Elektroplanung (.epr), som et nyt projekt; det har ingen fil, før save_project får en sti
 Option {} needs the form name=value	Option {} skal have formen navn=værdi
 Order: Number, Manufacturer, Description, Price or Modified	Rækkefølge: Number, Manufacturer, Description, Price eller Modified
 Output file	Outputfil
@@ -180,6 +185,7 @@ Page of the export	Eksportens side
 Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
 Page {} has no embedded document	Side {} har intet integreret dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Sider, hvis struktur begynder med dette, f.eks. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Importørens parametre som navn=værdi, adskilt af kommaer, f.eks. fit=true
 Part number to add	Artikelnummer, der skal tilføjes
 Part number to remove	Artikelnummer, der skal fjernes
 Part {} has no version {}	Artikel {} har ingen version {}

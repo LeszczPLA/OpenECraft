@@ -310,6 +310,7 @@ Function aspect (=) of the page; the devices on the page move along	ページの
 Function definition key	機能定義のキー
 Function filter (= A1, A*; empty = any)	機能フィルター (= A1、A*。空 = すべて)
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
+Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
 Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
@@ -722,10 +723,12 @@ Programs	プログラム
 Progress (%)	進捗 (%)
 Project checks	プロジェクトチェック
 Project exports	プロジェクトのエクスポート
+Project imports	プロジェクトのインポート
 Project languages, dictionary and translations	プロジェクト言語、辞書、翻訳
 Project reports	プロジェクトレポート
 Project statistics	プロジェクトの統計
 Project templates	プロジェクトテンプレート
+Projects of other programs opened as a project: Elektroplanung (.epr)	プロジェクトとして開く他のプログラムのプロジェクト: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5\"})

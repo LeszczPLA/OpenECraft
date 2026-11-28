@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Funkční as
 Function definition key	Klíč definice funkce
 Function filter (= A1, A*; empty = any)	Filtr funkce (= A1, A*; prázdné = libovolné)
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
+Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
 Gap between the devices on the rail in mm	Mezera mezi přístroji na liště v mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
@@ -728,10 +729,12 @@ Programs	Programy
 Progress (%)	Průběh (%)
 Project checks	Kontroly projektu
 Project exports	Exporty projektu
+Project imports	Importy projektů
 Project languages, dictionary and translations	Jazyky projektu, slovník a překlady
 Project reports	Výkazy projektu
 Project statistics	Statistika projektu
 Project templates	Šablony projektů
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekty jiných programů otevřené jako projekt: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Definice vlastností a funkcí, hodnoty vlastností a schémata umístění
 Property key	Klíč vlastnosti
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Klíče a hodnoty vlastností, např. {\"device.rated_power\": \"5.5\"}

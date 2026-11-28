@@ -982,10 +982,12 @@ Import macros…	Імпортувати макроси…
 Import page templates…	Імпорт шаблонів сторінок…
 Import parts (CSV / JSON)…	Імпортувати вироби (CSV / JSON)…
 Import parts…	Імпорт виробів…
+Import project of another program…	Імпортувати проєкт іншої програми…
 Import settings…	Імпортувати параметри…
 Import symbol library…	Імпорт бібліотеки символів…
 Import symbol table…	Імпортувати таблицю символів…
 Imported	Імпортовано
+Imported {}	Імпортовано: {}
 Imported {} entries of the property library	Імпортовано записів бібліотеки властивостей: {}
 Imported {} into the parts database	Імпортовано до бази виробів: {}
 Imported {} macros	Імпортовано макросів: {}
@@ -994,6 +996,7 @@ Imported {} parts into the database	Імпортовано виробів до �
 Imported {} rule sets	Імпортовано наборів правил: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Імпортовано станцій: {}, модулів: {}, шинних систем: {}, з’єднань: {}; змінено адрес: {} і текстів: {}
 Imported {} title blocks and {} report schemes	Імпортовано основних написів: {} і схем звітів: {}
+Imported {}. Not imported: {}	Імпортовано: {}. Не імпортовано: {}
 Importing {} from the parts server…	Імпорт {} із сервера виробів…
 Import…	Імпортувати…
 In development: not released yet	У розробці: ще не випущено
@@ -1344,6 +1347,7 @@ No free place is left for {} in this enclosure	У цьому корпусі бі
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Наземного фотоелектричного поля ще немає: ряди похилих столів на забивних стійках на ділянці.
 No gesture	Без жесту
 No harnesses defined.	Джгути не визначено.
+No importer reads {}	Жоден імпортер не читає {}
 No inverter	Без інвертора
 No jump: plain crossing, connections have dots	Без перескоку: просте перетинання, з'єднання позначені крапками
 No local recovery copy of these changes has been written yet	Локальну копію відновлення цих змін ще не записано
@@ -1481,6 +1485,7 @@ Opens	Відчинення
 Opens its properties (in the 3D view: turns the view to it)	Відкриває його властивості (у 3D-виді: повертає вигляд до нього)
 Opens the page of the release	Відкриває сторінку випуску
 Opens the pages for printing in the browser with its print dialog	Відкриває сторінки для друку в браузері з його діалоговим вікном друку
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт
 Open…	Відкрити…
 Operations / year	Циклів комутації / рік
 Option	Параметр
@@ -1678,6 +1683,7 @@ Project default; pages can choose their own in the page properties	Станда�
 Project file	Файл проєкту
 Project file…	Файл проєкту…
 Project information	Відомості про проєкт
+Project of another program	Проєкт іншої програми
 Project on the project server	Проєкт на сервері проєктів
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Вироби проєкту – це копії, збережені в цьому проєкті; вони використовуються для специфікації та перевірки проєкту.
 Project properties changed in {} projects	Властивості проєкту змінено в проєктах: {}
@@ -2648,6 +2654,7 @@ x y	x y
 {} corner points	Кутових точок: {}
 {} corners	Кутів: {}
 {} corners, {} m², {} m round	{} кутів, {} м², периметр {} м
+{} could not be imported.	Не вдалося імпортувати {}.
 {} details	{} – подробиці
 {} device descriptions imported	Імпортовано описів пристроїв: {}
 {} devices	Пристрої: {}

@@ -73,6 +73,7 @@ File content instead of a file	Conteúdo do arquivo em vez de um arquivo
 File id (see the attachments of parts_get)	ID do arquivo (consulte os attachments de parts_get)
 File name in the vault	Nome do arquivo no vault
 File of the common ancestor (%O of git)	Arquivo do ancestral comum (%O do git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Arquivo do outro programa, p. ex. um projeto do Elektroplanung (.epr)
 File of the other side (%B of git)	Arquivo do outro lado (%B do git)
 File of this side, replaced by the result (%A of git)	Arquivo deste lado, substituído pelo resultado (%A do git)
 File to embed	Arquivo a incorporar
@@ -140,6 +141,7 @@ Maximum number of hits (default 50)	Número máximo de resultados (padrão 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Mescla duas versões de um arquivo de um projeto dividido registro por registro (o driver de mesclagem do git): o resultado substitui o arquivo deste lado; onde os dois lados diferem, seus valores permanecem e o comando falha
 Name of a built-in template (list_structure_templates)	Nome de um modelo integrado (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nome de um modelo (list_project_templates) ou um arquivo de modelo
+Name of the importer (default: chosen by the extension)	Nome do importador (padrão: escolhido pela extensão)
 Name of the knowledge vault (default Vault)	Nome do vault (padrão Vault)
 Name of the template (default: its template name, otherwise the project name)	Nome do modelo (padrão: seu nome de modelo, caso contrário o nome do projeto)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Novas contas aguardam a aprovação de um administrador (true) ou entram na hora (false)
@@ -148,6 +150,8 @@ New pages for every value of the group column (default true)	Novas páginas para
 New part number	Novo número de peça
 New report block {} needs a kind	O novo bloco de relatório {} requer um kind
 No grant of {} found	Nenhuma concessão de {} encontrada
+No importer named {} (importers: {})	Nenhum importador chamado {} (importadores: {})
+No importer reads {} (importers: {})	Nenhum importador lê {} (importadores: {})
 No profile named {}	Nenhum perfil com o nome {}
 No project is open: use open_project or new_project first	Nenhum projeto está aberto: use primeiro open_project ou new_project
 No role {} defined	Nenhuma função {} definida
@@ -165,6 +169,7 @@ Open (true) or close (false) the registration	Abrir (true) ou fechar (false) o c
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Abrir o próprio modelo para alterá-lo: espaços reservados, parâmetros e condições de página são mantidos (save_project_template o salva)
 Opens a project file or archive (files of older versions are converted)	Abre um arquivo de projeto ou arquivo compactado (arquivos de versões mais antigas são convertidos)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Abre um arquivo de projeto ou arquivo compactado do vault; vault_upload sem destino faz check-in de uma nova versão dele
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Abre o arquivo de projeto de outro programa, p. ex. do Elektroplanung (.epr), como um novo projeto; ele não tem arquivo até que save_project receba um caminho
 Option {} needs the form name=value	A opção {} precisa da forma nome=valor
 Order: Number, Manufacturer, Description, Price or Modified	Ordem: Number, Manufacturer, Description, Price ou Modified
 Output file	Arquivo de saída
@@ -180,6 +185,7 @@ Page of the export	Página da exportação
 Page template (list_page_templates) instead of kind	Modelo de página (list_page_templates) em vez de kind
 Page {} has no embedded document	A página {} não tem documento incorporado
 Pages whose structure starts with this, e.g. =A1+CAB1	Páginas cuja estrutura começa com isto, por exemplo, =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parâmetros do importador como nome=valor, separados por vírgulas, p. ex. fit=true
 Part number to add	Número da peça a adicionar
 Part number to remove	Número da peça a remover
 Part {} has no version {}	A peça {} não tem a versão {}

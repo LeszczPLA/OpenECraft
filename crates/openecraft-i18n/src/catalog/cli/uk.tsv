@@ -73,6 +73,7 @@ File content instead of a file	Вміст файлу замість файлу
 File id (see the attachments of parts_get)	Ідентифікатор файлу (див. attachments у parts_get)
 File name in the vault	Назва файлу у сховищі
 File of the common ancestor (%O of git)	Файл спільного предка (%O у git)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Файл іншої програми, наприклад проєкт Elektroplanung (.epr)
 File of the other side (%B of git)	Файл іншої сторони (%B у git)
 File of this side, replaced by the result (%A of git)	Файл цієї сторони, замінюється результатом (%A у git)
 File to embed	Файл для вбудовування
@@ -140,6 +141,7 @@ Maximum number of hits (default 50)	Максимальна кількість р
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Об'єднує дві версії файлу розділеного проєкту запис за записом (драйвер злиття git): результат замінює файл цієї сторони; там, де сторони відрізняються, залишаються її значення, а команда завершується з помилкою
 Name of a built-in template (list_structure_templates)	Назва вбудованого шаблону (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Назва шаблону (list_project_templates) або файл шаблону
+Name of the importer (default: chosen by the extension)	Назва імпортера (типово: вибирається за розширенням)
 Name of the knowledge vault (default Vault)	Назва сховища (за замовчуванням Vault)
 Name of the template (default: its template name, otherwise the project name)	Назва шаблону (за замовчуванням: його назва шаблону, інакше назва проєкту)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Нові облікові записи чекають схвалення адміністратора (true) або входять одразу (false)
@@ -148,6 +150,8 @@ New pages for every value of the group column (default true)	Нові сторі
 New part number	Новий номер виробу
 New report block {} needs a kind	Новий блок звітів {} потребує звіту (kind)
 No grant of {} found	Не знайдено призначень для {}
+No importer named {} (importers: {})	Немає імпортера з назвою {} (імпортери: {})
+No importer reads {} (importers: {})	Жоден імпортер не читає {} (імпортери: {})
 No profile named {}	Немає профілю з назвою {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
 No role {} defined	Роль {} не визначено
@@ -165,6 +169,7 @@ Open (true) or close (false) the registration	Відкрити (true) або з�
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
 Opens a project file or archive (files of older versions are converted)	Відкриває файл або архів проєкту (файли старіших версій перетворюються)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Відкриває файл або архів проєкту зі сховища; vault_upload без цілі повертає його нову версію
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Відкриває файл проєкту іншої програми, наприклад Elektroplanung (.epr), як новий проєкт; він не має файла, доки save_project не отримає шлях
 Option {} needs the form name=value	Для опції {} потрібна форма назва=значення
 Order: Number, Manufacturer, Description, Price or Modified	Порядок: Number, Manufacturer, Description, Price або Modified
 Output file	Вихідний файл
@@ -180,6 +185,7 @@ Page of the export	Сторінка експорту
 Page template (list_page_templates) instead of kind	Шаблон сторінки (list_page_templates) замість kind
 Page {} has no embedded document	Сторінка {} не має вбудованого документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Сторінки, структура яких починається з цього, напр. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Параметри імпортера у вигляді назва=значення через кому, наприклад fit=true
 Part number to add	Номер виробу для додавання
 Part number to remove	Номер виробу для вилучення
 Part {} has no version {}	Виріб {} не має версії {}

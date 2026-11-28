@@ -10,10 +10,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   program…*, *File › Open*, `import_project`): the plants as functions, the sheets as
   pages, the symbols of the file as project symbols with their drawing and connection
   points, wires, busbars, terminals with their levels, references, drawings, texts and
-  pictures. Contacts with the tag of a coil become its auxiliary functions, and wires
-  are joined exactly where the file names a connection. A message lists what the file
+  pictures. The title block of the file is the title block of the pages; the cross
+  references and the fuse overview are report pages (device list and the new report
+  *Fuse overview*). Contacts with the tag of a coil become its auxiliary functions,
+  wires are joined exactly where the file names a connection, and a wire that ends on a
+  reference goes on at the reference of the other sheet that points back. Sheets larger
+  than their page are scaled down on request (`fit=true`). A message lists what the file
   holds and the project does not. Plugins can add importers of further project files
-  (`Registry::importer`, request `import` of external plugins)
+  (`Registry::importer`, with parameters `Registry::importer_with`, request `import` of
+  external plugins)
   ([#277](https://github.com/nilres/OpenECraft/issues/277),
   [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
   [file format](docs/epr-format.md), [plugins](docs/plugins.md)).

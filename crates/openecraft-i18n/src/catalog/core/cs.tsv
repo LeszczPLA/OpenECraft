@@ -474,6 +474,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetická kompatibilita: stíněné kabely pohonů a analogových signálů, přepěťová ochrana
 Electromagnetic contactor coil MC (JIS)	Cívka elektromagnetického stykače MC (JIS)
 Electronic (LSI)	Elektronická (LSI)
+Elektroplanung project (.epr)	Projekt Elektroplanung (.epr)
 Element	Prvek
 Embedded document: attached to this page in the PDF export	Vložený dokument: při exportu do PDF se připojí k této stránce
 Emergency stop	Nouzové zastavení
@@ -719,6 +720,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Odolnost proti nárazu (IK)
+Imported A3 landscape, {} columns	Importováno A3 na šířku, sloupců: {}
+Imported A3 portrait, {} columns	Importováno A3 na výšku, sloupců: {}
+Imported A4 landscape, {} columns	Importováno A4 na šířku, sloupců: {}
+Imported A4 portrait, {} columns	Importováno A4 na výšku, sloupců: {}
 In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
@@ -1019,6 +1024,7 @@ Not a check scheme: {}	Není schéma kontroly: {}
 Not a number: {}	Není číslo: {}
 Not a packed project	Není zabalený projekt
 Not a project database: {}	Není databáze projektů: {}
+Not a project of Elektroplanung (.epr)	Nejde o projekt programu Elektroplanung (.epr)
 Not a settings scheme: {}	Není schéma nastavení: {}
 Not a structure template: {}	Nejde o šablonu struktury: {}
 Not a valid JSON file: {}	Není platný soubor JSON: {}
@@ -1368,6 +1374,7 @@ Rectangular punch	Obdélníkový razník
 Rectifier / inverter AC/DC, bidirectional	Usměrňovač / střídač AC/DC, obousměrný
 Redline	Redline
 Redundancy	Redundance
+Reference to another page	Odkaz na jinou stránku
 Relay / contactor coil	Cívka relé / stykače
 Relay coil (NFPA)	Cívka relé (NFPA)
 Relay coil K (GOST)	Cívka relé K (GOST)
@@ -1448,6 +1455,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Měřič salinity
 Save reviews	Ukládat komentáře
 Scale 1:{}	Měřítko 1:{}
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Zmenšit listy, jejichž výkres je větší než kreslicí plocha stránky, aby se vešly
 Scaling maximum	Maximum škálování
 Scaling minimum	Minimum škálování
 Schematic (multi-line)	Schéma (vícepólové)
@@ -1502,6 +1510,7 @@ Sheath material	Materiál pláště
 Shed roof	Pultová střecha
 Sheet number	Číslo listu
 Sheet steel	Ocelový plech
+Sheets of a kind that is not known: {}	Listy neznámého druhu: {}
 Shield clamp	Stínicí svorka
 Shield of bus cable {} is not connected at both ends	Stínění sběrnicového kabelu {} není připojeno na obou koncích
 Shield of motor cable {} must be connected at both ends	Stínění motorového kabelu {} musí být připojeno na obou koncích
@@ -1635,7 +1644,6 @@ Tap	Závitník
 Tapped hole	Závitový otvor
 Tapping	Řezání závitů
 Target	Cíl
-Technical characteristics	Technické charakteristiky
 Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah
@@ -1659,6 +1667,7 @@ Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Text file	Textový soubor
+Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co by bylo možné importovat
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
@@ -1679,7 +1688,9 @@ The coordinates of the reference point must be numbers	Souřadnice referenčníh
 The coordinates of the reference point {} are not valid	Souřadnice referenčního bodu {} nejsou platné
 The corners of the plot boundary must be numbers	Rohy hranice pozemku musí být čísla
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Ukázkový projekt: vstupy a výstupy PLC, rozmístění skříně s lištami, kabelovými žlaby a přístroji ve dveřích, svazek dveří a kabel motoru.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Výkres je větší než kreslicí plocha stránky (listů: {}): volba přizpůsobení jej zmenší
 The embedded document {} is damaged	Vložený dokument {} je poškozen
+The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se při uložení ztratí
 The first column must be Key	První sloupec musí být Key
@@ -1690,6 +1701,7 @@ The function definition needs a key and a name	Definice funkce potřebuje klíč
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
 The item is no frame in an opening of a side wall	Prvek není rámeček v otvoru boční stěny
 The last page cannot be deleted	Poslední stránku nelze odstranit
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Patra vícepatrových svorek: svorky se stejným číslem byly umístěny do pater v jejich pořadí
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
@@ -1882,6 +1894,8 @@ Wavemeter	Vlnoměr
 Wearing part	Rychle opotřebitelný díl
 Weld stud	Přivařovací svorník
 Wetted material	Materiál ve styku s médiem
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Kde pokračují vodiče končící na odkazu ({}): žádný odkaz druhého listu neukazuje zpět
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Který odkaz pokračuje ve vodiči na druhém listu: počet dvojic odkazů spojených podle pořadí: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kdo schválil poslední revizi (kontrola); {rev.2.approved_by}: předchozí
 Width (mm)	Šířka (mm)
 Winding connection	Zapojení vinutí
@@ -2052,6 +2066,7 @@ yellow	žlutá
 {} lies outside page {}	{} leží mimo stránku {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují
+{} objects of a kind that is not known	Objekty neznámého druhu: {}
 {} of {} passed	{} z {} vyhovuje
 {} option assignments of deleted objects removed	Odebráno {} přiřazení voleb odstraněných objektů
 {} placed properties converted to property keys	{} umístěných vlastností převedeno na klíče vlastností

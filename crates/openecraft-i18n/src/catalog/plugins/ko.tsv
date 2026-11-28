@@ -310,6 +310,7 @@ Function aspect (=) of the page; the devices on the page move along	페이지의
 Function definition key	기능 정의 키
 Function filter (= A1, A*; empty = any)	기능 필터(= A1, A*, 비우면 모두)
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
+Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
 Gap between the devices on the rail in mm	레일 위 장치 간 간격(mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
@@ -722,10 +723,12 @@ Programs	프로그램
 Progress (%)	진행률(%)
 Project checks	프로젝트 검사
 Project exports	프로젝트 내보내기
+Project imports	프로젝트 가져오기
 Project languages, dictionary and translations	프로젝트 언어, 사전 및 번역
 Project reports	프로젝트 보고서
 Project statistics	프로젝트 통계
 Project templates	프로젝트 템플릿
+Projects of other programs opened as a project: Elektroplanung (.epr)	프로젝트로 여는 다른 프로그램의 프로젝트: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5\"})

@@ -197,6 +197,7 @@ Page of the export	Seite des Exports	Page de l'export	Página de la exportación
 Page template (list_page_templates) instead of kind	Seitenvorlage (list_page_templates) statt kind	Modèle de page (list_page_templates) au lieu de kind	Plantilla de página (list_page_templates) en lugar de kind
 Page {} has no embedded document	Seite {} hat kein eingebettetes Dokument	La page {} n'a pas de document intégré	La página {} no tiene documento incrustado
 Pages whose structure starts with this, e.g. =A1+CAB1	Seiten, deren Struktur damit beginnt, z. B. =A1+CAB1	Pages dont la structure commence par ceci, p. ex. =A1+CAB1	Páginas cuya estructura empieza por esto, p. ej. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parameter des Imports als Name=Wert, durch Kommas getrennt, z. B. fit=true	Paramètres de l'import sous la forme nom=valeur, séparés par des virgules, p. ex. fit=true	Parámetros de la importación como nombre=valor, separados por comas, p. ej. fit=true
 Part number to add	Hinzuzufügende Artikelnummer	Numéro d'article à ajouter	Número de artículo que se añadirá
 Part number to import from a vendor folder	Aus einem Herstellerordner zu importierende Artikelnummer	Numéro de pièce à importer du dossier fournisseur	Número de pieza que se importará de la carpeta del proveedor
 Part number to remove	Zu entfernende Artikelnummer	Numéro d'article à retirer	Número de artículo que se quitará

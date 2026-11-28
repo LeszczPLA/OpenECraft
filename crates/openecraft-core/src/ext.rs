@@ -16,7 +16,7 @@ pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send
 pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync;
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
-pub type ImportFn = dyn Fn(&[u8]) -> Result<Imported, String> + Send + Sync;
+pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -149,6 +149,9 @@ pub struct Importer {
     pub title: Text,
     /// File extensions without the dot, in lower case.
     pub extensions: Vec<String>,
+    /// What the user may choose for an import (the editor asks, the command line
+    /// takes them as options).
+    pub params: Vec<Param>,
     pub run: Arc<ImportFn>,
 }
 
@@ -224,8 +227,20 @@ impl Registry {
 
     /// An importer of the files with these extensions (without the dot).
     pub fn importer(&mut self, name: impl Into<String>, title: impl Into<Text>, extensions: &[&str], run: impl Fn(&[u8]) -> Result<Imported, String> + Send + Sync + 'static) -> &mut Self {
+        self.importer_with(name, title, extensions, Vec::new(), move |bytes, _| run(bytes))
+    }
+
+    /// An importer with parameters the user may choose.
+    pub fn importer_with(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        run: impl Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync + 'static,
+    ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.importers.push(Importer { name: name.into(), title: title.into(), extensions, run: Arc::new(run) });
+        self.importers.push(Importer { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
         self
     }
 

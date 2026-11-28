@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Az oldal fun
 Function definition key	Funkciódefiníció kulcsa
 Function filter (= A1, A*; empty = any)	Funkciószűrő (= A1, A*; üres = bármi)
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
+Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
 Gap between the devices on the rail in mm	A készülékek közötti hézag a sínen, mm-ben
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generálja a kapcsolási rajz azon erősáramú készülékeinek egyvonalas rajzát, amelyeknek még nincs, egy adott oldal utáni új áttekintő oldalon
@@ -728,10 +729,12 @@ Programs	Programok
 Progress (%)	Előrehaladás (%)
 Project checks	Projektellenőrzések
 Project exports	Projektexportok
+Project imports	Projektimportok
 Project languages, dictionary and translations	Projektnyelvek, szótár és fordítások
 Project reports	Projektkimutatások
 Project statistics	Projektstatisztika
 Project templates	Projektsablonok
+Projects of other programs opened as a project: Elektroplanung (.epr)	Más programok projektjei projektként megnyitva: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Tulajdonságkulcsok és értékek, pl. {\"device.rated_power\": \"5.5\"}

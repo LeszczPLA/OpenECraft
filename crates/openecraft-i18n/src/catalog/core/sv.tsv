@@ -474,6 +474,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetisk kompatibilitet: skärmade driv- och analogkablar, överspänningsskydd
 Electromagnetic contactor coil MC (JIS)	Elektromagnetisk kontaktorspole MC (JIS)
 Electronic (LSI)	Elektronisk (LSI)
+Elektroplanung project (.epr)	Elektroplanung-projekt (.epr)
 Element	Element
 Embedded document: attached to this page in the PDF export	Inbäddat dokument: bifogas till den här sidan i PDF-exporten
 Emergency stop	Nödstopp
@@ -719,6 +720,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Slagtålighet (IK)
+Imported A3 landscape, {} columns	Importerad A3 liggande, {} kolumner
+Imported A3 portrait, {} columns	Importerad A3 stående, {} kolumner
+Imported A4 landscape, {} columns	Importerad A4 liggande, {} kolumner
+Imported A4 portrait, {} columns	Importerad A4 stående, {} kolumner
 In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I taket, längs väggarna
@@ -1019,6 +1024,7 @@ Not a check scheme: {}	Inte ett kontrollschema: {}
 Not a number: {}	Inte ett tal: {}
 Not a packed project	Inte ett packat projekt
 Not a project database: {}	Ingen projektdatabas: {}
+Not a project of Elektroplanung (.epr)	Inget projekt från Elektroplanung (.epr)
 Not a settings scheme: {}	Inte ett inställningsschema: {}
 Not a structure template: {}	Inte en strukturmall: {}
 Not a valid JSON file: {}	Ingen giltig JSON-fil: {}
@@ -1368,6 +1374,7 @@ Rectangular punch	Rektangulär stans
 Rectifier / inverter AC/DC, bidirectional	Likriktare / växelriktare AC/DC, dubbelriktad
 Redline	Redline
 Redundancy	Redundans
+Reference to another page	Hänvisning till en annan sida
 Relay / contactor coil	Relä- / kontaktorspole
 Relay coil (NFPA)	Reläspole (NFPA)
 Relay coil K (GOST)	Reläspole K (GOST)
@@ -1448,6 +1455,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Salthaltsmätare
 Save reviews	Spara granskningar
 Scale 1:{}	Skala 1:{}
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Förminska blad vars ritning är större än sidans ritområde så att de får plats
 Scaling maximum	Skalering maximum
 Scaling minimum	Skalering minimum
 Schematic (multi-line)	Kretsschema (flerlinje)
@@ -1502,6 +1510,7 @@ Sheath material	Mantelmaterial
 Shed roof	Pulpettak
 Sheet number	Bladnummer
 Sheet steel	Stålplåt
+Sheets of a kind that is not known: {}	Blad av okänt slag: {}
 Shield clamp	Skärmklämma
 Shield of bus cable {} is not connected at both ends	Skärmen på busskabel {} är inte ansluten i båda ändar
 Shield of motor cable {} must be connected at both ends	Skärmen på motorkabel {} måste vara ansluten i båda ändar
@@ -1635,7 +1644,6 @@ Tap	Gängtapp
 Tapped hole	Gängat hål
 Tapping	Gängning
 Target	Mål
-Technical characteristics	Tekniska egenskaper
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
@@ -1659,6 +1667,7 @@ Terminal strips and PLC addresses	Plintrader och PLC-adresser
 Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
 Text file	Textfil
+Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The DXF file contains nothing that can be imported	DXF-filen innehåller inget som kan importeras
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
@@ -1679,7 +1688,9 @@ The coordinates of the reference point must be numbers	Referenspunktens koordina
 The coordinates of the reference point {} are not valid	Referenspunktens {} koordinater är ogiltiga
 The corners of the plot boundary must be numbers	Tomtgränsens hörn måste vara tal
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-in- och utgångar, skåplayout med skenor, kabelkanaler och dörrapparater, dörrkabelstam och motorkabel.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Ritningen på {} blad är större än sidans ritområde: alternativet för anpassning förminskar den
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
+The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till går förlorade vid sparande
 The first column must be Key	Den första kolumnen måste vara Key
@@ -1690,6 +1701,7 @@ The function definition needs a key and a name	Funktionsdefinitionen behöver en
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
 The last page cannot be deleted	Den sista sidan kan inte tas bort
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Våningarna hos våningsplintar: plintar med samma nummer har lagts på våningar i sin ordning
 The macro box has no items left	Makrorutan har inga objekt kvar
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
@@ -1882,6 +1894,8 @@ Wavemeter	Våglängdsmätare
 Wearing part	Slitdel
 Weld stud	Svetsbult
 Wetted material	Medieberört material
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Var {} ledningar som slutar på en hänvisning fortsätter: ingen hänvisning på det andra bladet pekar tillbaka
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Vilken hänvisning som fortsätter en ledning på det andra bladet: {} par av hänvisningar har kopplats ihop i sin ordning
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Vem som godkände den senaste revisionen (granskning); {rev.2.approved_by}: den före
 Width (mm)	Bredd (mm)
 Winding connection	Lindningskoppling
@@ -2052,6 +2066,7 @@ yellow	gul
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
+{} objects of a kind that is not known	{} objekt av okänt slag
 {} of {} passed	{} av {} godkända
 {} option assignments of deleted objects removed	{} alternativtilldelningar för borttagna objekt borttagna
 {} placed properties converted to property keys	{} placerade egenskaper konverterade till egenskapsnycklar

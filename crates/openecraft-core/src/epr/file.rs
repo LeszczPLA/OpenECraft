@@ -188,6 +188,8 @@ pub(super) struct Object {
     /// References: the plant they point to and the direction of the arrow in tenths
     /// of a degree.
     pub target: u64,
+    /// References: the sheet of that plant they point to.
+    pub target_sheet: u64,
     pub direction: i32,
 }
 
@@ -201,6 +203,8 @@ pub(super) struct Drawing {
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub(super) struct Sheet {
+    /// Unique inside its plant.
+    pub id: u64,
     pub name: String,
     pub location: String,
     /// 0 cover, 1 contents, 2 cross references, 3 schematic, 4 terminal diagram,
@@ -220,6 +224,8 @@ pub(super) struct Sheet {
 pub(super) mod sheet {
     pub const COVER: u8 = 0;
     pub const CONTENTS: u8 = 1;
+    pub const CROSS_REFERENCES: u8 = 2;
+    pub const FUSES: u8 = 5;
     pub const SCHEMATIC: u8 = 3;
     pub const TERMINALS: u8 = 4;
     pub const PARTS: u8 = 6;
@@ -232,6 +238,10 @@ pub(super) struct Plant {
     pub short: String,
     pub creator: String,
     pub number: String,
+    /// Width and height of the paper, upright.
+    pub paper: Pt,
+    /// The title block of the plant, when it has one of its own.
+    pub title: Option<TitleBlock>,
     pub paths: i32,
     pub zero_based: bool,
     /// Number and tag of the terminal strips.
@@ -239,6 +249,24 @@ pub(super) struct Plant {
     /// Id, name and number of the potential of the busbars.
     pub bars: Vec<(u64, String, i32)>,
     pub sheets: Vec<Sheet>,
+}
+
+/// A title block: its drawing with coordinates from 0 to 10 000 across the block.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub(super) struct TitleBlock {
+    /// In tenths of a millimetre.
+    pub height: i32,
+    pub records: Vec<Record>,
+    /// The texts of the drawing, numbered from 1.
+    pub texts: Vec<String>,
+}
+
+fn title_block(c: &Chunk) -> TitleBlock {
+    TitleBlock {
+        height: c.i32(0),
+        records: c.child("GRS").map(|g| (0..g.data.len() / 80).map(|i| Record::read(g, i * 80)).collect()).unwrap_or_default(),
+        texts: c.child("STR").map(Chunk::strings).unwrap_or_default(),
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -277,6 +305,10 @@ pub(super) struct Picture {
 #[derive(Clone, Debug, Default, PartialEq)]
 pub(super) struct File {
     pub name: String,
+    /// Days since 1899-12-30.
+    pub created: f64,
+    pub changed: f64,
+    pub title: Option<TitleBlock>,
     pub owner: String,
     pub customer: String,
     pub wire_types: Vec<WireType>,
@@ -338,9 +370,10 @@ fn placed(c: &Chunk) -> Placed {
 }
 
 fn wire(c: &Chunk) -> Wire {
-    let end = |at: usize| End { kind: c.u8(at), id: c.id(at + 8), pin: c.i32(at + 16) };
+    // The record of the first end has four bytes more in front of the id.
+    let end = |kind: usize, id: usize, pin: usize| End { kind: c.u8(kind), id: c.id(id), pin: c.i32(pin) };
     Wire {
-        ends: [end(0), end(20)],
+        ends: [end(0, 8, 16), end(20, 24, 32)],
         wire_type: c.i32(52),
         jumper: c.flag(57),
         points: c.all("VBP").map(|p| p.point(0)).collect(),
@@ -354,7 +387,7 @@ fn object(c: &Chunk) -> Object {
     match kind {
         object::TERMINAL => (o.strip, o.number) = (c.i32(32), c.i32(36)),
         object::BUSBAR => (o.bar, o.length) = (c.id(32), c.i32(40)),
-        object::REFERENCE => (o.target, o.direction) = (c.id(32), c.i32(56)),
+        object::REFERENCE => (o.target, o.target_sheet, o.direction) = (c.id(32), c.id(40), c.i32(56)),
         _ => {}
     }
     o
@@ -362,6 +395,7 @@ fn object(c: &Chunk) -> Object {
 
 fn sheet(c: &Chunk) -> Sheet {
     let mut s = Sheet {
+        id: c.id(72),
         name: c.text(0, 51),
         location: c.text(51, 21),
         kind: c.u8(88),
@@ -394,6 +428,8 @@ fn plant(c: &Chunk) -> Plant {
         short: c.text(55, 11),
         creator: c.text(66, 50),
         number: c.text(116, 20),
+        paper: c.point(152),
+        title: c.child("FUS").map(title_block),
         paths: c.i32(176),
         zero_based: c.flag(196),
         strips: c.all("KLM").map(|k| (k.i32(52), child_text(k, "TIT"))).collect(),
@@ -407,6 +443,9 @@ impl File {
         let rgb = |c: &Chunk, at: usize| [c.u8(at), c.u8(at + 1), c.u8(at + 2)];
         File {
             name: prj.text(0, 100),
+            created: prj.f64(120),
+            changed: prj.f64(136),
+            title: prj.child("FUS").map(title_block),
             owner: child_text(prj, "TIT"),
             customer: child_text(prj, "WRT"),
             wire_types: prj.all("LTG").map(|c| WireType { number: c.i32(36), name: c.text(0, 20), cross_section: c.i32(20) }).collect(),

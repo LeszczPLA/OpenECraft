@@ -972,10 +972,12 @@ Import macros…	导入宏…
 Import page templates…	导入页模板…
 Import parts (CSV / JSON)…	导入部件 (CSV / JSON)…
 Import parts…	导入部件…
+Import project of another program…	导入其他程序的项目…
 Import settings…	导入设置…
 Import symbol library…	导入符号库…
 Import symbol table…	导入符号表…
 Imported	已导入
+Imported {}	已导入 {}
 Imported {} entries of the property library	已导入属性库的 {} 个条目
 Imported {} into the parts database	已将 {} 导入部件数据库
 Imported {} macros	已导入 {} 个宏
@@ -984,6 +986,7 @@ Imported {} parts into the database	已将 {} 个部件导入数据库
 Imported {} rule sets	已导入 {} 个规则集
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	已导入 {} 个站、{} 个模块、{} 个总线系统、{} 个连接；已更改 {} 个地址和 {} 个文本
 Imported {} title blocks and {} report schemes	已导入 {} 个标题栏和 {} 个报表方案
+Imported {}. Not imported: {}	已导入 {}。未导入：{}
 Importing {} from the parts server…	正在从部件服务器导入 {}…
 Import…	导入…
 In development: not released yet	开发中：尚未发布
@@ -1324,6 +1327,7 @@ No free place is left for {} in this enclosure	此机柜中已没有可放置 {}
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	尚无地面光伏阵列：场地上打入式立柱上的倾斜支架排。
 No gesture	无动作
 No harnesses defined.	未定义线束。
+No importer reads {}	没有可读取 {} 的导入器
 No inverter	无逆变器
 No jump: plain crossing, connections have dots	无跳线：普通交叉，连接处有圆点
 No local recovery copy of these changes has been written yet	尚未写入这些更改的本地恢复副本
@@ -1461,6 +1465,7 @@ Opens	开启方式
 Opens its properties (in the 3D view: turns the view to it)	打开其属性（在三维视图中：将视图转向它）
 Opens the page of the release	打开该版本的页面
 Opens the pages for printing in the browser with its print dialog	在浏览器中打开页并使用其打印对话框打印
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	将其他程序（如 Elektroplanung (.epr)）的项目文件作为新项目打开
 Open…	打开…
 Operations / year	操作次数 / 年
 Option	选项
@@ -1657,6 +1662,7 @@ Project default; pages can choose their own in the page properties	项目默认�
 Project file	项目文件
 Project file…	项目文件…
 Project information	项目信息
+Project of another program	其他程序的项目
 Project on the project server	项目服务器上的项目
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	项目部件是存储在此项目中的副本；它们用于物料清单和项目检查。
 Project properties changed in {} projects	已在 {} 个项目中更改项目属性
@@ -2611,6 +2617,7 @@ x y	x y
 {} corner points	{} 个拐点
 {} corners	{} 个角点
 {} corners, {} m², {} m round	{} 个角点，{} m²，周长 {} m
+{} could not be imported.	无法导入 {}。
 {} details	{} 详细信息
 {} device descriptions imported	已导入 {} 个设备描述
 {} devices	{} 个设备

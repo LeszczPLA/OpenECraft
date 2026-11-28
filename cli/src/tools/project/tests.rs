@@ -100,7 +100,7 @@ fn projects_of_other_programs_are_imported() {
     let mut s = session();
     let info = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap() })).unwrap();
     assert_eq!((&info["name"], &info["importer"], &info["pages"]), (&json!("Garage"), &json!("epr"), &json!(1)));
-    assert!(!info["not_imported"].as_array().unwrap().is_empty());
+    assert!(info["not_imported"].as_array().unwrap().is_empty());
     // The import has no file of its own: saving needs a path, and it counts as unsaved.
     assert_eq!(info["unsaved"], true);
     assert!(run(&mut s, "save_project", json!({})).is_err());
@@ -119,4 +119,10 @@ fn projects_of_other_programs_are_imported() {
     assert!(err.contains("nope") && err.contains("epr (.epr)"), "{err}");
     assert!(run(&mut s, "import_project", json!({ "path": other.to_str().unwrap(), "importer": "epr" })).is_err());
     assert_eq!(s.project().unwrap().info.name, "Garage");
+
+    // The parameters of the importer are options.
+    let fit = json!({ "path": file.to_str().unwrap(), "options": "fit=true", "discard": true });
+    assert_eq!(run(&mut s, "import_project", fit).unwrap()["name"], "Garage");
+    let err = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "options": "shrink=true", "discard": true })).unwrap_err();
+    assert!(err.contains("shrink"), "{err}");
 }

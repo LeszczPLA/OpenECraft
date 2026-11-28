@@ -969,10 +969,12 @@ Import macros…	매크로 가져오기…
 Import page templates…	페이지 템플릿 가져오기…
 Import parts (CSV / JSON)…	부품 가져오기(CSV / JSON)…
 Import parts…	부품 가져오기…
+Import project of another program…	다른 프로그램의 프로젝트 가져오기…
 Import settings…	설정 가져오기…
 Import symbol library…	심볼 라이브러리 가져오기…
 Import symbol table…	심볼 테이블 가져오기…
 Imported	가져옴
+Imported {}	{} 가져옴
 Imported {} entries of the property library	속성 라이브러리 항목 {}개를 가져왔습니다
 Imported {} into the parts database	{}을(를) 부품 데이터베이스로 가져옴
 Imported {} macros	매크로 {}개 가져옴
@@ -981,6 +983,7 @@ Imported {} parts into the database	부품 {}개를 데이터베이스로 가져
 Imported {} rule sets	규칙 세트 {}개 가져옴
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	스테이션 {}개, 모듈 {}개, 버스 시스템 {}개, 연결 {}개 가져옴. 주소 {}개 및 텍스트 {}개 변경됨
 Imported {} title blocks and {} report schemes	표제란 {}개 및 보고서 스키마 {}개 가져옴
+Imported {}. Not imported: {}	{} 가져옴. 가져오지 않음: {}
 Importing {} from the parts server…	부품 서버에서 {} 가져오는 중…
 Import…	가져오기…
 In development: not released yet	개발 중: 아직 출시되지 않음
@@ -1321,6 +1324,7 @@ No free place is left for {} in this enclosure	이 외함에는 {}을(를) 놓�
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	아직 지상형 태양광 어레이가 없습니다: 부지의 항타 말뚝 위에 기울어진 가대 열.
 No gesture	제스처 없음
 No harnesses defined.	정의된 하네스가 없습니다.
+No importer reads {}	{}을(를) 읽는 가져오기 도구가 없습니다
 No inverter	인버터 없음
 No jump: plain crossing, connections have dots	점프 없음: 단순 교차, 연결에 점 표시
 No local recovery copy of these changes has been written yet	이 변경 내용의 로컬 복구 사본이 아직 기록되지 않았습니다
@@ -1458,6 +1462,7 @@ Opens	열림 방식
 Opens its properties (in the 3D view: turns the view to it)	속성을 엽니다 (3D 뷰에서: 뷰를 그쪽으로 돌림)
 Opens the page of the release	릴리스 페이지를 엽니다
 Opens the pages for printing in the browser with its print dialog	브라우저의 인쇄 대화 상자로 인쇄할 페이지를 엽니다
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr)과 같은 다른 프로그램의 프로젝트 파일을 새 프로젝트로 엽니다
 Open…	열기…
 Operations / year	동작 횟수 / 년
 Option	옵션
@@ -1653,6 +1658,7 @@ Project default; pages can choose their own in the page properties	프로젝트 
 Project file	프로젝트 파일
 Project file…	프로젝트 파일…
 Project information	프로젝트 정보
+Project of another program	다른 프로그램의 프로젝트
 Project on the project server	프로젝트 서버의 프로젝트
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	프로젝트 부품은 이 프로젝트에 저장된 복사본으로, 자재 명세서와 프로젝트 검사에 사용됩니다.
 Project properties changed in {} projects	프로젝트 {}개의 프로젝트 속성을 변경했습니다
@@ -2608,6 +2614,7 @@ x y	x y
 {} corner points	꺾임점 {}개
 {} corners	꼭짓점 {}개
 {} corners, {} m², {} m round	꼭짓점 {}개, {} m², 둘레 {} m
+{} could not be imported.	{}을(를) 가져올 수 없습니다.
 {} details	세부 정보 {}개
 {} device descriptions imported	장치 설명 {}개 가져옴
 {} devices	장치 {}개

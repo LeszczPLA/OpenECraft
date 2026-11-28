@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Aspectul de 
 Function definition key	Cheia definiției de funcție
 Function filter (= A1, A*; empty = any)	Filtru de funcție (= A1, A*; gol = oricare)
 Further device tags of the loop, separated by commas or blanks	Alți identificatori de dispozitiv ai buclei, separați prin virgule sau spații
+Fuse overview	Prezentare generală a siguranțelor
 Gap between devices side by side	Distanță între dispozitive alăturate
 Gap between the devices on the rail in mm	Distanța dintre dispozitivele de pe șină în mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Generează o schemă monofilară a dispozitivelor de putere din schemă care nu au încă una, pe o pagină de ansamblu nouă după o pagină
@@ -728,10 +729,12 @@ Programs	Programe
 Progress (%)	Progres (%)
 Project checks	Verificări de proiect
 Project exports	Exporturi de proiect
+Project imports	Importuri de proiecte
 Project languages, dictionary and translations	Limbile proiectului, dicționar și traduceri
 Project reports	Rapoarte de proiect
 Project statistics	Statistici proiect
 Project templates	Șabloane de proiect
+Projects of other programs opened as a project: Elektroplanung (.epr)	Proiecte ale altor programe deschise ca proiect: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5\"}

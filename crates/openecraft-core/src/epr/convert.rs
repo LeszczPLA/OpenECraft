@@ -1,12 +1,14 @@
 //! An `.epr` file as a project: plants become functions (`=`), sheets pages, the
 //! symbols of the file project symbols with their drawing and connection points.
 
-use super::file::{self, end, kind, object, sheet, File, Placed, Plant, Sheet, Symbol};
+use super::file::{self, end, kind, object, sheet, File, Placed, Plant, Pt, Sheet, Symbol, TitleBlock};
 use super::symbol::{self, mm, Drawn};
-use super::Import;
+use super::{Import, Options};
 use crate::frame::{Labels, Paper, PlotFrame};
 use crate::geom::{p, P};
 use crate::model::document::Document;
+use crate::model::forms::{Form, FormItem, Show};
+use crate::model::structure::{Aspect, Entry};
 use crate::model::symlib::{UserPin, UserSymbol};
 use crate::model::*;
 use crate::structure;
@@ -23,8 +25,15 @@ const TERMINAL: &str = "user:epr_terminal";
 const BUSBAR: &str = "user:epr_busbar";
 const REFERENCE: &str = "user:epr_reference";
 const NOTE: &str = "user:epr_note";
+/// The report of the built-in plugins that lists the protective devices.
+const FUSE_OVERVIEW: &str = "fuse_overview";
 /// Radius of the circle of a terminal: the wires end on it.
 const TERMINAL_R: f32 = 0.8;
+/// The border of the pages and the strip of the column numbers inside it, in mm.
+const MARGIN: f32 = 5.0;
+const STRIP: f32 = 5.0;
+/// How far a drawing may reach over the drawing area before it counts as too large.
+const SLACK: f32 = 3.0;
 /// How far a wire end may be from what it names to be led there: the names of a
 /// file are not always up to date.
 const REACH: f32 = 2.0;
@@ -227,6 +236,149 @@ fn helper_symbol(key: &str) -> UserSymbol {
     }
 }
 
+/// How the drawing of a sheet lies on its page: scaled about a point and moved.
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct View {
+    factor: f32,
+    about: P,
+    moved: P,
+}
+
+impl View {
+    const SAME: View = View { factor: 1.0, about: P { x: 0.0, y: 0.0 }, moved: P { x: 0.0, y: 0.0 } };
+
+    fn at(self, q: Pt) -> P {
+        self.of(mm(q))
+    }
+
+    fn of(self, q: P) -> P {
+        self.about + (q - self.about) * self.factor + self.moved
+    }
+
+    /// The view that brings the drawing `min`..`max` into the area `a`..`b`.
+    fn fit((min, max): (P, P), (a, b): (P, P)) -> View {
+        let part = |have: f32, want: f32| if have > want && have > 0.0 { want / have } else { 1.0 };
+        let factor = part(max.x - min.x, b.x - a.x).min(part(max.y - min.y, b.y - a.y));
+        let scaled = View { factor, about: a, moved: p(0.0, 0.0) };
+        let (min, max) = (scaled.of(min), scaled.of(max));
+        let back = |low: f32, high: f32, from: f32, to: f32| if low < from { from - low } else if high > to { to - high } else { 0.0 };
+        View { moved: p(back(min.x, max.x, a.x, b.x), back(min.y, max.y, a.y, b.y)), ..scaled }
+    }
+}
+
+/// A reference that continues a wire, to find the one it continues on.
+struct Reference {
+    /// Plant, sheet and id of the object.
+    at: (usize, usize, u64),
+    /// Plant and sheet it points to.
+    target: Option<(usize, usize)>,
+    pos: Pt,
+    text: String,
+    column: i32,
+    /// Its sheet and current path as the old program writes them: `2.1`.
+    place: String,
+}
+
+/// What the title block of the old program shows for a placeholder.
+const TITLE_FIELDS: [(&str, &str); 16] = [
+    ("%Projekt", "{project}"),
+    ("%Erstellt", "{prop:Created}"),
+    ("%Geändert", "{date}"),
+    ("%Datum", "{date}"),
+    ("%Name", "{page.description}"),
+    ("%Von", "{creator}"),
+    ("%Seite", "{page.name}"),
+    ("%Anzahl", "{sheets}"),
+    ("%Max", "{sheets}"),
+    ("%Status", "{rev.status}"),
+    ("%Ort", "{page.location}"),
+    ("%ZNR", "{prop:page.drawing_number}"),
+    ("%Next", "{page.next}"),
+    ("%Prev", "{page.previous}"),
+    ("%Owner", "{prop:project.end_customer}"),
+    ("%Kunde", "{prop:project.customer}"),
+];
+/// Height of a title block that does not say its own, in mm.
+const TITLE_HEIGHT: f32 = 15.0;
+/// Font size of a text of a title block for the height of its line.
+const TITLE_FILL: f32 = 0.7;
+const TITLE_LINE: f32 = 0.25;
+
+/// A text of a title block with the placeholders of this program; `plant` is what
+/// the name of the plant is shown as.
+fn title_text(text: &str, plant: &str) -> String {
+    let text = text.replace("\r\n", "\n");
+    let mut out = String::new();
+    let mut rest = text.as_str();
+    while let Some(c) = rest.chars().next() {
+        if c == '%' {
+            if let Some(tail) = rest.strip_prefix("%Anlage") {
+                out.push_str(plant);
+                rest = tail;
+                continue;
+            }
+            if let Some((name, value)) = TITLE_FIELDS.iter().find(|(name, _)| rest.starts_with(name)) {
+                out.push_str(value);
+                rest = &rest[name.len()..];
+                continue;
+            }
+            // A placeholder that has no counterpart shows nothing.
+            let word = rest[1..].chars().take_while(|c| c.is_alphanumeric()).map(char::len_utf8).sum::<usize>();
+            rest = &rest[1 + word..];
+            continue;
+        }
+        match c {
+            '{' => out.push_str("{{"),
+            '}' => out.push_str("}}"),
+            _ => out.push(c),
+        }
+        rest = &rest[c.len_utf8()..];
+    }
+    out
+}
+
+/// A day counted from 1899-12-30 as `2026-11-28`; nothing for no day.
+fn date(days: f64) -> String {
+    if !days.is_finite() || days < 1.0 {
+        return String::new();
+    }
+    let z = days.floor() as i64 - 25_569 + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let (day, month) = (doy - (153 * mp + 2) / 5 + 1, if mp < 10 { mp + 3 } else { mp - 9 });
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    format!("{year:04}-{month:02}-{day:02}")
+}
+
+/// Width and height of the paper of a sheet in mm, as it is drawn.
+fn paper(plant: &Plant, sh: &Sheet) -> (f32, f32) {
+    let (w, h) = if plant.paper.0 > 0 && plant.paper.1 > 0 { (plant.paper.0.min(plant.paper.1), plant.paper.0.max(plant.paper.1)) } else { (2100, 2970) };
+    let (w, h) = (w as f32 / 10.0, h as f32 / 10.0);
+    if sh.portrait { (w, h) } else { (h, w) }
+}
+
+/// The current path of a sheet a point lies in, as the old program numbers them.
+fn column(plant: &Plant, sh: &Sheet, x: i32) -> i32 {
+    let columns = if sh.paths > 0 { sh.paths } else { plant.paths }.max(1);
+    let (left, right) = (MARGIN + STRIP, paper(plant, sh).0 - MARGIN);
+    let n = ((x as f32 / 10.0 - left) / (right - left) * columns as f32).floor() as i32;
+    n.clamp(0, columns - 1) + i32::from(!plant.zero_based)
+}
+
+/// The points a primitive of a symbol reaches.
+fn reach(prim: &Prim) -> Vec<P> {
+    match prim {
+        Prim::Line { a, b, .. } => vec![*a, *b],
+        Prim::Poly { pts, .. } | Prim::Path { pts, .. } => pts.clone(),
+        Prim::Circle { c, r, .. } => vec![*c - p(*r, *r), *c + p(*r, *r)],
+        Prim::Text { pos, .. } => vec![*pos],
+        _ => Vec::new(),
+    }
+}
+
 /// What a tag belongs to: the plant, the location of the sheet and the tag.
 type Device<'a> = (usize, &'a str, String);
 /// A placed symbol of a tag: its rank for the main function, its id, its class and
@@ -245,8 +397,16 @@ struct Converter<'a> {
     helpers: BTreeSet<&'static str>,
     /// The function (=) of the pages of each plant.
     functions: Vec<String>,
-    /// How many references with a text continue a wire.
-    references: HashMap<String, usize>,
+    /// The name of the references that continue a wire, by plant, sheet and object.
+    labels: HashMap<(usize, usize, u64), String>,
+    /// References joined by their order, and those that found no other end.
+    by_order: usize,
+    unpaired: usize,
+    options: Options,
+    /// How the sheet that is converted lies on its page.
+    view: View,
+    /// Sheets whose drawing is larger than the drawing area.
+    oversized: usize,
     /// Terminals of a strip that were seen: their number gives the level of the next.
     terminals: HashMap<(String, i32), u8>,
     skipped: Vec<String>,
@@ -256,7 +416,7 @@ struct Converter<'a> {
 }
 
 impl<'a> Converter<'a> {
-    fn new(file: &'a File) -> Converter<'a> {
+    fn new(file: &'a File, options: Options) -> Converter<'a> {
         let mut prj = Project::default();
         prj.pages.clear();
         Converter {
@@ -268,7 +428,12 @@ impl<'a> Converter<'a> {
             roles: HashMap::new(),
             helpers: BTreeSet::new(),
             functions: Vec::new(),
-            references: HashMap::new(),
+            labels: HashMap::new(),
+            by_order: 0,
+            unpaired: 0,
+            options,
+            view: View::SAME,
+            oversized: 0,
             terminals: HashMap::new(),
             skipped: Vec::new(),
             parameters: false,
@@ -384,30 +549,254 @@ impl<'a> Converter<'a> {
         key.to_string()
     }
 
-    fn frame(&mut self, plant: &Plant, sh: &Sheet) -> String {
+    /// The plot frame of a sheet, with the title block of the file as its form.
+    fn frame(&mut self, pi: usize, sh: &Sheet) -> String {
+        let plant = &self.file.plants[pi];
         let columns = if sh.paths > 0 { sh.paths } else { plant.paths }.clamp(1, 40) as usize;
-        let name = if sh.portrait { tr_fmt!("Imported A4 portrait, {} columns", columns) } else { tr_fmt!("Imported A4 landscape, {} columns", columns) };
+        let a3 = plant.paper.0.max(plant.paper.1) >= 4000;
+        let name = match (a3, sh.portrait) {
+            (false, true) => tr_fmt!("Imported A4 portrait, {} columns", columns),
+            (false, false) => tr_fmt!("Imported A4 landscape, {} columns", columns),
+            (true, true) => tr_fmt!("Imported A3 portrait, {} columns", columns),
+            (true, false) => tr_fmt!("Imported A3 landscape, {} columns", columns),
+        };
+        // A plant with a title block of its own has frames of its own.
+        let name = if plant.title.is_some() { format!("{name}, ={}", self.functions[pi]) } else { name };
         if !self.prj.forms.frames.iter().any(|f| f.name == name) {
-            self.prj.forms.frames.push(PlotFrame {
+            let mut frame = PlotFrame {
                 name: name.clone(),
-                paper: Paper::A4,
+                paper: if a3 { Paper::A3 } else { Paper::A4 },
                 landscape: !sh.portrait,
-                margin: 5.0,
-                strip: 5.0,
+                margin: MARGIN,
+                strip: STRIP,
                 columns,
                 rows: 1,
                 column_labels: if plant.zero_based { Labels::ZeroBasedNumbers } else { Labels::Numbers },
                 ..Default::default()
-            });
+            };
+            if let Some(title) = plant.title.as_ref().or(self.file.title.as_ref()) {
+                let form = self.title_form(title, &name, frame.title_scale(), frame.border().width());
+                self.prj.forms.title_blocks.push(form);
+                frame.title_block = name.clone();
+            }
+            self.prj.forms.frames.push(frame);
         }
         name
     }
 
-    fn page(&mut self, plant: &Plant, function: &str, sh: &Sheet, names: &mut BTreeSet<String>) -> Option<Page> {
+    /// The title block of the file as a form: it is drawn `scale` times as large as
+    /// the form says and `width` mm wide, at the bottom of the area of title blocks.
+    fn title_form(&self, title: &TitleBlock, name: &str, scale: f32, width: f32) -> Form {
+        let height = if title.height > 0 { title.height as f32 / 10.0 } else { TITLE_HEIGHT };
+        let at = |q: Pt| p(q.0 as f32 / 10_000.0 * width / scale, crate::frame::TITLE_H - (1.0 - q.1 as f32 / 10_000.0) * height / scale);
+        // One plant: its name; several: the description of the function of the page.
+        let plant = match self.file.plants.as_slice() {
+            [only] => title_text(only.name.trim(), ""),
+            _ => "{page.function.description}".to_string(),
+        };
+        let pad = 0.5 / scale;
+        let mut items = Vec::new();
+        for r in &title.records {
+            match r.kind {
+                kind::LINE => items.push(FormItem::Line { a: at(r.pts[0]), b: at(r.pts[1]), width: TITLE_LINE, color: None, dashed: false, show: Show::default() }),
+                kind::SYMBOL_TEXT => {
+                    let Some(text) = usize::try_from(r.text - 1).ok().and_then(|i| title.texts.get(i)) else { continue };
+                    let text = title_text(text, &plant);
+                    let (a, b) = (at(r.pts[0]), at(r.pts[1]));
+                    // A text that keeps lines free for a value of several lines starts at the top.
+                    let rows = text.split('\n').count().max(1) as f32;
+                    let size = (b.y - a.y).abs() * TITLE_FILL / rows;
+                    if text.trim().is_empty() || size <= 0.0 {
+                        continue;
+                    }
+                    let anchor = symbol::anchor(r.align);
+                    let x = match anchor {
+                        Anchor::Left => a.x.min(b.x) + pad,
+                        Anchor::Center => (a.x + b.x) / 2.0,
+                        Anchor::Right => a.x.max(b.x) - pad,
+                    };
+                    let y = if rows > 1.0 { a.y.min(b.y) + pad } else { (a.y + b.y) / 2.0 - size / 2.0 };
+                    items.push(FormItem::Text {
+                        pos: p(x, y),
+                        text: text.trim_end().to_string(),
+                        size,
+                        anchor,
+                        label: false,
+                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0),
+                        bold: false,
+                        italic: false,
+                        angle: 0.0,
+                        color: None,
+                        show: Show::default(),
+                    });
+                }
+                kind::PICTURE => items.push(FormItem::Image { a: at(r.pts[0]), b: at(r.pts[1]), picture: None, show: Show::default() }),
+                _ => {}
+            }
+        }
+        Form { name: name.to_string(), items }
+    }
+
+    /// The area a sheet is drawn in: inside the border and the column numbers, above
+    /// the title block.
+    fn area(&self, pi: usize, sh: &Sheet) -> (P, P) {
+        let plant = &self.file.plants[pi];
+        let (w, h) = paper(plant, sh);
+        let title = match plant.title.as_ref().or(self.file.title.as_ref()) {
+            Some(t) if t.height > 0 => t.height as f32 / 10.0,
+            Some(_) => TITLE_HEIGHT,
+            None => crate::frame::TITLE_H * ((w - 2.0 * MARGIN) / crate::frame::TITLE_W).min(1.0),
+        };
+        (p(MARGIN + STRIP, MARGIN + STRIP), p(w - MARGIN, h - MARGIN - title))
+    }
+
+    /// What the drawing of a sheet reaches, in mm on its paper.
+    fn bounds(&mut self, sh: &Sheet) -> Option<(P, P)> {
+        let mut pts: Vec<P> = sh.wires.iter().flat_map(|w| &w.points).map(|q| mm(*q)).collect();
+        // A contact mirror lies below its coil, wherever the file puts it.
+        for o in sh.objects.iter().filter(|o| o.kind != object::CONTACT_MIRROR) {
+            pts.push(mm(o.pos));
+            if o.kind == object::BUSBAR {
+                pts.push(mm((o.pos.0 + o.length.max(0), o.pos.1)));
+            }
+        }
+        for d in &sh.drawings {
+            let n = match d.record.kind {
+                kind::CURVE | kind::QUAD => 4,
+                kind::TRIANGLE => 3,
+                _ => 2,
+            };
+            pts.extend(d.record.pts[..n].iter().map(|q| mm(*q)));
+        }
+        for pl in &sh.placed {
+            let pos = mm(pl.pos);
+            let (rot, mirror) = orientation(pl.turns, pl.mirror_x, pl.mirror_y);
+            let scale = if pl.scale.is_finite() && pl.scale > 0.0 { pl.scale } else { 1.0 };
+            pts.push(pos);
+            if let Some(d) = self.drawn(Variant::of(pl)) {
+                let local = d.pins.iter().map(|q| q.pos).chain(d.prims.iter().flat_map(reach));
+                pts.extend(local.map(|q| pos + (q * scale).transform(rot, mirror)));
+            }
+        }
+        let first = *pts.first()?;
+        Some(pts.iter().fold((first, first), |(min, max), q| (p(min.x.min(q.x), min.y.min(q.y)), p(max.x.max(q.x), max.y.max(q.y)))))
+    }
+
+    /// The references that continue a wire get the name of the reference they continue
+    /// on: the one of the sheet they point to that points back. The file does not name
+    /// it; the text of a reference names the current path of the other one, and
+    /// without that the references of two sheets are joined in their order.
+    fn pair_references(&mut self) {
+        let file = self.file;
+        let mut refs: Vec<Reference> = Vec::new();
+        for (pi, plant) in file.plants.iter().enumerate() {
+            for (si, sh) in plant.sheets.iter().enumerate().filter(|(_, s)| s.kind == sheet::SCHEMATIC) {
+                for o in sh.objects.iter().filter(|o| o.kind == object::REFERENCE) {
+                    let pos = mm(o.pos);
+                    let named = sh.wires.iter().flat_map(|w| w.ends).any(|e| e.kind == end::REFERENCE && e.id == o.id);
+                    let touched = sh.wires.iter().flat_map(|w| w.points.windows(2)).any(|s| crate::geom::dist_to_segment(pos, mm(s[0]), mm(s[1])) < 0.01);
+                    // A busbar is a conductor too.
+                    let on_bar = sh.objects.iter().filter(|b| b.kind == object::BUSBAR).any(|b| crate::geom::dist_to_segment(pos, mm(b.pos), mm((b.pos.0 + b.length.max(0), b.pos.1))) < 0.01);
+                    if !named && !touched && !on_bar {
+                        continue;
+                    }
+                    let to = file.plants.iter().position(|a| a.id == o.target).unwrap_or(pi);
+                    let target = file.plants[to].sheets.iter().position(|s| s.id == o.target_sheet).map(|s| (to, s));
+                    let plant_name = file.plants.iter().position(|a| a.id == o.target).map(|i| format!("={}", self.functions[i]));
+                    let text = o.text.replace("%O", plant_name.as_deref().unwrap_or("")).trim().to_string();
+                    let column = column(plant, sh, o.pos.0);
+                    refs.push(Reference { at: (pi, si, o.id), target, pos: o.pos, text, column, place: format!("{}.{column}", sh.number) });
+                }
+            }
+        }
+        // The current path a text names: the number behind its last dot or slash.
+        let hint = |r: &Reference| r.text.rsplit(['.', '/']).next().filter(|_| r.text.contains(['.', '/'])).and_then(|n| n.trim().parse::<i32>().ok());
+        let points_back = |r: &Reference, other: &Reference| r.target == Some((other.at.0, other.at.1)) && other.target == Some((r.at.0, r.at.1)) && r.at != other.at;
+        let mut partner: Vec<Option<usize>> = vec![None; refs.len()];
+        // By the texts: each names the current path of the other; then those where only
+        // one of the two has such a text.
+        for both in [true, false] {
+            for i in 0..refs.len() {
+                if partner[i].is_some() {
+                    continue;
+                }
+                let back = |j: usize| if both { hint(&refs[j]) == Some(refs[i].column) } else { hint(&refs[j]).is_none() };
+                let fits = |j: usize| points_back(&refs[i], &refs[j]) && hint(&refs[i]) == Some(refs[j].column) && back(j);
+                let found: Vec<usize> = (0..refs.len()).filter(|j| partner[*j].is_none() && fits(*j)).collect();
+                if let [j] = found[..] {
+                    partner[i] = Some(j);
+                    partner[j] = Some(i);
+                }
+            }
+        }
+        // By their order from the top, where two sheets have as many for each other.
+        for i in 0..refs.len() {
+            if partner[i].is_some() {
+                continue;
+            }
+            let Some(to) = refs[i].target else { continue };
+            let here = (refs[i].at.0, refs[i].at.1);
+            let order = |list: &mut Vec<usize>| list.sort_by_key(|k| (refs[*k].pos.1, refs[*k].pos.0));
+            let mut from: Vec<usize> = (0..refs.len()).filter(|k| partner[*k].is_none() && (refs[*k].at.0, refs[*k].at.1) == here && refs[*k].target == Some(to)).collect();
+            let mut back: Vec<usize> = (0..refs.len()).filter(|k| partner[*k].is_none() && (refs[*k].at.0, refs[*k].at.1) == to && refs[*k].target == Some(here)).collect();
+            order(&mut from);
+            order(&mut back);
+            let pairs: Vec<(usize, usize)> = if here == to {
+                // References of one sheet to itself: two by two.
+                if from.len().is_multiple_of(2) { from.chunks(2).map(|c| (c[0], c[1])).collect() } else { Vec::new() }
+            } else if from.len() == back.len() {
+                from.into_iter().zip(back).collect()
+            } else {
+                Vec::new()
+            };
+            for (a, b) in pairs {
+                partner[a] = Some(b);
+                partner[b] = Some(a);
+                self.by_order += 1;
+            }
+        }
+        let mut used: HashMap<String, usize> = HashMap::new();
+        let mut unique = |name: String| {
+            let n = used.entry(name.clone()).or_insert(0);
+            *n += 1;
+            if *n > 1 { format!("{name} ({n})") } else { name }
+        };
+        for i in 0..refs.len() {
+            if self.labels.contains_key(&refs[i].at) {
+                continue;
+            }
+            match partner[i] {
+                Some(j) => {
+                    // The text of a reference says where the wire goes on; without a
+                    // text that is the place of the other one.
+                    let goes_to = |a: usize, b: usize| if refs[a].text.is_empty() { refs[b].place.as_str() } else { refs[a].text.as_str() };
+                    let mut texts = vec![goes_to(i, j), goes_to(j, i)];
+                    texts.sort_unstable();
+                    texts.dedup();
+                    let name = unique(texts.join(" / "));
+                    self.labels.insert(refs[i].at, name.clone());
+                    self.labels.insert(refs[j].at, name);
+                }
+                None => {
+                    // No other end: a name of its own, so that it is joined to nothing.
+                    self.unpaired += 1;
+                    let name = unique(format!("{} ?", if refs[i].text.is_empty() { &refs[i].place } else { &refs[i].text }));
+                    self.labels.insert(refs[i].at, name);
+                }
+            }
+        }
+    }
+
+    fn page(&mut self, at: (usize, usize), names: &mut BTreeSet<String>) -> Option<Page> {
+        let plant = &self.file.plants[at.0];
+        let sh = &plant.sheets[at.1];
         let kind = match sh.kind {
             sheet::SCHEMATIC => PageKind::Schematic,
             sheet::COVER => PageKind::Cover,
             sheet::CONTENTS => PageKind::Report(ReportKind::TableOfContents.into()),
+            // Objects with their sheet and current path: the device list.
+            sheet::CROSS_REFERENCES => PageKind::Report(ReportKind::DeviceList.into()),
+            sheet::FUSES => PageKind::Report(ReportId::new(FUSE_OVERVIEW)),
             sheet::TERMINALS => PageKind::Report(ReportKind::TerminalDiagram.into()),
             sheet::PARTS => PageKind::Report(ReportKind::BillOfMaterials.into()),
             _ => {
@@ -422,16 +811,32 @@ impl<'a> Converter<'a> {
             n += 1;
         }
         let mut page = Page::new(self.prj.new_id(), &name, &sh.name, kind);
-        page.function = function.to_string();
+        page.function = self.functions[at.0].clone();
         page.location = sh.location.trim().trim_start_matches('+').to_string();
-        page.frame = self.frame(plant, sh);
+        page.frame = self.frame(at.0, sh);
+        if !plant.number.trim().is_empty() {
+            page.values.insert("page.drawing_number".into(), plant.number.trim().to_string());
+        }
         if sh.kind == sheet::SCHEMATIC {
-            self.content(plant, sh, &mut page);
+            self.content(at, &mut page);
         }
         Some(page)
     }
 
-    fn content(&mut self, plant: &Plant, sh: &Sheet, page: &mut Page) {
+    fn content(&mut self, at: (usize, usize), page: &mut Page) {
+        let plant = &self.file.plants[at.0];
+        let sh = &plant.sheets[at.1];
+        // A drawing larger than the drawing area is scaled down when that is asked for.
+        self.view = View::SAME;
+        let (a, b) = self.area(at.0, sh);
+        if let Some((min, max)) = self.bounds(sh).filter(|(min, max)| min.x < a.x - SLACK || min.y < a.y - SLACK || max.x > b.x + SLACK || max.y > b.y + SLACK) {
+            if self.options.fit {
+                self.view = View::fit((min, max), (a, b));
+            } else {
+                self.oversized += 1;
+            }
+        }
+        let view = self.view;
         // Where a wire that names an object and a connection point has to end.
         let mut pins: HashMap<(u64, i32), P> = HashMap::new();
         for pl in &sh.placed {
@@ -445,7 +850,7 @@ impl<'a> Converter<'a> {
                 object::TERMINAL => self.terminal(plant, sh, o, page, &mut targets),
                 object::BUSBAR => {
                     let name = plant.bars.iter().find(|b| b.0 == o.bar).map_or(o.text.clone(), |b| b.1.clone());
-                    let (a, b) = (mm(o.pos), mm((o.pos.0 + o.length.max(0), o.pos.1)));
+                    let (a, b) = (view.at(o.pos), view.at((o.pos.0 + o.length.max(0), o.pos.1)));
                     if !a.same(b) {
                         page.wires.push(Wire { id: self.prj.new_id(), a, b, ..Default::default() });
                     }
@@ -453,32 +858,25 @@ impl<'a> Converter<'a> {
                     // runs through the start, which the name would join to the busbar.
                     let crossed = |q: P| {
                         let named = |w: &file::Wire| w.ends.iter().any(|e| e.kind == end::BUSBAR && e.id == o.id);
-                        sh.wires.iter().filter(|w| !named(w)).flat_map(|w| w.points.windows(2)).any(|s| crate::geom::on_segment_interior(q, mm(s[0]), mm(s[1])))
+                        sh.wires.iter().filter(|w| !named(w)).flat_map(|w| w.points.windows(2)).any(|s| crate::geom::on_segment_interior(q, view.at(s[0]), view.at(s[1])))
                     };
                     let at_end = crossed(a) && !crossed(b);
-                    let sym = self.helper(BUSBAR);
+                    let sym = symlib::scaled_key(&self.helper(BUSBAR), view.factor);
                     page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos: if at_end { b } else { a }, mirror: at_end, label: name, ..Default::default() });
                     targets.insert(o.id, Target::Line(a, b));
                 }
                 object::REFERENCE => {
-                    let pos = mm(o.pos);
-                    // "%O" stands for the plant the reference points to.
-                    let target = self.file.plants.iter().position(|a| a.id == o.target).map(|i| format!("={}", self.functions[i]));
-                    let label = o.text.replace("%O", target.as_deref().unwrap_or("")).trim().to_string();
-                    // A reference a wire ends on continues the wire on another page; others are notes.
-                    let named = sh.wires.iter().flat_map(|w| w.ends).any(|e| e.kind == end::REFERENCE && e.id == o.id);
-                    let touched = sh.wires.iter().flat_map(|w| w.points.windows(2)).any(|s| crate::geom::dist_to_segment(pos, mm(s[0]), mm(s[1])) < 0.01);
-                    let continues = named || touched;
-                    let sym = self.helper(if continues { REFERENCE } else { NOTE });
-                    // Which reference of the other page continues the wire is not in the
-                    // file: every one gets a name of its own, so that none is joined.
-                    let label = if continues {
-                        let n = self.references.entry(label.clone()).or_insert(0);
-                        *n += 1;
-                        format!("{label}.{n}").trim_start_matches('.').to_string()
-                    } else {
-                        label
+                    let pos = view.at(o.pos);
+                    // One that continues a wire has the name it shares with its other
+                    // end; the others are notes. "%O" stands for the plant it points to.
+                    let (key, label) = match self.labels.get(&(at.0, at.1, o.id)) {
+                        Some(name) => (REFERENCE, name.clone()),
+                        None => {
+                            let target = self.file.plants.iter().position(|a| a.id == o.target).map(|i| format!("={}", self.functions[i]));
+                            (NOTE, o.text.replace("%O", target.as_deref().unwrap_or("")).trim().to_string())
+                        }
                     };
+                    let sym = symlib::scaled_key(&self.helper(key), view.factor);
                     // The arrow of the symbol points to the right; directions are counter-clockwise.
                     let rot = ((3600 - o.direction.rem_euclid(3600)) as f32 / 900.0).round() as u8 % 4;
                     page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos, rot, label, ..Default::default() });
@@ -521,9 +919,10 @@ impl<'a> Converter<'a> {
             self.unknown += 1;
             return;
         };
-        let pos = mm(pl.pos);
+        let view = self.view;
+        let pos = view.at(pl.pos);
         let (rot, mirror) = orientation(pl.turns, pl.mirror_x, pl.mirror_y);
-        let scale = if pl.scale.is_finite() && pl.scale > 0.0 { pl.scale } else { 1.0 };
+        let scale = if pl.scale.is_finite() && pl.scale > 0.0 { pl.scale } else { 1.0 } * view.factor;
         let drawn = self.drawn.get(&Variant::of(pl)).cloned().unwrap_or_default();
         for q in &drawn.pins {
             pins.entry((pl.id, q.number)).or_insert(pos + (q.pos * scale).transform(rot, mirror));
@@ -543,15 +942,15 @@ impl<'a> Converter<'a> {
         if role != Role::Graphic {
             // The old program writes the tag from the point down, ending or starting there.
             let width = if pl.tag_align == 2 { entered.chars().count() as f32 * TAG_SIZE * LETTER } else { 0.0 };
-            s.tag_offset = Some(mm(pl.tag_at) - p(width, 0.0));
+            s.tag_offset = Some(mm(pl.tag_at) * view.factor - p(width, 0.0));
             let value = pl.value.trim();
             if !value.is_empty() {
                 let device = self.prj.devices.entry(tag.clone()).or_default();
                 device.values.entry("device.technical".into()).or_insert_with(|| value.to_string());
                 s.props.push(PlacedProp {
                     key: "device.technical".into(),
-                    offset: mm(pl.value_at) + p(0.0, VALUE_SIZE / 2.0),
-                    size: VALUE_SIZE,
+                    offset: (mm(pl.value_at) + p(0.0, VALUE_SIZE / 2.0)) * view.factor,
+                    size: VALUE_SIZE * view.factor,
                     anchor: symbol::anchor(pl.value_align),
                     ..Default::default()
                 });
@@ -568,23 +967,25 @@ impl<'a> Converter<'a> {
     }
 
     fn terminal(&mut self, plant: &Plant, sh: &Sheet, o: &file::Object, page: &mut Page, targets: &mut HashMap<u64, Target>) {
-        let c = mm(o.pos);
+        let view = self.view;
+        let radius = TERMINAL_R * view.factor;
+        let c = view.at(o.pos);
         // Lies in the direction of its wires: those that name it, else one through it.
         let ends: Vec<P> = sh
             .wires
             .iter()
             .flat_map(|w| [(w.ends[0], w.points.first()), (w.ends[1], w.points.last())])
             .filter(|(e, _)| e.kind == end::TERMINAL && e.id == o.id)
-            .filter_map(|(_, q)| q.map(|q| mm(*q)))
+            .filter_map(|(_, q)| q.map(|q| view.at(*q)))
             .collect();
         // Without such a wire: those that end on its circle.
         let ends = if ends.is_empty() {
-            let beside = |q: &P| q.dist(c) <= TERMINAL_R + 0.3 && !q.same(c);
-            sh.wires.iter().flat_map(|w| [w.points.first(), w.points.last()]).flatten().map(|q| mm(*q)).filter(beside).collect()
+            let beside = |q: &P| q.dist(c) <= radius + 0.3 && !q.same(c);
+            sh.wires.iter().flat_map(|w| [w.points.first(), w.points.last()]).flatten().map(|q| view.at(*q)).filter(beside).collect()
         } else {
             ends
         };
-        let through = sh.wires.iter().flat_map(|w| w.points.windows(2)).map(|s| (mm(s[0]), mm(s[1]))).find(|(a, b)| crate::geom::on_segment_interior(c, *a, *b));
+        let through = sh.wires.iter().flat_map(|w| w.points.windows(2)).map(|s| (view.at(s[0]), view.at(s[1]))).find(|(a, b)| crate::geom::on_segment_interior(c, *a, *b));
         let across = match (ends.is_empty(), through) {
             (false, _) => ends.iter().filter(|e| (e.x - c.x).abs() > (e.y - c.y).abs()).count() * 2 > ends.len(),
             (true, Some((a, b))) => (a.x - b.x).abs() > (a.y - b.y).abs(),
@@ -601,16 +1002,17 @@ impl<'a> Converter<'a> {
             self.prj.strips.entry(tag.clone()).or_default().levels.insert(label.clone(), *level);
             self.levels = true;
         }
-        let sym = self.helper(TERMINAL);
+        let sym = symlib::scaled_key(&self.helper(TERMINAL), view.factor);
         page.symbols.push(SymbolInst { id: self.prj.new_id(), sym, pos: c, rot, tag, label, ..Default::default() });
-        targets.insert(o.id, Target::Points(vec![c + p(0.0, -TERMINAL_R).transform(rot, false), c + p(0.0, TERMINAL_R).transform(rot, false)]));
+        targets.insert(o.id, Target::Points(vec![c + p(0.0, -radius).transform(rot, false), c + p(0.0, radius).transform(rot, false)]));
     }
 
     fn wire(&mut self, w: &file::Wire, pins: &HashMap<(u64, i32), P>, targets: &HashMap<u64, Target>, page: &mut Page, tees: &mut Vec<(P, P)>) {
         // A point on a straight run is no end of a wire here: it would join the wire to
         // one it only crosses there.
         let mut pts: Vec<P> = Vec::new();
-        for q in w.points.iter().map(|q| mm(*q)) {
+        let view = self.view;
+        for q in w.points.iter().map(|q| view.at(*q)) {
             while pts.len() >= 2 && crate::geom::dist_to_segment(pts[pts.len() - 1], pts[pts.len() - 2], q) < 0.005 {
                 pts.pop();
             }
@@ -662,7 +1064,8 @@ impl<'a> Converter<'a> {
     /// its circle from another direction is led to the nearer side.
     fn join_terminals(&mut self, sh: &Sheet, targets: &HashMap<u64, Target>, page: &mut Page) {
         for o in sh.objects.iter().filter(|o| o.kind == object::TERMINAL) {
-            let (c, Some(Target::Points(sides))) = (mm(o.pos), targets.get(&o.id)) else { continue };
+            let (c, Some(Target::Points(sides))) = (self.view.at(o.pos), targets.get(&o.id)) else { continue };
+            let radius = TERMINAL_R * self.view.factor;
             let side = |q: P| if sides[0].dist(q) <= sides[1].dist(q) { sides[0] } else { sides[1] };
             if let Some(i) = page.wires.iter().position(|w| w.contact_inside(c)) {
                 let (a, b) = (page.wires[i].a, page.wires[i].b);
@@ -670,7 +1073,7 @@ impl<'a> Converter<'a> {
                 page.wires[i].b = side(a);
                 page.wires.push(rest);
             }
-            let beside = |q: P| q.dist(c) <= TERMINAL_R + 0.3 && !q.same(sides[0]) && !q.same(sides[1]);
+            let beside = |q: P| q.dist(c) <= radius + 0.3 && !q.same(sides[0]) && !q.same(sides[1]);
             let ends: Vec<P> = page.wires.iter().flat_map(|w| [w.a, w.b]).filter(|q| beside(*q)).collect();
             for q in ends {
                 if !page.wires.iter().any(|w| (w.a.same(q) && w.b.same(side(q))) || (w.b.same(q) && w.a.same(side(q)))) {
@@ -682,13 +1085,15 @@ impl<'a> Converter<'a> {
 
     fn drawing(&mut self, d: &file::Drawing, page: &mut Page) {
         let r = &d.record;
-        let at = |i: usize| mm(r.pts[i]);
+        let view = self.view;
+        let at = |i: usize| view.at(r.pts[i]);
         let (width, color, dashed) = symbol::stroke(&self.file.pens, r.pen);
+        let width = width * view.factor;
         let id = self.prj.new_id();
         let shape = |kind, a: P, b: P, pts: Vec<P>, fill| Shape { id, kind, a, b, pts, dashed, width, color, fill, ..Default::default() };
         match r.kind {
             kind::LINE => page.shapes.push(shape(ShapeKind::Line, at(0), at(1), Vec::new(), false)),
-            kind::CURVE => page.shapes.push(shape(ShapeKind::Polyline, at(0), at(3), symbol::curve(&r.pts), false)),
+            kind::CURVE => page.shapes.push(shape(ShapeKind::Polyline, at(0), at(3), symbol::curve(&r.pts).into_iter().map(|q| view.of(q)).collect(), false)),
             kind::QUAD => {
                 let straight = r.pts[0].1 == r.pts[1].1 && r.pts[1].0 == r.pts[2].0 && r.pts[2].1 == r.pts[3].1 && r.pts[3].0 == r.pts[0].0;
                 page.shapes.push(if straight {
@@ -722,7 +1127,8 @@ impl<'a> Converter<'a> {
         if text.is_empty() {
             return;
         }
-        let (a, b) = (mm(r.pts[0]), mm(r.pts[1]));
+        let view = self.view;
+        let (a, b) = (view.at(r.pts[0]), view.at(r.pts[1]));
         let align = symbol::anchor(r.align);
         let pos = if r.angle != 0 {
             p(a.x.min(b.x), a.y.max(b.y))
@@ -738,7 +1144,7 @@ impl<'a> Converter<'a> {
             id: self.prj.new_id(),
             pos,
             text,
-            size: if r.size > 0 { r.size as f32 * PT } else { 3.0 },
+            size: if r.size > 0 { r.size as f32 * PT } else { 3.0 } * view.factor,
             color: Some(r.color).filter(|c| *c != [0, 0, 0]),
             angle: r.angle as f32,
             align: if r.angle != 0 { Anchor::Left } else { align },
@@ -754,7 +1160,7 @@ impl<'a> Converter<'a> {
     /// A table: its grid as lines, its cells as texts.
     fn table(&mut self, d: &file::Drawing, page: &mut Page) {
         let r = &d.record;
-        let (a, b) = (mm(r.pts[0]), mm(r.pts[1]));
+        let (a, b) = (self.view.at(r.pts[0]), self.view.at(r.pts[1]));
         let (columns, rows) = (r.columns.clamp(1, 100) as usize, r.rows.clamp(1, 1000) as usize);
         let (w, h) = ((b.x - a.x) / columns as f32, (b.y - a.y) / rows as f32);
         page.shapes.push(Shape { id: self.prj.new_id(), kind: ShapeKind::Rect, a, b, ..Default::default() });
@@ -783,6 +1189,8 @@ impl<'a> Converter<'a> {
         };
         set(&mut self.prj, "project.customer", &file.customer);
         set(&mut self.prj, "project.end_customer", &file.owner);
+        self.prj.info.date = date(file.changed.max(file.created));
+        set(&mut self.prj, "Created", &date(file.created));
         if let Some(plant) = file.plants.first() {
             self.prj.info.creator = plant.creator.trim().to_string();
             set(&mut self.prj, "project.number", &plant.number);
@@ -808,12 +1216,21 @@ impl<'a> Converter<'a> {
                 n += 1;
             }
         }
-        self.functions = functions.clone();
+        // The name of a plant describes its function: title blocks show it.
+        for (plant, function) in file.plants.iter().zip(&functions).filter(|(_, f)| !f.is_empty()) {
+            let name = plant.name.trim();
+            let description = name.strip_prefix('=').map_or(name, |rest| rest.split_once(char::is_whitespace).map_or("", |(_, d)| d.trim()));
+            if !description.is_empty() {
+                self.prj.structures.entries.push(Entry { aspect: Aspect::Function, id: function.clone(), description: description.to_string() });
+            }
+        }
+        self.functions = functions;
         self.assign_roles();
-        for (plant, function) in file.plants.iter().zip(&functions) {
+        self.pair_references();
+        for pi in 0..file.plants.len() {
             let mut names = BTreeSet::new();
-            for sh in &plant.sheets {
-                if let Some(page) = self.page(plant, function, sh, &mut names) {
+            for si in 0..file.plants[pi].sheets.len() {
+                if let Some(page) = self.page((pi, si), &mut names) {
                     self.prj.pages.push(page);
                 }
             }
@@ -821,16 +1238,21 @@ impl<'a> Converter<'a> {
         if self.prj.pages.is_empty() {
             self.prj.pages = Project::default().pages;
         }
-        let mut left_out = vec![tr("The title block of the old program: the pages get the title block of this project").to_string()];
+        let mut left_out = Vec::new();
         if !self.skipped.is_empty() {
-            left_out.push(tr_fmt!("Sheets the old program fills in itself: {}", self.skipped.join(", ")));
+            left_out.push(tr_fmt!("Sheets of a kind that is not known: {}", self.skipped.join(", ")));
         }
         if self.levels {
             left_out.push(tr("The levels of multi-level terminals: terminals with the same number were put on levels in their order").into());
         }
-        let continued: usize = self.references.values().sum();
-        if continued > 0 {
-            left_out.push(tr_fmt!("Where the {} wires that end on a reference continue: the file does not name the other end", continued));
+        if self.by_order > 0 {
+            left_out.push(tr_fmt!("Which reference continues a wire on the other sheet: {} pairs of references were joined in their order", self.by_order));
+        }
+        if self.unpaired > 0 {
+            left_out.push(tr_fmt!("Where {} wires that end on a reference continue: no reference of the other sheet points back", self.unpaired));
+        }
+        if self.oversized > 0 {
+            left_out.push(tr_fmt!("The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down", self.oversized));
         }
         if self.parameters {
             left_out.push(tr("Texts of symbols that show a parameter of the placed symbol").into());
@@ -864,8 +1286,13 @@ impl Target {
     }
 }
 
-pub(super) fn convert(file: &File) -> Import {
-    Converter::new(file).run()
+pub(super) fn convert_with(file: &File, options: Options) -> Import {
+    Converter::new(file, options).run()
+}
+
+#[cfg(test)]
+fn convert(file: &File) -> Import {
+    convert_with(file, Options::default())
 }
 
 #[cfg(test)]

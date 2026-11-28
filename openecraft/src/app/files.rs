@@ -482,13 +482,61 @@ impl App {
     }
 
     /// The project file of another program replaces the open project: it is read by
-    /// the importer for its file name and is not saved yet.
+    /// the importer for its file name and is not saved yet. An importer with
+    /// parameters asks for them first.
     pub(super) fn import_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = io::short_name(&loaded.name);
         let Some(importer) = self.plugins.importer_for(name).cloned() else {
             return self.notify_error(ctx, tr_fmt!("No importer reads {}", name));
         };
-        match (importer.run)(&loaded.bytes) {
+        if importer.params.is_empty() {
+            self.run_importer(ctx, &importer, name, &loaded.bytes, Map::new());
+        } else {
+            let texts = importer.params.iter().map(|_| String::new()).collect();
+            self.import_form = Some((importer, name.to_string(), loaded.bytes.clone(), texts));
+        }
+    }
+
+    /// The window with the parameters of an import.
+    pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
+        let Some((importer, name, bytes, mut texts)) = self.import_form.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, text(&importer.title).to_string(), "import_parameters", None);
+        let mut open = !esc;
+        let mut run = false;
+        let mut cancel = false;
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.label(name.as_str());
+            for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
+                if p.kind == openecraft_api::params::Kind::Bool {
+                    let mut on = t.trim() == "true";
+                    if ui.checkbox(&mut on, text(&p.help)).changed() {
+                        *t = on.to_string();
+                    }
+                } else {
+                    ui.horizontal(|ui| {
+                        ui.label(super::ribbon_ui::humanize(&p.name)).on_hover_text(text(&p.help));
+                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
+                    });
+                }
+            }
+            ui.horizontal(|ui| {
+                run = icons::text_button(ui, Icon::Download, tr("Import")).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if run {
+            match super::plugins_ui::form_args(&importer.params, &texts) {
+                Ok(args) => return self.run_importer(ctx, &importer, &name, &bytes, args),
+                Err(err) => self.notify_error(ctx, err),
+            }
+        }
+        if open && !cancel {
+            self.import_form = Some((importer, name, bytes, texts));
+        }
+    }
+
+    fn run_importer(&mut self, ctx: &egui::Context, importer: &openecraft_api::Importer, name: &str, bytes: &[u8], args: Map<String, serde_json::Value>) {
+        match (importer.run)(bytes, &Args(&args)) {
             Ok(got) => {
                 self.opened = None;
                 self.replace_project(got.project, None);

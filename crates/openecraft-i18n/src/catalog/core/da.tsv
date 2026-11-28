@@ -474,6 +474,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	Elektromagnetisk kompatibilitet: skærmede drev- og analogkabler, overspændingsbeskyttelse
 Electromagnetic contactor coil MC (JIS)	Elektromagnetisk kontaktorspole MC (JIS)
 Electronic (LSI)	Elektronisk (LSI)
+Elektroplanung project (.epr)	Elektroplanung-projekt (.epr)
 Element	Element
 Embedded document: attached to this page in the PDF export	Integreret dokument: vedhæftet denne side i PDF-eksporten
 Emergency stop	Nødstop
@@ -719,6 +720,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	Slagfasthed (IK)
+Imported A3 landscape, {} columns	Importeret A3 liggende, {} kolonner
+Imported A3 portrait, {} columns	Importeret A3 stående, {} kolonner
+Imported A4 landscape, {} columns	Importeret A4 liggende, {} kolonner
+Imported A4 portrait, {} columns	Importeret A4 stående, {} kolonner
 In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
@@ -1019,6 +1024,7 @@ Not a check scheme: {}	Ikke et kontrolskema: {}
 Not a number: {}	Ikke et tal: {}
 Not a packed project	Ikke et pakket projekt
 Not a project database: {}	Ikke en projektdatabase: {}
+Not a project of Elektroplanung (.epr)	Ikke et projekt fra Elektroplanung (.epr)
 Not a settings scheme: {}	Ikke et indstillingsskema: {}
 Not a structure template: {}	Ikke en strukturskabelon: {}
 Not a valid JSON file: {}	Ikke en gyldig JSON-fil: {}
@@ -1368,6 +1374,7 @@ Rectangular punch	Rektangulært stempel
 Rectifier / inverter AC/DC, bidirectional	Ensretter / vekselretter AC/DC, tovejs
 Redline	Redline
 Redundancy	Redundans
+Reference to another page	Henvisning til en anden side
 Relay / contactor coil	Relæ- / kontaktorspole
 Relay coil (NFPA)	Relæspole (NFPA)
 Relay coil K (GOST)	Relæspole K (GOST)
@@ -1448,6 +1455,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Saltholdighedsmåler
 Save reviews	Gem gennemsyn
 Scale 1:{}	Målestok 1:{}
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	Formindsk ark, hvis tegning er større end sidens tegneområde, så de passer
 Scaling maximum	Skalering maksimum
 Scaling minimum	Skalering minimum
 Schematic (multi-line)	Diagram (flerstreget)
@@ -1502,6 +1510,7 @@ Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
 Sheet number	Arknummer
 Sheet steel	Stålplade
+Sheets of a kind that is not known: {}	Ark af en ukendt slags: {}
 Shield clamp	Skærmklemme
 Shield of bus cable {} is not connected at both ends	Skærmen på buskablet {} er ikke tilsluttet i begge ender
 Shield of motor cable {} must be connected at both ends	Skærmen på motorkablet {} skal være tilsluttet i begge ender
@@ -1635,7 +1644,6 @@ Tap	Gevindtap
 Tapped hole	Gevindhul
 Tapping	Gevindskæring
 Target	Mål
-Technical characteristics	Tekniske karakteristika
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
@@ -1659,6 +1667,7 @@ Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Text file	Tekstfil
+Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -1679,7 +1688,9 @@ The coordinates of the reference point must be numbers	Referencepunktets koordin
 The coordinates of the reference point {} are not valid	Referencepunktets {} koordinater er ugyldige
 The corners of the plot boundary must be numbers	Grundgrænsens hjørner skal være tal
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Demoprojektet: PLC-ind- og udgange, tavlelayout med skinner, kabelkanaler og dørkomponenter, dørkabelbundt og motorkabel.
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	Tegningen på {} ark er større end sidens tegneområde: indstillingen til tilpasning formindsker den
 The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
+The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
 The file is empty	Filen er tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, går tabt ved lagring
 The first column must be Key	Den første kolonne skal være Key
@@ -1690,6 +1701,7 @@ The function definition needs a key and a name	Funktionsdefinitionen skal have e
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
 The item is no frame in an opening of a side wall	Elementet er ingen ramme i en åbning i en sidevæg
 The last page cannot be deleted	Den sidste side kan ikke slettes
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
@@ -1882,6 +1894,8 @@ Wavemeter	Bølgelængdemåler
 Wearing part	Sliddel
 Weld stud	Svejsebolt
 Wetted material	Medieberørt materiale
+Where {} wires that end on a reference continue: no reference of the other sheet points back	Hvor {} ledninger, der ender på en henvisning, fortsætter: ingen henvisning på det andet ark peger tilbage
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Hvilken henvisning der fortsætter en ledning på det andet ark: {} par af henvisninger er forbundet i deres rækkefølge
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Hvem der godkendte den seneste revision (gennemgang); {rev.2.approved_by}: den før
 Width (mm)	Bredde (mm)
 Winding connection	Viklingskobling
@@ -2052,6 +2066,7 @@ yellow	gul
 {} lies outside page {}	{} ligger uden for side {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringer tilhører elementer, der ikke længere findes
+{} objects of a kind that is not known	{} objekter af en ukendt slags
 {} of {} passed	{} af {} godkendt
 {} option assignments of deleted objects removed	{} optionstildelinger for slettede objekter fjernet
 {} placed properties converted to property keys	{} placerede egenskaber konverteret til egenskabsnøgler

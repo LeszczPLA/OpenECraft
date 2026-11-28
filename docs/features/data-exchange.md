@@ -143,20 +143,24 @@ the placed symbol.
 | --- | --- |
 | Plant | function (`=`) of its pages; a single plant without a designation needs none |
 | Schematic sheet | schematic page (A4, as many columns as the plant has current paths) with its location (`+`) |
-| Cover sheet, table of contents, terminal diagram, parts list | cover page and report pages, filled in by OpenECraft |
+| Cover sheet, table of contents, cross references, terminal diagram, fuse overview, parts list | cover page and report pages, filled in by OpenECraft: the cross references as the device list, the fuse overview as the report *Fuse overview* |
+| Title block | title block of the pages with the same lines, texts and placeholders; created, changed, creator, drawing number, owner and customer are properties of the project and its pages |
 | Placed symbol | project symbol with tag, function text, value (*Technical characteristics*) and part |
 | Contact with the tag of a coil or of another device | auxiliary function of that device, listed in its contact mirror |
 | Wire, busbar | wires; a busbar names its potential |
 | Terminal | terminal of its strip; terminals with the same number become the levels of one terminal |
-| Reference to another sheet | interruption point where a wire ends on it, else a note |
+| Reference to another sheet | interruption point where a wire or busbar ends on it, with the same name as the reference of the other sheet that points back; else a note |
 | Line, rectangle, circle, curve, text, table, picture | graphics, texts and images of the page |
 
 Wires are joined where the file names a connection, not where they happen to touch:
-the pages are set to *Require explicit wire junctions*. After the import a message lists
-what the file holds and the project does not: the title block of the old program, the
-sheets it fills in itself that have no counterpart here (cross references, fuse
-overview), and where wires that end on a reference continue. The file format is
-described in `docs/epr-format.md` of the repository.
+the pages are set to *Require explicit wire junctions*. The file does not say which
+reference of the other sheet continues a wire: two references are joined when their
+texts name each other's current path (`2.1` and `1.8`), else in their order from the top.
+A sheet whose drawing is larger than the drawing area of its page is scaled down when
+the import is told to (*Scale sheets … down to fit* in the dialog of the import, `fit=true`
+on the command line). After the import a message lists what the file holds and the
+project does not, such as references that were joined by their order or found no other
+end. The file format is described in `docs/epr-format.md` of the repository.
 
 ## Autodesk Vault
 

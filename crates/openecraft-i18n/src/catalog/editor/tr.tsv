@@ -983,10 +983,12 @@ Import macros…	Makroları içe aktar…
 Import page templates…	Sayfa şablonlarını içe aktar…
 Import parts (CSV / JSON)…	Parçaları içe aktar (CSV / JSON)…
 Import parts…	Parçaları içe aktar…
+Import project of another program…	Başka bir programın projesini içe aktar…
 Import settings…	Ayarları içe aktar…
 Import symbol library…	Sembol kütüphanesini içe aktar…
 Import symbol table…	Sembol tablosunu içe aktar…
 Imported	İçe aktarılan
+Imported {}	{} içe aktarıldı
 Imported {} entries of the property library	Özellik kütüphanesinin {} girişi içe aktarıldı
 Imported {} into the parts database	{}, parça veritabanına aktarıldı
 Imported {} macros	{} makro içe aktarıldı
@@ -995,6 +997,7 @@ Imported {} parts into the database	{} parça veritabanına aktarıldı
 Imported {} rule sets	{} kural seti içe aktarıldı
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} istasyon, {} modül, {} bus sistemi, {} bağlantı içe aktarıldı; {} adres ve {} metin değiştirildi
 Imported {} title blocks and {} report schemes	{} antet ve {} rapor düzeni içe aktarıldı
+Imported {}. Not imported: {}	{} içe aktarıldı. İçe aktarılmayan: {}
 Importing {} from the parts server…	{} parça sunucusundan içe aktarılıyor…
 Import…	İçe aktar…
 In development: not released yet	Geliştiriliyor: henüz yayınlanmadı
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Bu panoda {} için boş yer kalma
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Henüz arazi tipi PV dizisi yok: arsada çakma direkler üzerinde eğimli masa sıraları.
 No gesture	Hareket yok
 No harnesses defined.	Tanımlı kablo demeti yok.
+No importer reads {}	Hiçbir içe aktarıcı {} dosyasını okumuyor
 No inverter	İnvertör yok
 No jump: plain crossing, connections have dots	Atlama yok: düz kesişim, bağlantılarda nokta var
 No local recovery copy of these changes has been written yet	Bu değişikliklerin yerel kurtarma kopyası henüz yazılmadı
@@ -1482,6 +1486,7 @@ Opens	Açılış
 Opens its properties (in the 3D view: turns the view to it)	Özelliklerini açar (3B görünümde: görünümü ona çevirir)
 Opens the page of the release	Sürümün sayfasını açar
 Opens the pages for printing in the browser with its print dialog	Sayfaları yazdırmak için tarayıcıda yazdırma iletişim kutusuyla açar
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Elektroplanung (.epr) gibi başka bir programın proje dosyasını yeni proje olarak açar
 Open…	Aç…
 Operations / year	Çalışma / yıl
 Option	Seçenek
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Proje varsay�
 Project file	Proje dosyası
 Project file…	Proje dosyası…
 Project information	Proje bilgileri
+Project of another program	Başka bir programın projesi
 Project on the project server	Proje sunucusundaki proje
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Proje parçaları bu projede saklanan kopyalardır; malzeme listesi ve proje kontrolü için kullanılırlar.
 Project properties changed in {} projects	{} projede proje özellikleri değiştirildi
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} köşe noktası
 {} corners	{} köşe
 {} corners, {} m², {} m round	{} köşe, {} m², çevre {} m
+{} could not be imported.	{} içe aktarılamadı.
 {} details	{} ayrıntı
 {} device descriptions imported	{} cihaz tanımı içe aktarıldı
 {} devices	{} cihaz

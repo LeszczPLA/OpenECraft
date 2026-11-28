@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Sivun toimin
 Function definition key	Toimintomäärittelyn avain
 Function filter (= A1, A*; empty = any)	Toimintosuodatin (= A1, A*; tyhjä = mikä tahansa)
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
+Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
 Gap between the devices on the rail in mm	Laitteiden väli kiskolla millimetreinä
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Luo yksinapaisen kaavion niistä piirikaavion tehopiirin laitteista, joilla sitä ei vielä ole, uudelle yleiskuvasivulle annetun sivun jälkeen
@@ -728,10 +729,12 @@ Programs	Ohjelmat
 Progress (%)	Edistyminen (%)
 Project checks	Projektin tarkistukset
 Project exports	Projektin viennit
+Project imports	Projektien tuonnit
 Project languages, dictionary and translations	Projektin kielet, sanasto ja käännökset
 Project reports	Projektin raportit
 Project statistics	Projektin tilastot
 Project templates	Projektimallit
+Projects of other programs opened as a project: Elektroplanung (.epr)	Muiden ohjelmien projektit avattuna projektina: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property key	Ominaisuusavain
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ominaisuusavaimet ja arvot, esim. {\"device.rated_power\": \"5.5\"}

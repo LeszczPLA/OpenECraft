@@ -61,6 +61,10 @@ impl Chunk {
         f32::from_le_bytes(self.bytes(at))
     }
 
+    pub fn f64(&self, at: usize) -> f64 {
+        f64::from_le_bytes(self.bytes(at))
+    }
+
     /// The id of an object: the bits of its time stamp; 0 = none.
     pub fn id(&self, at: usize) -> u64 {
         u64::from_le_bytes(self.bytes(at))

@@ -310,6 +310,7 @@ Function aspect (=) of the page; the devices on the page move along	页的功能
 Function definition key	功能定义键
 Function filter (= A1, A*; empty = any)	功能筛选（= A1、A*；空 = 任意）
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
+Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
 Gap between the devices on the rail in mm	导轨上设备之间的间隙 (mm)
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
@@ -722,10 +723,12 @@ Programs	程序
 Progress (%)	进度 (%)
 Project checks	项目检查
 Project exports	项目导出
+Project imports	项目导入
 Project languages, dictionary and translations	项目语言、词典和翻译
 Project reports	项目报表
 Project statistics	项目统计
 Project templates	项目模板
+Projects of other programs opened as a project: Elektroplanung (.epr)	作为项目打开的其他程序的项目：Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	属性键和值，例如 {\"device.rated_power\": \"5.5\"}

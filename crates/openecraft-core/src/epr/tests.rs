@@ -155,14 +155,17 @@ fn a_project_becomes_pages_devices_and_connections() {
     assert_eq!((prj.info.name.as_str(), prj.info.creator.as_str()), ("Pumpenhaus", "Planer"));
     assert_eq!(prj.info.properties.get("project.customer").map(String::as_str), Some("Kunde GmbH"));
     assert_eq!(prj.info.properties.get("project.number").map(String::as_str), Some("ZN-1"));
-    // The plant is the function of its pages; the fuse overview has no counterpart.
-    assert_eq!(prj.pages.len(), 1);
+    // The plant is the function of its pages; the fuse overview is a report page.
+    assert_eq!(prj.pages.len(), 2);
+    assert_eq!((prj.pages[1].description.as_str(), prj.pages[1].kind), ("Sicherungsübersicht", PageKind::Report(crate::model::ReportId::new("fuse_overview"))));
+    assert_eq!(prj.structures.entries[0].description, "Hauptverteilung");
     let page = &prj.pages[0];
     assert_eq!((page.name.as_str(), page.description.as_str(), page.function.as_str(), page.location.as_str()), ("1", "Steuerung", "HV1", "EG"));
     assert_eq!(page.kind, PageKind::Schematic);
     let frame = crate::frame::of_page(prj, 0);
     assert_eq!((frame.paper, frame.landscape, frame.columns), (crate::frame::Paper::A4, true, 8));
-    assert!(got.left_out.iter().any(|l| l.contains("Sicherungsübersicht")), "{:?}", got.left_out);
+    assert!(got.left_out.is_empty(), "{:?}", got.left_out);
+    assert_eq!(page.values["page.drawing_number"], "ZN-1");
 
     // The coil is the main function of -K1, the contact with its tag an auxiliary one.
     let coil = &page.symbols[0];
@@ -247,7 +250,7 @@ fn named_ends(root: &chunk::Chunk, prj: &crate::model::Project) -> (usize, Vec<S
     let symbols: BTreeMap<u64, &file::Symbol> = file.symbols.iter().map(|s| (s.id, s)).collect();
     let (mut checked, mut missing) = (0, Vec::new());
     let mut pages = prj.pages.iter();
-    for sh in file.plants.iter().flat_map(|a| &a.sheets).filter(|s| matches!(s.kind, 0 | 1 | 3 | 4 | 6)) {
+    for sh in file.plants.iter().flat_map(|a| &a.sheets).filter(|s| s.kind <= 6) {
         let page = pages.next().unwrap();
         for w in &sh.wires {
             for e in w.ends.iter().filter(|e| e.kind == file::end::SYMBOL) {
@@ -270,7 +273,8 @@ fn named_ends(root: &chunk::Chunk, prj: &crate::model::Project) -> (usize, Vec<S
 /// (`OPENECRAFT_EPR_DIR=<folder with .epr files>`). Every file has to be read, the
 /// wire ends that name a connection point have to lie on it, and the project check
 /// finds no error in the large projects. `OPENECRAFT_EPR_SVG=<folder>` writes the
-/// pages of the files whose name contains `OPENECRAFT_EPR_SHOW`.
+/// pages of the files whose name contains `OPENECRAFT_EPR_SHOW`; with
+/// `OPENECRAFT_EPR_FIT` the sheets are scaled down to their pages.
 #[test]
 fn example_projects() {
     let Ok(dir) = std::env::var("OPENECRAFT_EPR_DIR") else { return };
@@ -285,7 +289,8 @@ fn example_projects() {
     for path in &paths {
         let bytes = std::fs::read(path).unwrap();
         assert!(is_epr(&bytes));
-        let got = import(&bytes).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+        let options = Options { fit: std::env::var("OPENECRAFT_EPR_FIT").is_ok() };
+        let got = import_with(&bytes, options).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let prj = &got.project;
         pages += prj.pages.len();
         let (checked, missing) = named_ends(&chunk::read(&bytes).unwrap(), prj);

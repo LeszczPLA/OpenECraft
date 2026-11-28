@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Sidans funkt
 Function definition key	Nyckel för funktionsdefinition
 Function filter (= A1, A*; empty = any)	Funktionsfilter (= A1, A*; tomt = valfritt)
 Further device tags of the loop, separated by commas or blanks	Ytterligare apparatbeteckningar för slingan, åtskilda med kommatecken eller blanksteg
+Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
 Gap between the devices on the rail in mm	Mellanrum mellan apparaterna på skenan i mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
@@ -728,10 +729,12 @@ Programs	Program
 Progress (%)	Förlopp (%)
 Project checks	Projektkontroller
 Project exports	Projektexporter
+Project imports	Projektimporter
 Project languages, dictionary and translations	Projektspråk, ordlista och översättningar
 Project reports	Projektrapporter
 Project statistics	Projektstatistik
 Project templates	Projektmallar
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projekt från andra program öppnade som projekt: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskapsnycklar och värden, t.ex. {\"device.rated_power\": \"5.5\"}

@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Sayfanın fo
 Function definition key	Fonksiyon tanımı anahtarı
 Function filter (= A1, A*; empty = any)	Fonksiyon filtresi (= A1, A*; boş = herhangi)
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
+Fuse overview	Sigorta özeti
 Gap between devices side by side	Yan yana cihazlar arası mesafe
 Gap between the devices on the rail in mm	mm cinsinden ray üzerindeki cihazlar arasındaki boşluk
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Şemada henüz tek hat şeması olmayan güç cihazları için bir sayfanın ardından yeni bir genel bakış sayfasında tek hat şeması oluşturur
@@ -728,10 +729,12 @@ Programs	Programlar
 Progress (%)	İlerleme (%)
 Project checks	Proje kontrolleri
 Project exports	Proje dışa aktarımları
+Project imports	Proje içe aktarmaları
 Project languages, dictionary and translations	Proje dilleri, sözlük ve çeviriler
 Project reports	Proje raporları
 Project statistics	Proje istatistikleri
 Project templates	Proje şablonları
+Projects of other programs opened as a project: Elektroplanung (.epr)	Proje olarak açılan başka programların projeleri: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5\"}

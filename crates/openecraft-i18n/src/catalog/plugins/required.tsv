@@ -431,6 +431,7 @@ Function aspect (=) of the page; the devices on the page move along	Funktionsasp
 Function definition key	Schlüssel der Funktionsdefinition	Clé de la définition de fonction	Clave de la definición de función
 Function filter (= A1, A*; empty = any)	Funktionsfilter (= A1, A*; leer = beliebig)	Filtre de fonction (= A1, A* ; vide = tout)	Filtro de función (= A1, A*; vacío = cualquiera)
 Further device tags of the loop, separated by commas or blanks	Weitere BMK der Stelle, durch Kommas oder Leerzeichen getrennt	Autres repères de la boucle, séparés par des virgules ou des espaces	Otros identificadores del lazo, separados por comas o espacios
+Fuse overview	Sicherungsübersicht	Vue d'ensemble des fusibles	Resumen de fusibles
 Gap between devices side by side	Abstand zwischen Geräten nebeneinander	Écart entre appareils côte à côte	Separación entre aparatos lado a lado
 Gap between the devices on the rail in mm	Abstand zwischen den Geräten auf der Schiene in mm	Écart entre les appareils sur le rail en mm	Separación entre los aparatos en el carril en mm
 Generate a default mounting plate when no explicit plate is placed	Eine Standardmontageplatte erzeugen, wenn keine explizite Platte platziert ist	Générer une platine par défaut si aucune platine explicite n’est placée	Generar una placa de montaje predeterminada si no se coloca una placa explícita

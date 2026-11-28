@@ -159,20 +159,25 @@ devient un symbole du projet avec son dessin et ses points de connexion (bibliot
 | --- | --- |
 | Installation | fonction (`=`) de ses pages ; une seule installation sans repère n'en a pas besoin |
 | Feuille de schéma | page de schéma (A4, autant de colonnes que l'installation a de chemins de courant) avec son lieu (`+`) |
-| Page de garde, sommaire, plan de bornes, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft |
+| Page de garde, sommaire, renvois, plan de bornes, vue d'ensemble des fusibles, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft : les renvois comme liste des appareils, la vue d'ensemble des fusibles comme rapport *Vue d'ensemble des fusibles* |
+| Cartouche | cartouche des pages avec les mêmes lignes, textes et espaces réservés ; création, modification, auteur, numéro de dessin, propriétaire et client sont des propriétés du projet et de ses pages |
 | Symbole placé | symbole du projet avec repère, texte de fonction, valeur (*Caractéristiques techniques*) et article |
 | Contact portant le repère d'une bobine ou d'un autre appareil | fonction auxiliaire de cet appareil, listée dans son miroir de contacts |
 | Fil, barre | fils ; une barre nomme son potentiel |
 | Borne | borne de son bornier ; les bornes de même numéro deviennent les étages d'une borne |
-| Renvoi vers une autre feuille | point d'interruption là où un fil s'y termine, sinon une note |
+| Renvoi vers une autre feuille | point d'interruption là où un fil ou une barre s'y termine, avec le même nom que le renvoi de l'autre feuille qui pointe en retour ; sinon une note |
 | Ligne, rectangle, cercle, courbe, texte, tableau, image | graphiques, textes et images de la page |
 
 Les fils sont reliés là où le fichier nomme une connexion, pas là où ils se touchent par
-hasard : les pages sont réglées sur *Exiger des jonctions explicites*. Après l'import, un
-message indique ce que le fichier contient et que le projet ne contient pas : le cartouche
-de l'ancien programme, les feuilles qu'il remplit lui-même et qui n'ont pas d'équivalent
-ici (renvois, vue d'ensemble des fusibles), et où continuent les fils qui se terminent sur
-un renvoi. Le format de fichier est décrit dans `docs/epr-format.md` du dépôt.
+hasard : les pages sont réglées sur *Exiger des jonctions explicites*. Le fichier ne dit
+pas quel renvoi de l'autre feuille continue un fil : deux renvois sont reliés lorsque
+leurs textes nomment le chemin de courant de l'autre (`2.1` et `1.8`), sinon dans leur
+ordre à partir du haut. Une feuille dont le dessin est plus grand que la zone de dessin
+de sa page est réduite si l'import le demande (*Réduire les feuilles … pour qu'elles y
+tiennent* dans la boîte de dialogue de l'import, `fit=true` en ligne de commande). Après
+l'import, un message indique ce que le fichier contient et que le projet ne contient pas,
+par exemple les renvois reliés d'après leur ordre ou restés sans autre extrémité. Le
+format de fichier est décrit dans `docs/epr-format.md` du dépôt.
 
 ## Autodesk Vault
 

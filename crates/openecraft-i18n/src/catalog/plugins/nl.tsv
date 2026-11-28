@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Functieaspec
 Function definition key	Sleutel van de functiedefinitie
 Function filter (= A1, A*; empty = any)	Functiefilter (= A1, A*; leeg = alles)
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
+Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
 Gap between the devices on the rail in mm	Tussenruimte tussen de apparaten op de rail in mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genereert een eenlijnschema van de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina na een pagina
@@ -728,10 +729,12 @@ Programs	Programma's
 Progress (%)	Voortgang (%)
 Project checks	Projectcontroles
 Project exports	Projectexports
+Project imports	Projectimports
 Project languages, dictionary and translations	Projecttalen, woordenboek en vertalingen
 Project reports	Projectrapporten
 Project statistics	Projectstatistieken
 Project templates	Projectsjablonen
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projecten van andere programma's geopend als project: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Eigenschapssleutels en waarden, bijv. {\"device.rated_power\": \"5.5\"}

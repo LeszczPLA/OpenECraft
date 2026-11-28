@@ -97,6 +97,8 @@ struct ImporterDesc {
     #[serde(default)]
     title: String,
     extensions: Vec<String>,
+    #[serde(default)]
+    params: Vec<Param>,
 }
 
 pub struct External {
@@ -335,7 +337,7 @@ impl Plugin for External {
         for i in desc.importers {
             let (t, name) = (self.transport.clone(), i.name.clone());
             let extensions: Vec<&str> = i.extensions.iter().map(String::as_str).collect();
-            reg.importer(i.name.clone(), text(i.title, &i.name), &extensions, move |bytes| {
+            reg.importer_with(i.name.clone(), text(i.title, &i.name), &extensions, i.params, move |bytes, args| {
                 #[derive(Deserialize)]
                 struct Answer {
                     project: Value,
@@ -343,7 +345,7 @@ impl Plugin for External {
                     left_out: Vec<String>,
                 }
                 let data = openecraft_core::document::base64_encode(bytes);
-                let a: Answer = decode(ask(&t, json!({ "method": "import", "name": name, "data": data }))?)?;
+                let a: Answer = decode(ask(&t, json!({ "method": "import", "name": name, "params": args.0, "data": data }))?)?;
                 let project = Project::from_json(&a.project.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
                 Ok(Imported { project, left_out: a.left_out })
             });

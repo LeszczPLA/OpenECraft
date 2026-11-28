@@ -50,6 +50,7 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             param("path", Kind::Str, tr_const!("File of the other program, e.g. a project of Elektroplanung (.epr)")),
             optional("importer", Kind::Str, tr_const!("Name of the importer (default: chosen by the extension)")),
+            optional("options", Kind::Str, tr_const!("Parameters of the importer as name=value, separated by commas, e.g. fit=true")),
             DISCARD,
         ],
         needs_project: false,
@@ -182,7 +183,13 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     .clone();
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, e))?;
-    let got = (importer.run)(&bytes)?;
+    let mut options = serde_json::Map::new();
+    for (k, v) in super::output::split_options(a.str("options").unwrap_or_default())? {
+        let p = importer.params.iter().find(|p| p.name == k).ok_or_else(|| tr_fmt!("Unknown parameter: {}", k))?;
+        let value = p.kind.parse(&v).ok_or_else(|| tr_fmt!("Parameter {} has the wrong type", k))?;
+        options.insert(k, value);
+    }
+    let got = (importer.run)(&bytes, &openecraft_api::Args(&options))?;
     s.replace(got.project, None);
     let mut out = summary(s)?;
     out["importer"] = json!(importer.name);

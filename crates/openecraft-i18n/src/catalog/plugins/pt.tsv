@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Aspecto de f
 Function definition key	Chave da definição de função
 Function filter (= A1, A*; empty = any)	Filtro de função (= A1, A*; vazio = qualquer)
 Further device tags of the loop, separated by commas or blanks	Outros identificadores de dispositivo da malha, separados por vírgulas ou espaços
+Fuse overview	Visão geral dos fusíveis
 Gap between devices side by side	Espaço entre dispositivos lado a lado
 Gap between the devices on the rail in mm	Espaçamento entre os dispositivos no trilho em mm
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Gera um diagrama unifilar dos dispositivos de potência do esquema elétrico que ainda não têm um, em uma nova página de visão geral após uma página
@@ -728,10 +729,12 @@ Programs	Programas
 Progress (%)	Progresso (%)
 Project checks	Verificações do projeto
 Project exports	Exportações do projeto
+Project imports	Importações de projetos
 Project languages, dictionary and translations	Idiomas do projeto, dicionário e traduções
 Project reports	Relatórios do projeto
 Project statistics	Estatísticas do projeto
 Project templates	Modelos de projeto
+Projects of other programs opened as a project: Elektroplanung (.epr)	Projetos de outros programas abertos como projeto: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chaves e valores de propriedades, por exemplo, {\"device.rated_power\": \"5.5\"}

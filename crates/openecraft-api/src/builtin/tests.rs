@@ -375,8 +375,26 @@ fn projects_of_other_programs_are_imported() {
     file.extend(&payload);
     file.extend(payload.iter().map(|b| *b as i32).sum::<i32>().to_le_bytes());
     file.extend(b"\x99END");
-    let got = (epr.run)(&file).unwrap();
+    let none = serde_json::Map::new();
+    let got = (epr.run)(&file, &crate::Args(&none)).unwrap();
     assert_eq!((got.project.info.name.as_str(), got.project.pages.len()), ("Garage", 1));
-    assert!(!got.left_out.is_empty());
-    assert!((epr.run)(b"{}").is_err());
+    assert!(got.left_out.is_empty(), "{:?}", got.left_out);
+    assert!((epr.run)(b"{}", &crate::Args(&none)).is_err());
+}
+
+#[test]
+fn the_fuse_overview_lists_the_protective_devices() {
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = openecraft_core::sample::demo_project();
+    let table = (p.report("fuse_overview").unwrap().run)(&prj, &Analysis::checked(&prj)).unwrap();
+    assert_eq!(table.headers.len(), 4);
+    assert!(!table.rows.is_empty());
+    for row in &table.rows {
+        let name = openecraft_core::structure::Dt::parse(&row[0]).name;
+        assert!(openecraft_core::structure::letters_of(&name).is_some_and(|l| l.starts_with('F')), "{row:?}");
+        assert!(row[3].contains('/'), "{row:?}");
+    }
+    // A motor is no protective device.
+    assert!(prj.pages.iter().flat_map(|pg| &pg.symbols).any(|s| s.tag.contains("-M")));
+    assert!(!table.rows.iter().any(|r| r[0].contains("-M")));
 }

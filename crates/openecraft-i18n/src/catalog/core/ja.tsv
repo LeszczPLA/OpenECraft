@@ -465,6 +465,7 @@ Electrical equipment of machines: voltage drop, disconnection, cross-sections, c
 Electromagnetic compatibility: shielded drive and analogue cables, surge protection	電磁両立性: シールド付きのドライブケーブルとアナログケーブル、サージ保護
 Electromagnetic contactor coil MC (JIS)	電磁接触器コイル MC (JIS)
 Electronic (LSI)	電子式 (LSI)
+Elektroplanung project (.epr)	Elektroplanung プロジェクト (.epr)
 Element	要素
 Embedded document: attached to this page in the PDF export	埋め込みドキュメント: PDF エクスポートでこのページに添付されます
 Emergency stop	非常停止
@@ -705,6 +706,10 @@ Ik max (A)	Ik max (A)
 Ik max (kA)	Ik max (kA)
 Ik1 min (A)	Ik1 min (A)
 Impact protection (IK)	耐衝撃性 (IK)
+Imported A3 landscape, {} columns	インポートした A3 横、{} 列
+Imported A3 portrait, {} columns	インポートした A3 縦、{} 列
+Imported A4 landscape, {} columns	インポートした A4 横、{} 列
+Imported A4 portrait, {} columns	インポートした A4 縦、{} 列
 In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
@@ -996,6 +1001,7 @@ Not a check scheme: {}	チェックスキームではありません: {}
 Not a number: {}	数値ではありません: {}
 Not a packed project	パックされたプロジェクトではありません
 Not a project database: {}	プロジェクトデータベースではありません: {}
+Not a project of Elektroplanung (.epr)	Elektroplanung のプロジェクトではありません (.epr)
 Not a settings scheme: {}	設定スキームではありません: {}
 Not a structure template: {}	構造テンプレートではありません: {}
 Not a valid JSON file: {}	有効な JSON ファイルではありません: {}
@@ -1340,6 +1346,7 @@ Rectangular punch	角パンチ
 Rectifier / inverter AC/DC, bidirectional	整流器 / インバーター AC/DC (双方向)
 Redline	レッドライン
 Redundancy	冗長性
+Reference to another page	他のページへの参照
 Relay / contactor coil	リレー / 電磁接触器コイル
 Relay coil (NFPA)	リレーコイル (NFPA)
 Relay coil K (GOST)	リレーコイル K (GOST)
@@ -1419,6 +1426,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	塩分計
 Save reviews	レビューの保存
 Scale 1:{}	縮尺 1:{}
+Scale sheets whose drawing is larger than the drawing area of the page down to fit	図面がページの作図領域より大きいシートを収まるように縮小する
 Scaling maximum	スケーリング最大値
 Scaling minimum	スケーリング最小値
 Schematic (multi-line)	回路図 (複線)
@@ -1473,6 +1481,7 @@ Sheath material	シースの材質
 Shed roof	片流れ屋根
 Sheet number	シート番号
 Sheet steel	鋼板
+Sheets of a kind that is not known: {}	不明な種類のシート: {}
 Shield clamp	シールドクランプ
 Shield of bus cable {} is not connected at both ends	バスケーブル {} のシールドが両端で接続されていません
 Shield of motor cable {} must be connected at both ends	モーターケーブル {} のシールドは両端で接続する必要があります
@@ -1606,7 +1615,6 @@ Tap	タップ
 Tapped hole	タップ穴
 Tapping	タップ加工
 Target	接続先
-Technical characteristics	技術特性
 Temperature	温度
 Temperature controller	温度調節器
 Temperature range	温度範囲
@@ -1630,6 +1638,7 @@ Terminal strips and PLC addresses	端子台と PLC アドレス
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -1647,7 +1656,9 @@ The coordinates of the reference point must be numbers	基準点の座標は数�
 The coordinates of the reference point {} are not valid	基準点 {} の座標が無効です
 The corners of the plot boundary must be numbers	敷地境界の頂点は数値でなければなりません
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	デモプロジェクト：PLC の入出力、レール、配線ダクト、扉機器を含む盤の配置図、扉ハーネス、モータケーブル。
+The drawing of {} sheets is larger than the drawing area of the page: the option to fit scales it down	{} 枚のシートの図面がページの作図領域より大きい: フィットのオプションで縮小されます
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
+The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
 The file was written by a newer version (format {}): data this version does not know is lost when saving	このファイルは新しいバージョン (形式 {}) で書き込まれています。このバージョンが認識しないデータは保存時に失われます
 The first column must be Key	最初の列は Key である必要があります
@@ -1656,6 +1667,7 @@ The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
 The last page cannot be deleted	最後のページは削除できません
+The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
 The option needs a name	オプションには名前が必要です
@@ -1843,6 +1855,8 @@ Wavemeter	波長計
 Wearing part	消耗部品
 Weld stud	溶接スタッド
 Wetted material	接液部材質
+Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
+Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
 Width (mm)	幅 (mm)
 Winding connection	巻線結線
@@ -2011,6 +2025,7 @@ yellow	黄
 {} lies outside page {}	{} はページ {} の外にあります
 {} min {} s	{} 分 {} 秒
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
+{} objects of a kind that is not known	不明な種類のオブジェクト {} 個
 {} of {} passed	{} / {} 合格
 {} option assignments of deleted objects removed	削除されたオブジェクトのオプション割り当て {} 件を削除しました
 {} placed properties converted to property keys	配置されたプロパティ {} 件をプロパティキーに変換しました

@@ -312,6 +312,7 @@ Function aspect (=) of the page; the devices on the page move along	Аспект
 Function definition key	Ключ визначення функції
 Function filter (= A1, A*; empty = any)	Фільтр функції (= A1, A*; порожньо = будь-яка)
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
+Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
 Gap between the devices on the rail in mm	Проміжок між пристроями на рейці в мм
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Генерує однолінійну схему для силових пристроїв схеми, які її ще не мають, на новій оглядовій сторінці після вказаної сторінки
@@ -728,10 +729,12 @@ Programs	Програми
 Progress (%)	Хід виконання (%)
 Project checks	Перевірки проєкту
 Project exports	Експорти проєкту
+Project imports	Імпорт проєктів
 Project languages, dictionary and translations	Мови проєкту, словник і переклади
 Project reports	Звіти проєкту
 Project statistics	Статистика проєкту
 Project templates	Шаблони проєктів
+Projects of other programs opened as a project: Elektroplanung (.epr)	Проєкти інших програм, що відкриваються як проєкт: Elektroplanung (.epr)
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ключі та значення властивостей, напр. {\"device.rated_power\": \"5.5\"}

@@ -152,20 +152,25 @@ Zusatzoptionen des gesetzten Symbols.
 | --- | --- |
 | Anlage | Funktion (`=`) ihrer Seiten; eine einzige Anlage ohne Kennzeichen braucht keine |
 | Schaltplanblatt | Schaltplanseite (A4, so viele Spalten wie die Anlage Strompfade hat) mit ihrem Ort (`+`) |
-| Deckblatt, Inhaltsverzeichnis, Klemmenplan, Artikelliste | Deckblatt und Berichtsseiten, von OpenECraft gefüllt |
+| Deckblatt, Inhaltsverzeichnis, Querverweise, Klemmenplan, Sicherungsübersicht, Artikelliste | Deckblatt und Berichtsseiten, von OpenECraft gefüllt: die Querverweise als Betriebsmittelliste, die Sicherungsübersicht als Bericht *Sicherungsübersicht* |
+| Schriftfeld | Schriftfeld der Seiten mit denselben Linien, Texten und Platzhaltern; Erstellt, Geändert, Bearbeiter, Zeichnungsnummer, Eigentümer und Kunde sind Eigenschaften des Projekts und seiner Seiten |
 | Gesetztes Symbol | Projektsymbol mit BMK, Funktionstext, Wert (*Technische Kenngrößen*) und Artikel |
 | Kontakt mit dem BMK einer Spule oder eines anderen Betriebsmittels | Nebenfunktion dieses Betriebsmittels, in seinem Kontaktspiegel aufgeführt |
 | Leitung, Sammelschiene | Drähte; eine Sammelschiene benennt ihr Potenzial |
 | Klemmstelle | Klemme ihrer Leiste; Klemmen mit derselben Nummer werden die Etagen einer Klemme |
-| Verweis auf ein anderes Blatt | Abbruchstelle, wo eine Leitung an ihm endet, sonst ein Hinweis |
+| Verweis auf ein anderes Blatt | Abbruchstelle, wo eine Leitung oder Sammelschiene an ihm endet, mit demselben Namen wie der Verweis des anderen Blatts, der zurückzeigt; sonst ein Hinweis |
 | Linie, Rechteck, Kreis, Kurve, Text, Tabelle, Bild | Grafik, Texte und Bilder der Seite |
 
 Drähte werden dort verbunden, wo die Datei eine Verbindung nennt, nicht wo sie sich zufällig
-berühren: Die Seiten stehen auf *Explizite Drahtverbindungen verlangen*. Nach dem Import
-nennt eine Meldung, was die Datei enthält und das Projekt nicht: das Schriftfeld des alten
-Programms, die Blätter, die es selbst füllt und die hier kein Gegenstück haben
-(Querverweise, Sicherungsübersicht), und wo Leitungen weitergehen, die an einem Verweis
-enden. Das Dateiformat ist in `docs/epr-format.md` des Repositorys beschrieben.
+berühren: Die Seiten stehen auf *Explizite Drahtverbindungen verlangen*. Die Datei sagt
+nicht, welcher Verweis des anderen Blatts eine Leitung fortsetzt: Zwei Verweise werden
+verbunden, wenn ihre Texte den Strompfad des jeweils anderen nennen (`2.1` und `1.8`),
+sonst in ihrer Reihenfolge von oben. Ein Blatt, dessen Zeichnung größer ist als die
+Zeichenfläche seiner Seite, wird verkleinert, wenn der Import das soll (*Blätter …
+passend verkleinern* im Dialog des Imports, `fit=true` auf der Kommandozeile). Nach dem
+Import nennt eine Meldung, was die Datei enthält und das Projekt nicht, etwa Verweise,
+die nach ihrer Reihenfolge verbunden wurden oder kein anderes Ende gefunden haben. Das
+Dateiformat ist in `docs/epr-format.md` des Repositorys beschrieben.
 
 ## Autodesk Vault
 

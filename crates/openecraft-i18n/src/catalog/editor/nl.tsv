@@ -983,10 +983,12 @@ Import macros…	Macro's importeren…
 Import page templates…	Paginasjablonen importeren…
 Import parts (CSV / JSON)…	Artikelen importeren (CSV / JSON)…
 Import parts…	Artikelen importeren…
+Import project of another program…	Project van een ander programma importeren…
 Import settings…	Instellingen importeren…
 Import symbol library…	Symboolbibliotheek importeren…
 Import symbol table…	Symbooltabel importeren…
 Imported	Geïmporteerd
+Imported {}	{} geïmporteerd
 Imported {} entries of the property library	{} items van de eigenschappenbibliotheek geïmporteerd
 Imported {} into the parts database	{} in de artikeldatabase geïmporteerd
 Imported {} macros	{} macro's geïmporteerd
@@ -995,6 +997,7 @@ Imported {} parts into the database	{} artikelen in de database geïmporteerd
 Imported {} rule sets	{} regelsets geïmporteerd
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stations, {} modules, {} bussystemen, {} verbindingen geïmporteerd; {} adressen en {} teksten gewijzigd
 Imported {} title blocks and {} report schemes	{} titelblokken en {} rapportschema's geïmporteerd
+Imported {}. Not imported: {}	{} geïmporteerd. Niet geïmporteerd: {}
 Importing {} from the parts server…	{} wordt van de artikelserver geïmporteerd…
 Import…	Importeren…
 In development: not released yet	In ontwikkeling: nog niet uitgebracht
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Er is geen vrije plaats meer voor
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Nog geen vrijstaand PV-veld: rijen schuine tafels op geheide palen op het perceel.
 No gesture	Geen gebaar
 No harnesses defined.	Geen kabelbomen gedefinieerd.
+No importer reads {}	Geen importeerder leest {}
 No inverter	Geen omvormer
 No jump: plain crossing, connections have dots	Geen sprong: gewone kruising, verbindingen hebben punten
 No local recovery copy of these changes has been written yet	Er is nog geen lokale herstelkopie van deze wijzigingen geschreven
@@ -1482,6 +1486,7 @@ Opens	Opent
 Opens its properties (in the 3D view: turns the view to it)	Opent de eigenschappen (in de 3D-weergave: draait de weergave ernaartoe)
 Opens the page of the release	Opent de pagina van de versie
 Opens the pages for printing in the browser with its print dialog	Opent de pagina's om af te drukken in de browser met het afdrukdialoogvenster daarvan
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Opent het projectbestand van een ander programma, zoals Elektroplanung (.epr), als nieuw project
 Open…	Openen…
 Operations / year	Schakelcycli / jaar
 Option	Optie
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Projectstanda
 Project file	Projectbestand
 Project file…	Projectbestand…
 Project information	Projectinformatie
+Project of another program	Project van een ander programma
 Project on the project server	Project op de projectserver
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projectartikelen zijn de kopieën die in dit project zijn opgeslagen; ze worden gebruikt voor de stuklijst en de projectcontrole.
 Project properties changed in {} projects	Projecteigenschappen gewijzigd in {} projecten
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} hoekpunten
 {} corners	{} hoeken
 {} corners, {} m², {} m round	{} hoeken, {} m², {} m omtrek
+{} could not be imported.	{} kon niet worden geïmporteerd.
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten

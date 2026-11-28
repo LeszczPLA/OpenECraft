@@ -121,6 +121,18 @@ number (124, 40 bytes), id of its group (224).
 `BLD` picture (28 bytes): name (20 bytes), number (20); the child `JPG` holds a JPEG
 file.
 
+`FUS` title block (16 bytes): its height in tenths of a millimetre (0). Its child `GRS`
+holds drawing records with coordinates from 0 to 10 000 across the block (lines, texts
+of type 6, the place of the logo as type 12), its child `STR` their texts. The block is
+as wide as the border of the sheet and lies at its bottom. In the texts `%Projekt`
+stands for the name of the project, `%Erstellt` and `%Geändert` for the days it was
+created and changed, `%Datum` for the day of the print, `%Name` for the name of the
+sheet, `%Seite` for its number, `%Anzahl` and `%Max` for the number of sheets, `%Prev`
+and `%Next` for the sheets before and after, `%Anlage` for the plant, `%Ort` for the
+location, `%ZNR` for the drawing number, `%Von` for who created the plant, `%Owner` and
+`%Kunde` for owner and customer, `%Status` for the state of the project. A plant may
+have a `FUS` of its own.
+
 ## Symbols
 
 `SYM` (116 bytes): name (40 bytes), template of the tag (40, 24 bytes; `%C` stands for

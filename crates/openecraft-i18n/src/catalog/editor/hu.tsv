@@ -983,10 +983,12 @@ Import macros…	Makrók importálása…
 Import page templates…	Oldalsablonok importálása…
 Import parts (CSV / JSON)…	Alkatrészek importálása (CSV / JSON)…
 Import parts…	Alkatrészek importálása…
+Import project of another program…	Másik program projektjének importálása…
 Import settings…	Beállítások importálása…
 Import symbol library…	Szimbólumkönyvtár importálása…
 Import symbol table…	Szimbólumtábla importálása…
 Imported	Importált
+Imported {}	{} importálva
 Imported {} entries of the property library	A tulajdonságkönyvtár {} bejegyzése importálva
 Imported {} into the parts database	{} importálva az alkatrész-adatbázisba
 Imported {} macros	{} makró importálva
@@ -995,6 +997,7 @@ Imported {} parts into the database	{} alkatrész importálva az adatbázisba
 Imported {} rule sets	{} szabálykészlet importálva
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importálva: {} állomás, {} modul, {} buszrendszer, {} kapcsolat; {} cím és {} szöveg módosítva
 Imported {} title blocks and {} report schemes	{} szövegmező és {} kimutatásséma importálva
+Imported {}. Not imported: {}	{} importálva. Nem importálva: {}
 Importing {} from the parts server…	{} importálása az alkatrészkiszolgálóról…
 Import…	Importálás…
 In development: not released yet	Fejlesztés alatt: még nem jelent meg
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Ebben a szekrényben nem maradt s
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Még nincs szabadföldi PV-mező: döntött asztalok sorai vert oszlopokon a telken.
 No gesture	Nincs kézmozdulat
 No harnesses defined.	Nincsenek definiált kábelkötegek.
+No importer reads {}	Egyik importáló sem olvassa: {}
 No inverter	Nincs inverter
 No jump: plain crossing, connections have dots	Nincs átugrás: egyszerű kereszteződés, a csatlakozásoknak pontjuk van
 No local recovery copy of these changes has been written yet	Ezekről a módosításokról még nem készült helyi helyreállítási másolat
@@ -1482,6 +1486,7 @@ Opens	Nyílás
 Opens its properties (in the 3D view: turns the view to it)	Megnyitja a tulajdonságait (a 3D nézetben: odafordítja a nézetet)
 Opens the page of the release	Megnyitja a kiadás oldalát
 Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
 Operations / year	Kapcsolások / év
 Option	Opció
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Projekt alap�
 Project file	Projektfájl
 Project file…	Projektfájl…
 Project information	Projektinformációk
+Project of another program	Másik program projektje
 Project on the project server	Projekt a projektkiszolgálón
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	A projektalkatrészek az ebben a projektben tárolt másolatok; az anyagjegyzékhez és a projektellenőrzéshez használatosak.
 Project properties changed in {} projects	Projekttulajdonságok módosítva {} projektben
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} sarokpont
 {} corners	{} sarok
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
+{} could not be imported.	{} importálása nem sikerült.
 {} details	{} részlet
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék

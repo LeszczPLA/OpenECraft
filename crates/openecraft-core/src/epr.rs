@@ -19,6 +19,14 @@ pub struct Import {
     pub left_out: Vec<String>,
 }
 
+/// What an import is told to do.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Options {
+    /// A sheet whose drawing is larger than the drawing area of its page is scaled
+    /// down to fit.
+    pub fit: bool,
+}
+
 /// Whether the bytes are a project of Elektroplanung.
 pub fn is_epr(bytes: &[u8]) -> bool {
     chunk::is_epr(bytes)
@@ -26,8 +34,12 @@ pub fn is_epr(bytes: &[u8]) -> bool {
 
 /// The project of an `.epr` file.
 pub fn import(bytes: &[u8]) -> Result<Import, String> {
+    import_with(bytes, Options::default())
+}
+
+pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     let root = chunk::read(bytes)?;
-    Ok(convert::convert(&file::File::read(&root)))
+    Ok(convert::convert_with(&file::File::read(&root), options))
 }
 
 #[cfg(test)]

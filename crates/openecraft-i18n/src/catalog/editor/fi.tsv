@@ -983,10 +983,12 @@ Import macros…	Tuo makroja…
 Import page templates…	Tuo sivumalleja…
 Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
+Import project of another program…	Tuo toisen ohjelman projekti…
 Import settings…	Tuo asetukset…
 Import symbol library…	Tuo symbolikirjasto…
 Import symbol table…	Tuo symbolitaulukko…
 Imported	Tuotu
+Imported {}	{} tuotu
 Imported {} entries of the property library	Ominaisuuskirjastosta tuotiin {} merkintää
 Imported {} into the parts database	{} tuotu osatietokantaan
 Imported {} macros	Tuotu {} makroa
@@ -995,6 +997,7 @@ Imported {} parts into the database	Tuotu {} osaa tietokantaan
 Imported {} rule sets	Tuotu {} sääntökokoelmaa
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Tuotu {} asemaa, {} moduulia, {} väyläjärjestelmää, {} yhteyttä; {} osoitetta ja {} tekstiä muutettu
 Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raporttimallia
+Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…
 In development: not released yet	Kehitteillä: ei vielä julkaistu
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Tässä kotelossa ei ole enää v
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ei vielä maa-asennettua aurinkopaneelikenttää: kallistettujen pöytien rivejä lyöntipaaluilla tontilla.
 No gesture	Ei elettä
 No harnesses defined.	Johtosarjoja ei ole määritetty.
+No importer reads {}	Mikään tuoja ei lue kohdetta {}
 No inverter	Ei vaihtosuuntaajaa
 No jump: plain crossing, connections have dots	Ei hyppyä: tavallinen risteys, liitoksissa on pisteet
 No local recovery copy of these changes has been written yet	Näistä muutoksista ei ole vielä kirjoitettu paikallista palautuskopiota
@@ -1482,6 +1486,7 @@ Opens	Avautuu
 Opens its properties (in the 3D view: turns the view to it)	Avaa sen ominaisuudet (3D-näkymässä: kääntää näkymän siihen)
 Opens the page of the release	Avaa julkaisun sivun
 Opens the pages for printing in the browser with its print dialog	Avaa sivut tulostettaviksi selaimessa sen tulostusikkunalla
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Avaa toisen ohjelman, kuten Elektroplanungin (.epr), projektitiedoston uutena projektina
 Open…	Avaa…
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Projektin ole
 Project file	Projektitiedosto
 Project file…	Projektitiedosto…
 Project information	Projektin tiedot
+Project of another program	Toisen ohjelman projekti
 Project on the project server	Projekti projektipalvelimella
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Projektin osat ovat tähän projektiin tallennettuja kopioita; niitä käytetään osaluetteloon ja projektin tarkistukseen.
 Project properties changed in {} projects	Projektin ominaisuuksia muutettiin {} projektissa
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} kulmapistettä
 {} corners	{} kulmaa
 {} corners, {} m², {} m round	{} kulmaa, {} m², piiri {} m
+{} could not be imported.	Kohdetta {} ei voitu tuoda.
 {} details	{} tiedot
 {} device descriptions imported	{} laitekuvausta tuotu
 {} devices	{} laitetta

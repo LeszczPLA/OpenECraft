@@ -365,6 +365,9 @@ pub struct App {
     frame_stats: crate::frame_stats::FrameStats,
     /// Export whose parameters are being entered: exporter, language, text per parameter.
     export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
+    /// The file of another program that is imported and what was chosen for the
+    /// parameters of its importer so far.
+    import_form: Option<(openecraft_api::Importer, String, Vec<u8>, Vec<String>)>,
     /// Binding whose new shortcut is being recorded.
     recording: Option<&'static str>,
     show_cables: bool,
@@ -661,6 +664,7 @@ impl App {
             jobs: Vec::new(),
             frame_stats: crate::frame_stats::FrameStats::default(),
             export_form: None,
+            import_form: None,
             recording: None,
             show_cables: false,
             show_numbering: false,

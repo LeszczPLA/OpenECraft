@@ -983,10 +983,12 @@ Import macros…	Importar macros…
 Import page templates…	Importar modelos de página…
 Import parts (CSV / JSON)…	Importar peças (CSV / JSON)…
 Import parts…	Importar peças…
+Import project of another program…	Importar projeto de outro programa…
 Import settings…	Importar configurações…
 Import symbol library…	Importar biblioteca de símbolos…
 Import symbol table…	Importar tabela de símbolos…
 Imported	Importado
+Imported {}	{} importado
 Imported {} entries of the property library	{} entradas da biblioteca de propriedades importadas
 Imported {} into the parts database	{} importado para o banco de dados de peças
 Imported {} macros	{} macros importadas
@@ -995,6 +997,7 @@ Imported {} parts into the database	{} peças importadas para o banco de dados
 Imported {} rule sets	{} conjuntos de regras importados
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importados {} estações, {} módulos, {} sistemas de barramento, {} conexões; {} endereços e {} textos alterados
 Imported {} title blocks and {} report schemes	{} selos e {} esquemas de relatório importados
+Imported {}. Not imported: {}	{} importado. Não importado: {}
 Importing {} from the parts server…	Importando {} do servidor de peças…
 Import…	Importar…
 In development: not released yet	Em desenvolvimento: ainda não lançada
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	Não resta nenhum lugar livre par
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Ainda nenhum arranjo FV no solo: fileiras de mesas inclinadas sobre estacas cravadas no terreno.
 No gesture	Nenhum gesto
 No harnesses defined.	Nenhum chicote definido.
+No importer reads {}	Nenhum importador lê {}
 No inverter	Sem inversor
 No jump: plain crossing, connections have dots	Sem salto: cruzamento simples, as junções têm pontos
 No local recovery copy of these changes has been written yet	Ainda não foi gravada nenhuma cópia de recuperação local destas alterações
@@ -1482,6 +1486,7 @@ Opens	Abertura
 Opens its properties (in the 3D view: turns the view to it)	Abre suas propriedades (na vista 3D: gira a vista para ele)
 Opens the page of the release	Abre a página da versão
 Opens the pages for printing in the browser with its print dialog	Abre as páginas para impressão no navegador com a caixa de diálogo de impressão dele
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Abre o arquivo de projeto de outro programa, como o Elektroplanung (.epr), como um novo projeto
 Open…	Abrir…
 Operations / year	Manobras / ano
 Option	Opção
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Padrão do pr
 Project file	Arquivo de projeto
 Project file…	Arquivo de projeto…
 Project information	Informações do projeto
+Project of another program	Projeto de outro programa
 Project on the project server	Projeto no servidor de projetos
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	As peças do projeto são as cópias armazenadas neste projeto; elas são usadas para a lista de materiais e a verificação do projeto.
 Project properties changed in {} projects	Propriedades de projeto alteradas em {} projetos
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	{} pontos de canto
 {} corners	{} cantos
 {} corners, {} m², {} m round	{} vértices, {} m², {} m de perímetro
+{} could not be imported.	Não foi possível importar {}.
 {} details	{} detalhes
 {} device descriptions imported	{} descrições de dispositivo importadas
 {} devices	{} dispositivos

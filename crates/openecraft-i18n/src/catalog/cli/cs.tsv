@@ -73,6 +73,7 @@ File content instead of a file	Obsah souboru místo souboru
 File id (see the attachments of parts_get)	ID souboru (viz attachments z parts_get)
 File name in the vault	Název souboru v trezoru Vault
 File of the common ancestor (%O of git)	Soubor společného předka (%O v gitu)
+File of the other program, e.g. a project of Elektroplanung (.epr)	Soubor jiného programu, např. projekt Elektroplanung (.epr)
 File of the other side (%B of git)	Soubor druhé strany (%B v gitu)
 File of this side, replaced by the result (%A of git)	Soubor této strany, nahrazený výsledkem (%A v gitu)
 File to embed	Soubor k vložení
@@ -140,6 +141,7 @@ Maximum number of hits (default 50)	Maximální počet výsledků (výchozí 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Sloučí dvě verze souboru rozděleného projektu záznam po záznamu (slučovací ovladač gitu): výsledek nahradí soubor této strany; kde se obě strany liší, zůstanou její hodnoty a příkaz selže
 Name of a built-in template (list_structure_templates)	Název vestavěné šablony (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Název šablony (list_project_templates) nebo soubor šablony
+Name of the importer (default: chosen by the extension)	Název importéru (výchozí: vybrán podle přípony)
 Name of the knowledge vault (default Vault)	Název trezoru (výchozí Vault)
 Name of the template (default: its template name, otherwise the project name)	Název šablony (výchozí: její název šablony, jinak název projektu)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nové účty čekají na schválení správcem (true), nebo se přihlásí hned (false)
@@ -148,6 +150,8 @@ New pages for every value of the group column (default true)	Nové stránky pro 
 New part number	Nové číslo artiklu
 New report block {} needs a kind	Nový blok výkazů {} vyžaduje druh výkazu (kind)
 No grant of {} found	Nenalezeno žádné přidělení pro {}
+No importer named {} (importers: {})	Žádný importér s názvem {} (importéry: {})
+No importer reads {} (importers: {})	Žádný importér nečte {} (importéry: {})
 No profile named {}	Žádný profil s názvem {}
 No project is open: use open_project or new_project first	Není otevřen žádný projekt: nejprve použijte open_project nebo new_project
 No role {} defined	Není definována žádná role {}
@@ -165,6 +169,7 @@ Open (true) or close (false) the registration	Otevřít (true) nebo uzavřít (f
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
 Opens a project file or archive (files of older versions are converted)	Otevře projektový soubor nebo archiv (soubory starších verzí se převedou)
 Opens a project file or archive from the vault; vault_upload without a target checks in a new version of it	Otevře projektový soubor nebo archiv z trezoru Vault; vault_upload bez cíle vrátí jeho novou verzi se změnami
+Opens the project file of another program, e.g. of Elektroplanung (.epr), as a new project; it has no file until save_project gets a path	Otevře soubor projektu jiného programu, např. Elektroplanung (.epr), jako nový projekt; nemá soubor, dokud save_project nedostane cestu
 Option {} needs the form name=value	Volba {} vyžaduje tvar název=hodnota
 Order: Number, Manufacturer, Description, Price or Modified	Pořadí: Number, Manufacturer, Description, Price nebo Modified
 Output file	Výstupní soubor
@@ -180,6 +185,7 @@ Page of the export	Stránka exportu
 Page template (list_page_templates) instead of kind	Šablona stránky (list_page_templates) místo kind
 Page {} has no embedded document	Stránka {} nemá vložený dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Stránky, jejichž struktura tímto začíná, např. =A1+CAB1
+Parameters of the importer as name=value, separated by commas, e.g. fit=true	Parametry importéru jako název=hodnota, oddělené čárkami, např. fit=true
 Part number to add	Číslo artiklu k přidání
 Part number to remove	Číslo artiklu k odebrání
 Part {} has no version {}	Artikl {} nemá verzi {}

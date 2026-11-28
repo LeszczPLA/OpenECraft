@@ -983,10 +983,12 @@ Import macros…	Importuj makra…
 Import page templates…	Importuj szablony stron…
 Import parts (CSV / JSON)…	Importuj artykuły (CSV / JSON)…
 Import parts…	Importuj artykuły…
+Import project of another program…	Importuj projekt innego programu…
 Import settings…	Importuj ustawienia…
 Import symbol library…	Importuj bibliotekę symboli…
 Import symbol table…	Importuj tablicę symboli…
 Imported	Zaimportowane
+Imported {}	Zaimportowano {}
 Imported {} entries of the property library	Zaimportowano {} wpisów biblioteki właściwości
 Imported {} into the parts database	Zaimportowano do bazy artykułów: {}
 Imported {} macros	Zaimportowano makra: {}
@@ -995,6 +997,7 @@ Imported {} parts into the database	Zaimportowano artykuły do bazy danych: {}
 Imported {} rule sets	Zaimportowano zestawy reguł: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Zaimportowano stacje: {}, moduły: {}, systemy magistral: {}, połączenia: {}; zmienione adresy: {}, teksty: {}
 Imported {} title blocks and {} report schemes	Zaimportowano tabliczki rysunkowe: {} i wzorce raportów: {}
+Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
 Import…	Importuj…
 In development: not released yet	W przygotowaniu: jeszcze nie wydana
@@ -1345,6 +1348,7 @@ No free place is left for {} in this enclosure	W tej obudowie nie ma już wolneg
 No freestanding PV array yet: rows of tilted tables on rammed posts on the plot.	Jeszcze brak naziemnego pola PV: rzędy pochylonych stołów na wbijanych słupach na działce.
 No gesture	Brak gestu
 No harnesses defined.	Nie zdefiniowano wiązek.
+No importer reads {}	Żaden importer nie czyta {}
 No inverter	Brak falownika
 No jump: plain crossing, connections have dots	Bez przeskoku: zwykłe skrzyżowanie, połączenia mają kropki
 No local recovery copy of these changes has been written yet	Nie zapisano jeszcze lokalnej kopii odzyskiwania tych zmian
@@ -1482,6 +1486,7 @@ Opens	Otwieranie
 Opens its properties (in the 3D view: turns the view to it)	Otwiera jego właściwości (w widoku 3D: obraca widok w jego stronę)
 Opens the page of the release	Otwiera stronę wydania
 Opens the pages for printing in the browser with its print dialog	Otwiera strony do druku w przeglądarce z jej oknem dialogowym drukowania
+Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Otwiera plik projektu innego programu, np. Elektroplanung (.epr), jako nowy projekt
 Open…	Otwórz…
 Operations / year	Cykle łączeniowe / rok
 Option	Opcja
@@ -1679,6 +1684,7 @@ Project default; pages can choose their own in the page properties	Wartość dom
 Project file	Plik projektu
 Project file…	Plik projektu…
 Project information	Informacje o projekcie
+Project of another program	Projekt innego programu
 Project on the project server	Projekt na serwerze projektów
 Project parts are the copies stored in this project; they are used for the bill of materials and the project check.	Artykuły projektu to kopie zapisane w tym projekcie; są używane w zestawieniu materiałów i kontroli projektu.
 Project properties changed in {} projects	Zmieniono właściwości projektu w projektach: {}
@@ -2649,6 +2655,7 @@ x y	x y
 {} corner points	Punkty narożne: {}
 {} corners	Narożniki: {}
 {} corners, {} m², {} m round	{} narożników, {} m², obwód {} m
+{} could not be imported.	Nie udało się zaimportować {}.
 {} details	Szczegóły: {}
 {} device descriptions imported	Zaimportowano opisy urządzeń: {}
 {} devices	Urządzenia: {}
