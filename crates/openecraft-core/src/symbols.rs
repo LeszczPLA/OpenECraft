@@ -450,6 +450,15 @@ impl SymbolDef {
         }
     }
 
+    /// Direction of a single analog PLC point (word address such as `IW64`).
+    pub fn analog_input(&self) -> Option<bool> {
+        match self.key {
+            "plc_ai" => Some(true),
+            "plc_ao" => Some(false),
+            _ => self.plc_channel.as_ref().filter(|c| c.analog.is_some()).map(|c| c.input),
+        }
+    }
+
     pub fn pin_world(&self, idx: usize, pos: P, rot: u8, mirror: bool) -> P {
         pos + self.pins[idx].pos.transform(rot, mirror)
     }

@@ -17,6 +17,24 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   ([#277](https://github.com/nilres/OpenECraft/issues/277),
   [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
   [file format](docs/epr-format.md), [plugins](docs/plugins.md)).
+- **PLC overview:** every input and output has a row of its own again (the rows of
+  several points ended up side by side in one row), an address used more than once is
+  shown in red with the cause, and a new start byte or slot of a card readdresses it at
+  once. Analog inputs and outputs get word addresses (`IW0`, `IW2`, …) instead of bit
+  addresses, continue the prefix and size of the card's own (`AIW0` → `AIW2`, `AID0` →
+  `AID4`), are typed *Int* / *DInt*, readdressed on cards without digital points of the
+  same direction, converted with the address scheme of the station and exported with
+  their direct addresses (`%IW64`). A new card starts after the bytes the other cards
+  use instead of at `I0.0` / `Q0.0`, and an address used twice on one card is reported
+  by the check ([#311](https://github.com/nilres/OpenECraft/issues/311)).
+- **Upright texts at interruption points:** the name and the cross reference of an
+  interruption point can be turned, so that those at the ends of vertical conductors
+  read from bottom to top along the conductor. *Turn along a vertical conductor* does it
+  in the automatic placement, `place_interruption_texts` takes `along`, `label_angle`
+  and `xref_angle` for a text of its own angle. The PDF, SVG and DXF exports and the
+  editor draw them turned, the cross reference stays a link to its page, and projects
+  without angles load as before
+  ([#315](https://github.com/nilres/OpenECraft/issues/315)).
 - **Cross-select between the schematic and the panel layout:** *View › Cross-select
   mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
   view in step, both ways and across the windows of panes, for devices, terminals,
@@ -318,6 +336,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   drawn in line with another, continuing it, joins it the same way (wire tool,
   `add_wire`, `connect`, `route`). Pieces in a line the edit did not change stay
   apart; *Join collinear wires* joins those.
+- **Checksums as `SHA256SUMS.txt`:** a release carries the checksums of its files as
+  `SHA256SUMS.txt` too, the name launchers of other projects ask for; `SHA256SUMS`
+  stays ([releasing](docs/releasing.md)).
 
 ## [0.1.3] - 2026-11-23
 

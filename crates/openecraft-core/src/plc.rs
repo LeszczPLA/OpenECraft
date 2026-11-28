@@ -41,7 +41,7 @@ impl Point {
     }
 }
 
-fn is_plc(symbols: &crate::symlib::Symbols, s: &SymbolInst) -> bool {
+pub(crate) fn is_plc(symbols: &crate::symlib::Symbols, s: &SymbolInst) -> bool {
     symbols.get(&s.sym).is_some_and(|d|d.func==Func::Plc || !d.plc_channels.is_empty() && !matches!(d.func,Func::Overview|Func::Graphic))
 }
 
@@ -138,15 +138,17 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                     text
                 })
                 .unwrap_or_default();
+            let analog_type = analog.map(|a| a.data_type.clone()).or_else(|| def.analog_input().map(|_| word_type(&s.label)));
+            let input = channel.map(|c| c.input).or_else(|| def.digital_input()).or_else(|| def.analog_input()).unwrap_or(false);
             v.push(Point {
                 page: pi,
                 sym: si,
                 id: s.id,
                 card: s.tag.clone(),
                 address: s.label.clone(),
-                input: channel.map(|c| c.input).or_else(|| def.digital_input()).unwrap_or(s.sym == "plc_ai"),
-                analog_type: analog.map(|a| a.data_type.clone()),
-                data_type: analog.map(|a|a.data_type.clone()).unwrap_or_else(||"Bool".into()),
+                input,
+                data_type: analog_type.clone().unwrap_or_else(|| "Bool".into()),
+                analog_type,
                 channel: def.plc_channel.as_ref().map(|c| c.designation.clone()).unwrap_or_default(),
                 terminal: s.pins.get(signal_pin).cloned().unwrap_or_default(),
                 function_text: crate::text::function_text(prj, pi, s).replace('\n', " "),
@@ -154,7 +156,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 location: crate::frame::reference(prj, pi, s.pos),
                 channel_index: None,
                 symbolic: s.values.get("plc.symbolic").cloned().unwrap_or_default(),
-                direction: Some(channel.map(|c|c.input).or_else(||def.digital_input()).unwrap_or(s.sym=="plc_ai")),
+                direction: Some(input),
             });
         }
     }
@@ -162,20 +164,114 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
     v
 }
 
-/// Gives the digital points of a card consecutive addresses from its start byte (inputs
-/// and outputs separately, in schematic order) in the address scheme of its station.
+/// Type of an analog point by the size of its address (`IW64`: Int, `AID0`: DInt).
+pub fn word_type(address: &str) -> String {
+    let width = crate::plc_hw::parse_word_address(address).map_or(2, |(prefix, _)| crate::plc_hw::word_width(&prefix));
+    match width {
+        1 => "Byte",
+        4 => "DInt",
+        8 => "LInt",
+        _ => "Int",
+    }
+    .into()
+}
+
+/// A prefix of word addresses no scheme writes (`AIW`, `AID`, `PIW`): kept when the
+/// card is readdressed; `IW` / `%QW` follow the scheme of the station.
+fn own_prefix(prefix: &str) -> bool {
+    !matches!(prefix.trim_start_matches('%').to_ascii_uppercase().as_str(), "IW" | "QW" | "EW" | "AW")
+}
+
+/// An analog address in the process image (`IW64`, `AID4`, `Local:3:I.Ch2Data`), not
+/// the name of a channel (`U1`).
+fn word_address(addr: &str) -> bool {
+    crate::plc_hw::parse_word_address(addr).is_some() || rockwell_channel(addr).is_some()
+}
+
+/// Channel of a Rockwell analog address (`Local:3:I.Ch2Data` → 2).
+pub(crate) fn rockwell_channel(addr: &str) -> Option<u32> {
+    let a = addr.trim().to_ascii_uppercase();
+    let rest = a.strip_prefix("LOCAL:")?.split_once(':')?.1;
+    let digits: String = rest.get(1..)?.strip_prefix(".CH")?.chars().take_while(char::is_ascii_digit).collect();
+    digits.parse().ok()
+}
+
+/// Converts the word addresses of single analog points to the schemes of their stations
+/// (same channel); addresses with a prefix of their own stay. Returns the number of
+/// changed addresses.
+pub(crate) fn convert_analog(prj: &mut Project) -> usize {
+    let symbols = prj.symbol_table();
+    let mut changes = Vec::new();
+    for (pi, pg) in prj.pages.iter().enumerate() {
+        for (si, s) in pg.symbols.iter().enumerate() {
+            let Some(input) = symbols.get(&s.sym).filter(|d| d.plc_channels.is_empty()).and_then(|d| d.analog_input()) else { continue };
+            let data = prj.plc_cards.get(&s.tag).cloned().unwrap_or_default();
+            let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+            let scheme = crate::plc_hw::scheme_of(prj, &s.tag);
+            let new = match crate::plc_hw::parse_word_address(&s.label) {
+                Some((prefix, _)) if own_prefix(&prefix) => continue,
+                // Words keep their byte (odd ones too).
+                Some((_, byte)) if scheme != crate::plc_hw::Scheme::Rockwell => scheme.format_word(input, byte, 0, 0),
+                Some((_, byte)) => crate::plc_hw::card_word_address(prj, &s.tag, input, byte.saturating_sub(start) / 2, None),
+                None => match rockwell_channel(&s.label) {
+                    Some(n) => crate::plc_hw::card_word_address(prj, &s.tag, input, n, None),
+                    None => continue,
+                },
+            };
+            if new != s.label {
+                changes.push((pi, si, new));
+            }
+        }
+    }
+    let n = changes.len();
+    for (pi, si, a) in changes {
+        prj.pages[pi].symbols[si].label = a;
+    }
+    n
+}
+
+/// Single (not module) PLC points of a card, digital or analog, in one direction.
+pub(crate) fn single_points(prj: &Project, symbols: &crate::symlib::Symbols, card: &str, input: bool, analog: bool) -> Vec<(usize, usize)> {
+    let mut list = Vec::new();
+    for (pi, pg) in prj.pages.iter().enumerate() {
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == card) {
+            let Some(def) = symbols.get(&s.sym).filter(|d| d.plc_channels.is_empty()) else { continue };
+            if (if analog { def.analog_input() } else { def.digital_input() }) == Some(input) {
+                list.push((pi, si));
+            }
+        }
+    }
+    list
+}
+
+/// Stores the settings of a card; a new start byte (or slot, for Rockwell addresses
+/// that name it) readdresses it. Returns the number of changed addresses.
+pub fn set_card(prj: &mut Project, card: &str, data: PlcCard) -> usize {
+    let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
+    prj.plc_cards.insert(card.into(), data.clone());
+    let rockwell = crate::plc_hw::scheme_of(prj, card) == crate::plc_hw::Scheme::Rockwell;
+    let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (rockwell && old.slot != data.slot);
+    if moved { readdress(prj, card) } else { 0 }
+}
+
+/// Gives the points of a card consecutive addresses from its start byte (inputs and
+/// outputs separately, in schematic order) in the address scheme of its station. Analog
+/// points get words; next to digital points of the same direction they keep theirs.
 /// Returns the number of changed addresses.
 pub fn readdress(prj: &mut Project, card: &str) -> usize {
     let symbols = prj.symbol_table();
     let mut changed = channels::readdress(prj,card);
-    for input in [true, false] {
-        let mut list: Vec<(usize, usize)> = Vec::new();
-        for (pi, pg) in prj.pages.iter().enumerate() {
-            for (si, s) in pg.symbols.iter().enumerate() {
-                if s.tag == card && symbols.get(&s.sym).and_then(|d| d.digital_input()) == Some(input) {
-                    list.push((pi, si));
-                }
+    for (input, analog) in [(true, false), (false, false), (true, true), (false, true)] {
+        let mut list = single_points(prj, &symbols, card, input, analog);
+        if analog {
+            if !single_points(prj, &symbols, card, input, false).is_empty() {
+                continue;
             }
+            // Channel names (`U1`) are no addresses to renumber.
+            list.retain(|&(pi, si)| {
+                let label = &prj.pages[pi].symbols[si].label;
+                label.trim().is_empty() || word_address(label)
+            });
         }
         list.sort_by(|a, b| {
             let (sa, sb) = (&prj.pages[a.0].symbols[a.1], &prj.pages[b.0].symbols[b.1]);
@@ -186,10 +282,15 @@ pub fn readdress(prj: &mut Project, card: &str) -> usize {
             def.plc_channel.as_ref().map(|c| u32::from(c.index))
         }).collect();
         let mut next = (0..).filter(|n| !reserved.contains(n));
+        let prefix = list.iter().find_map(|&(pi, si)| crate::plc_hw::parse_word_address(&prj.pages[pi].symbols[si].label)).map(|(p, _)| p).filter(|p| own_prefix(p));
         for (pi, si) in list {
             let def = symbols.get(&prj.pages[pi].symbols[si].sym);
             let ordinal = def.as_ref().and_then(|d| d.plc_channel.as_ref()).map_or_else(|| next.next().unwrap(), |c| u32::from(c.index));
-            let addr = crate::plc_hw::card_address(prj, card, input, ordinal);
+            let addr = if analog {
+                crate::plc_hw::card_word_address(prj, card, input, ordinal, prefix.as_deref())
+            } else {
+                crate::plc_hw::card_address(prj, card, input, ordinal)
+            };
             let s = &mut prj.pages[pi].symbols[si];
             if s.label != addr {
                 s.label = addr;
@@ -243,7 +344,7 @@ pub fn symbol_table(prj: &Project, nl: &Netlist) -> String {
     for (name, p) in tags(prj, nl) {
         let comment = tag_comment(&p).replace(';', ",");
         if let Some(ty) = &p.analog_type {
-            out.push_str(&format!("{name};{ty};{};{comment}\n", p.address));
+            out.push_str(&format!("{name};{ty};{};{comment}\n", iec_word(&p.address).unwrap_or_else(|| p.address.clone())));
         } else {
             out.push_str(&format!("{name};Bool;%{};{comment}\n", p.address.trim_start_matches('%')));
         }
@@ -258,7 +359,8 @@ pub fn global_variables(prj: &Project, nl: &Netlist) -> String {
     for (name, p) in tags(prj, nl) {
         if let Some(ty) = &p.analog_type {
             if !ty.is_empty() {
-                groups.entry(crate::plc_hw::card_domain(prj, &p.card)).or_default().push(format!("    {name} : {ty};"));
+                let at = iec_word(&p.address).map(|a| format!(" AT {a}")).unwrap_or_default();
+                groups.entry(crate::plc_hw::card_domain(prj, &p.card)).or_default().push(format!("    {name}{at} : {ty};"));
             }
             continue;
         }
@@ -303,13 +405,32 @@ pub fn tia_tags(prj: &Project, nl: &Netlist) -> Vec<Vec<String>> {
     let header = ["Name", "Path", "Data Type", "Logical Address", "Comment", "Hmi Visible", "Hmi Accessible", "Hmi Writeable", "Typeobject ID", "Version ID"];
     let mut rows = vec![header.iter().map(|h| h.to_string()).collect::<Vec<_>>()];
     for (name, p) in tags(prj, nl) {
-        let Some((input, byte, bit)) = absolute(prj, &p) else { continue };
+        let (ty, addr) = match (&p.analog_type, absolute(prj, &p)) {
+            (Some(ty), _) => match iec_word(&p.address) {
+                Some(addr) => (ty.clone(), addr),
+                None => continue,
+            },
+            (None, Some((input, byte, bit))) => ("Bool".into(), format!("%{}{byte}.{bit}", if input { 'I' } else { 'Q' })),
+            (None, None) => continue,
+        };
         let station = crate::plc_hw::card_domain(prj, &p.card);
         let path = if station.is_empty() { "Default tag table".to_string() } else { station };
-        let addr = format!("%{}{byte}.{bit}", if input { 'I' } else { 'Q' });
-        rows.push([name, path, "Bool".into(), addr, tag_comment(&p), "True".into(), "True".into(), "True".into(), String::new(), String::new()].to_vec());
+        rows.push([name, path, ty, addr, tag_comment(&p), "True".into(), "True".into(), "True".into(), String::new(), String::new()].to_vec());
     }
     rows
+}
+
+/// Analog address as an IEC 61131-3 direct address (`IW64`, `EW64` → `%IW64`); `None`
+/// for addresses of other forms (`AIW0`, channel names).
+fn iec_word(addr: &str) -> Option<String> {
+    let (prefix, byte) = crate::plc_hw::parse_word_address(addr)?;
+    let prefix = prefix.trim_start_matches('%').to_ascii_uppercase();
+    let (dir, size) = match prefix.as_bytes() {
+        [b'I' | b'E', size] => ('I', *size as char),
+        [b'Q' | b'A', size] => ('Q', *size as char),
+        _ => return None,
+    };
+    Some(format!("%{dir}{size}{byte}"))
 }
 
 /// Input or output, slot of the card (otherwise 1) and channel on the card of a point
@@ -491,7 +612,8 @@ fn apply_legacy_texts(prj:&mut Project,domain:Option<&str>,texts:&[(String,Strin
 pub fn duplicate_addresses(prj: &Project, nl: &Netlist) -> Vec<(String, Vec<Point>)> {
     let mut by: BTreeMap<(String, AddressKey), Vec<Point>> = BTreeMap::new();
     for p in points(prj, nl) {
-        if p.analog_type.is_some() || p.direction.is_none() || p.address.trim().is_empty() { continue; } // Local channel names do not allocate process-image addresses.
+        // Analog channels named locally (`U1`) allocate no process-image address.
+        if (p.analog_type.is_some() && !word_address(&p.address)) || p.direction.is_none() || p.address.trim().is_empty() { continue; }
         by.entry((crate::plc_hw::card_domain(prj, &p.card), address_key(&p.address))).or_default().push(p);
     }
     by.into_values().filter(|v| v.len() > 1).map(|v| (v[0].address.clone(), v)).collect()

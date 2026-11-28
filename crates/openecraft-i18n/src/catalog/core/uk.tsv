@@ -1111,7 +1111,6 @@ PE	PE
 PE terminal	Клема PE
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	Адресу ПЛК {} використано на кількох платах: {}
 PLC analog input	Аналоговий вхід ПЛК
 PLC analog output	Аналоговий вихід ПЛК
 PLC assignment list	Список призначень ПЛК

@@ -1111,7 +1111,6 @@ PE	PE
 PE terminal	Borne PE
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários cartões: {}
 PLC analog input	Entrada analógica de CLP
 PLC analog output	Saída analógica de CLP
 PLC assignment list	Lista de atribuição do CLP

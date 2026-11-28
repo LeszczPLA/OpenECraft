@@ -471,11 +471,7 @@ impl App {
                 plc::readdress(&mut self.session.prj, &card);
             }
             Action::Card(card, data) => {
-                let readdress = self.session.prj.plc_cards.get(&card).is_none_or(|c| (c.start_byte, c.output_byte, &c.slot) != (data.start_byte, data.output_byte, &data.slot));
-                self.session.prj.plc_cards.insert(card.clone(), data);
-                if readdress {
-                    plc::readdress(&mut self.session.prj, &card);
-                }
+                plc::set_card(&mut self.session.prj, &card, data);
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();

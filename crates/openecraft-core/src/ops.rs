@@ -103,18 +103,6 @@ fn next_plug_pin(prj: &Project, plug: &str, kind: PinKind) -> String {
     (max + 1).to_string()
 }
 
-/// Next free address of a card in the scheme of its station.
-fn next_plc_address(prj: &Project, card: &str, input: bool) -> String {
-    let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
-    let max = symbols_with_tag(prj, card)
-        .filter_map(|s| crate::plc_hw::parse_address(&s.label))
-        .filter(|a| a.input == input)
-        .map(|a| if a.slot.is_some() { a.byte * 8 + a.bit } else { a.byte.saturating_sub(start) * 8 + a.bit })
-        .max();
-    crate::plc_hw::card_address(prj, card, input, max.map(|m| m + 1).unwrap_or(0))
-}
-
 /// Name for a new page inserted at `at`: one more than the highest page number of the
 /// section it comes into (see [`insert_page`]).
 pub fn next_page_name(prj: &Project, at: usize) -> String {
@@ -281,6 +269,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                     .filter(|tag| !prj.channel_placed(tag, &c.family, c.input, c.index));
                 s.tag = ctx.last_plc.get(def.key).map(String::as_str).or(previous).map(str::to_owned)
                     .unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+                crate::plc_hw::claim_start_bytes(prj, &s.tag, c.analog.is_some());
                 s.label = c.address_for(prj, &s.tag);
                 s.function_text = c.function_text.clone();
             } else if !def.plc_channels.is_empty() {
@@ -288,7 +277,10 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 s.label.clear();
             } else {
                 s.tag = ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| prj.next_tag(&structure, def.letter));
-                s.label = next_plc_address(prj, &s.tag, !def.default_label.starts_with('Q'));
+                let analog = def.analog_input();
+                crate::plc_hw::claim_start_bytes(prj, &s.tag, analog.is_some());
+                let input = analog.or_else(|| def.digital_input()).unwrap_or(!def.default_label.starts_with('Q'));
+                s.label = crate::plc_hw::next_address(prj, &s.tag, input, analog.is_some());
             }
         }
         Func::Connection => {

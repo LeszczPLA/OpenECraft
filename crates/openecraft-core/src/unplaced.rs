@@ -96,7 +96,7 @@ pub fn plc_channels(prj: &Project) -> Vec<Unplaced> {
         let analog=matches!(desc.kind,crate::model::devdesc::ModuleKind::AnalogInput|crate::model::devdesc::ModuleKind::AnalogOutput);
         for (input, n, symbol) in [(true, desc.inputs, if analog {"plc_ai"} else {"plc_in"}), (false, desc.outputs, if analog {"plc_ao"} else {"plc_out"})] {
             for ch in 0..n {
-                let addr = crate::plc_hw::card_address(prj, &card, input, ch);
+                let addr = if analog { crate::plc_hw::card_word_address(prj, &card, input, ch, None) } else { crate::plc_hw::card_address(prj, &card, input, ch) };
                 if !hardware.contains(&(input,ch)) && !placed.contains(&crate::plc::address_key(&addr)) && !out.iter().any(|p| p.tag == card && p.label == addr) {
                     out.push(Unplaced { tag: card.clone(), symbol, label: addr.clone(), pins: Vec::new(), title: addr });
                 }

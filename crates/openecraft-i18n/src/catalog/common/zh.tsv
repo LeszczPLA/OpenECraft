@@ -393,6 +393,8 @@ PCT loop overview	PCT 回路概览
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	PLC 地址 {} 用于多个卡件：{}
+PLC address {} used {} times on card {}	PLC 地址 {0} 在卡件 {2} 上使用了 {1} 次
 PLC card	PLC 卡件
 PV array	光伏阵列
 PVC (70 °C)	PVC (70 °C)

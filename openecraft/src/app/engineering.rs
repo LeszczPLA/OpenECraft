@@ -679,6 +679,16 @@ impl App {
         let card = self.eng.card.clone();
         let points: Vec<plc::Point> =
             plc::points(&self.session.prj, &self.session.analysis.netlist).into_iter().filter(|p| card.is_empty() || p.card == card).collect();
+        // Addresses used more than once, with the message of the check.
+        let mut duplicates = std::collections::HashMap::new();
+        for (addr, list) in plc::duplicate_addresses(&self.session.prj, &self.session.analysis.netlist) {
+            let mut used: Vec<&str> = list.iter().map(|p| p.card.as_str()).collect();
+            used.dedup();
+            let message = if used.len() > 1 { tr_fmt!("PLC address {} used on several cards: {}", addr, used.join(", ")) } else { tr_fmt!("PLC address {} used {} times on card {}", addr, list.len(), used[0]) };
+            for p in &list {
+                duplicates.insert((p.id, p.channel_index), message.clone());
+            }
+        }
         let mut data = self.session.prj.plc_cards.get(&card).cloned().unwrap_or_default();
         let before = data.clone();
         let (mut readdress, mut export, mut import) = (false, false, false);
@@ -687,7 +697,7 @@ impl App {
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Card"));
-                egui::ComboBox::from_id_salt("plccard").selected_text(if card.is_empty() { "all cards" } else { &card }).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt("plccard").selected_text(if card.is_empty() { tr("all cards") } else { &card }).show_ui(ui, |ui| {
                     ui.selectable_value(&mut self.eng.card, String::new(), tr("all cards"));
                     for c in &cards {
                         ui.selectable_value(&mut self.eng.card, c.clone(), c);
@@ -717,27 +727,36 @@ impl App {
                         ui.label(RichText::new(h).strong());
                     }
                     ui.end_row();
+                    // One cell per widget: a scope (push_id) would put the whole row into
+                    // one cell. The ids follow the point, so a row keeps the focus when
+                    // its new address sorts it elsewhere.
                     for p in &points {
-                        ui.push_id((p.id,p.channel_index),|ui| {
+                        let key = (p.id, p.channel_index);
                         ui.label(&p.card);
                         ui.label(&p.channel);
                         ui.label(&p.terminal);
                         let mut addr = p.address.clone();
-                        ui.add_sized([60.0, 20.0], egui::TextEdit::singleline(&mut addr));
+                        let mut edit = egui::TextEdit::singleline(&mut addr).id_salt(("plcaddr", key));
+                        if duplicates.contains_key(&key) {
+                            edit = edit.text_color(ui.visuals().error_fg_color);
+                        }
+                        let r = ui.add_sized([70.0, 20.0], edit);
+                        if let Some(message) = duplicates.get(&key) {
+                            r.on_hover_text(message);
+                        }
                         ui.label(p.io_kind());
-                        let mut symbolic=p.symbolic.clone();
-                        ui.add_sized([160.0,20.0],egui::TextEdit::singleline(&mut symbolic));
+                        let mut symbolic = p.symbolic.clone();
+                        ui.add_sized([160.0, 20.0], egui::TextEdit::singleline(&mut symbolic).id_salt(("plcsym", key)));
                         let mut text = p.function_text.clone();
-                        ui.add_sized([200.0, 20.0], egui::TextEdit::singleline(&mut text));
-                        if addr != p.address || text != p.function_text || symbolic!=p.symbolic {
-                            edits.push((p.clone(),addr,symbolic,text));
+                        ui.add_sized([200.0, 20.0], egui::TextEdit::singleline(&mut text).id_salt(("plctext", key)));
+                        if addr != p.address || text != p.function_text || symbolic != p.symbolic {
+                            edits.push((p.clone(), addr, symbolic, text));
                         }
                         ui.label(&p.connected);
                         if ui.link(&p.location).clicked() {
                             jump = Some((p.page, p.id));
                         }
                         ui.end_row();
-                        });
                     }
                 });
                 if points.is_empty() {
@@ -746,7 +765,7 @@ impl App {
             });
         });
         if data != before {
-            self.session.prj.plc_cards.insert(card.clone(), data);
+            plc::set_card(&mut self.session.prj, &card, data);
         }
         for (point,address,symbolic,comment) in edits {
             if let Err(problem)=plc::edit_point(&mut self.session.prj,&point,&address,&symbolic,&comment) {

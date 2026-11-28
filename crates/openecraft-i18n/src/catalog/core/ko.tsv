@@ -1086,7 +1086,6 @@ PE	PE
 PE terminal	PE 단자
 PFHd	PFHd
 PFHd (1/h)	PFHd(1/h)
-PLC address {} used on several cards: {}	PLC 주소 {0}이(가) 여러 카드에서 사용됨: {1}
 PLC analog input	PLC 아날로그 입력
 PLC analog output	PLC 아날로그 출력
 PLC assignment list	PLC 할당 목록

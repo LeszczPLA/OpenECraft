@@ -396,6 +396,8 @@ PCT loop overview	Přehled smyček MaR
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartách: {}
+PLC address {} used {} times on card {}	Adresa PLC {} použita {}krát na kartě {}
 PLC card	Karta PLC
 PV array	FV pole
 PVC (70 °C)	PVC (70 °C)

@@ -1111,7 +1111,6 @@ PE	PE
 PE terminal	PE-plint
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	PLC-adress {} används på flera kort: {}
 PLC analog input	PLC analog ingång
 PLC analog output	PLC analog utgång
 PLC assignment list	PLC-tilldelningslista

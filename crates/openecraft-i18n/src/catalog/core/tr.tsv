@@ -1111,7 +1111,6 @@ PE	PE
 PE terminal	PE klemensi
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kullanılıyor: {}
 PLC analog input	PLC analog girişi
 PLC analog output	PLC analog çıkışı
 PLC assignment list	PLC atama listesi

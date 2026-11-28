@@ -1111,7 +1111,6 @@ PE	PE
 PE terminal	Morsetto PE
 PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: {}
 PLC analog input	Ingresso analogico PLC
 PLC analog output	Uscita analogica PLC
 PLC assignment list	Lista di assegnazione PLC
