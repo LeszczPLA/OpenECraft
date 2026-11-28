@@ -128,6 +128,42 @@ impl Scheme {
             (Scheme::Rockwell, false) => format!("Local:{slot}:O.Data.{n}"),
         }
     }
+
+    /// Word address of analog channel `n` at `byte` (Rockwell: channel `n` of the slot).
+    pub fn format_word(self, input: bool, byte: u32, n: u32, slot: u32) -> String {
+        match (self, input) {
+            (Scheme::Siemens, true) => format!("IW{byte}"),
+            (Scheme::Siemens, false) => format!("QW{byte}"),
+            (Scheme::Iec, true) => format!("%IW{byte}"),
+            (Scheme::Iec, false) => format!("%QW{byte}"),
+            (Scheme::Rockwell, true) => format!("Local:{slot}:I.Ch{n}Data"),
+            (Scheme::Rockwell, false) => format!("Local:{slot}:O.Ch{n}Data"),
+        }
+    }
+}
+
+/// Word address of an analog point: prefix (`IW`, `%QW`, `AIW`, `AID`, `PIW`) and byte.
+pub fn parse_word_address(addr: &str) -> Option<(String, u32)> {
+    let a = addr.trim();
+    let body = a.strip_prefix('%').unwrap_or(a);
+    let letters = body.chars().take_while(char::is_ascii_alphabetic).count();
+    let digits = &body[letters..];
+    let size = body[..letters].chars().last()?.to_ascii_uppercase();
+    if letters < 2 || !matches!(size, 'B' | 'W' | 'D' | 'L') || digits.is_empty() || !digits.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    Some((a[..a.len() - digits.len()].to_string(), digits.parse().ok()?))
+}
+
+/// Bytes of a word address by the size letter of its prefix (`IB` 1, `IW` 2, `ID` 4,
+/// `IL` 8).
+pub fn word_width(prefix: &str) -> u32 {
+    match prefix.chars().last().map(|c| c.to_ascii_uppercase()) {
+        Some('B') => 1,
+        Some('D') => 4,
+        Some('L') => 8,
+        _ => 2,
+    }
 }
 
 pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> String {
@@ -141,9 +177,23 @@ pub fn card_address(prj: &super::Project, card: &str, input: bool, n: u32) -> St
     )
 }
 
+/// Address of analog channel `n` of a card: words from its start byte, or with the
+/// prefix of addresses the card already has (`AIW0`, `AIW2`; `AID0`, `AID4`).
+pub fn card_word_address(prj: &super::Project, card: &str, input: bool, n: u32, prefix: Option<&str>) -> String {
+    let data = prj.plc_cards.get(card).cloned().unwrap_or_default();
+    let start = if input { data.start_byte } else { data.output_byte.unwrap_or(data.start_byte) };
+    let scheme = prj.plc.stations.iter().find(|s| s.name == data.station).map(|s| s.scheme).unwrap_or_default();
+    match prefix.filter(|_| scheme != Scheme::Rockwell) {
+        Some(prefix) => format!("{prefix}{}", start + n * word_width(prefix)),
+        None => scheme.format_word(input, start + 2 * n, n, data.slot.trim().parse().unwrap_or(0)),
+    }
+}
+
 impl crate::symbols::PlcChannel {
     pub fn address_for(&self, prj: &super::Project, card: &str) -> String {
-        if self.address.is_empty() {
+        if self.address.is_empty() && self.analog.is_some() {
+            card_word_address(prj, card, self.input, u32::from(self.index), None)
+        } else if self.address.is_empty() {
             card_address(prj, card, self.input, u32::from(self.index))
         } else {
             self.address.clone()

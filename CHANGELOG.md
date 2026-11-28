@@ -5,6 +5,16 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - unreleased
 
+- **PLC overview:** every input and output has a row of its own again (the rows of
+  several points ended up side by side in one row), an address used more than once is
+  shown in red with the cause, and a new start byte or slot of a card readdresses it at
+  once. Analog inputs and outputs get word addresses (`IW0`, `IW2`, …) instead of bit
+  addresses, continue the prefix and size of the card's own (`AIW0` → `AIW2`, `AID0` →
+  `AID4`), are typed *Int* / *DInt*, readdressed on cards without digital points of the
+  same direction, converted with the address scheme of the station and exported with
+  their direct addresses (`%IW64`). A new card starts after the bytes the other cards
+  use instead of at `I0.0` / `Q0.0`, and an address used twice on one card is reported
+  by the check ([#311](https://github.com/nilres/OpenECraft/issues/311)).
 - **Cross-select between the schematic and the panel layout:** *View › Cross-select
   mode* (`Ctrl+Shift+X`) keeps the selections of the page, the panel layout and its 3D
   view in step, both ways and across the windows of panes, for devices, terminals,

@@ -396,6 +396,8 @@ PCT loop overview	Panoramica loop PCT
 PELV	PELV
 PL	PL
 PLC	PLC
+PLC address {} used on several cards: {}	Indirizzo PLC {} usato su più schede: {}
+PLC address {} used {} times on card {}	Indirizzo PLC {} usato {} volte sulla scheda {}
 PLC card	Scheda PLC
 PV array	Campo fotovoltaico
 PVC (70 °C)	PVC (70 °C)

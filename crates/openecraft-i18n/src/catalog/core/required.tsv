@@ -1257,7 +1257,6 @@ PE	PE	PE	PE
 PE terminal	PE-Klemme	Borne PE	Borne PE
 PFHd	PFHd	PFHd	PFHd
 PFHd (1/h)	PFHd (1/h)	PFHd (1/h)	PFHd (1/h)
-PLC address {} used on several cards: {}	SPS-Adresse {} an mehreren Karten verwendet: {}	Adresse API {} utilisée sur plusieurs cartes : {}	Dirección PLC {} usada en varias tarjetas: {}
 PLC analog input	SPS-Analogeingang	Entrée analogique API	Entrada analógica PLC
 PLC analog output	SPS-Analogausgang	Sortie analogique API	Salida analógica PLC
 PLC assignment list	SPS-Zuordnungsliste	Liste d'affectation API	Lista de asignación PLC

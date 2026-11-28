@@ -542,7 +542,7 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     v
 }
 
-/// Jumpers on missing terminals, PLC addresses used on several cards.
+/// Jumpers on missing terminals, PLC addresses used more than once.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     for (strip, data) in &prj.strips {
@@ -564,6 +564,8 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         cards.dedup();
         if cards.len() > 1 {
             v.push(crate::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used on several cards: {}", addr, cards.join(", ")));
+        } else {
+            v.push(crate::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used {} times on card {}", addr, points.len(), cards[0]));
         }
     }
     v

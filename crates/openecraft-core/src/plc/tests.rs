@@ -184,3 +184,155 @@ fn readdressing_keeps_the_addresses_of_analog_points() {
     let labels: Vec<&str> = prj.pages[0].symbols.iter().map(|s| s.label.as_str()).collect();
     assert_eq!(labels, ["I0.0", "IW64", "Q0.0", "QW80", "Q0.1"]);
 }
+
+/// Places `key` like a click in the editor: on `card`, or on a new card.
+fn place(prj: &mut Project, key: &str, card: Option<&str>) -> SymbolInst {
+    let mut ctx = crate::ops::PlaceCtx::default();
+    if let Some(card) = card {
+        ctx.last_plc.insert(key.into(), card.into());
+    }
+    let def = prj.symbol(key).unwrap();
+    let x = 40.0 + 20.0 * prj.pages[0].symbols.len() as f32;
+    let s = crate::ops::new_symbol(prj, 0, &ctx, &def, crate::geom::p(x, 100.0), 0, false);
+    prj.pages[0].symbols.push(s.clone());
+    s
+}
+
+fn labels(prj: &Project, card: &str) -> Vec<String> {
+    prj.pages[0].symbols.iter().filter(|s| s.tag == card).map(|s| s.label.clone()).collect()
+}
+
+#[test]
+fn analog_points_are_words_and_continue_their_prefix() {
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_ai", None).tag;
+    place(&mut prj, "plc_ai", Some(&card));
+    assert_eq!(labels(&prj, &card), ["IW0", "IW2"], "words, not bits (I0.0, I0.1)");
+    let pts = points(&prj, &nl(&prj));
+    assert!(pts.iter().all(|p| p.io_kind() == "AI" && p.analog_type.as_deref() == Some("Int") && p.input), "{pts:?}");
+    // The prefix and size of the card's own addresses go on.
+    prj.pages[0].symbols[1].label = "AIW0".into();
+    prj.pages[0].symbols.remove(0);
+    assert_eq!(place(&mut prj, "plc_ai", Some(&card)).label, "AIW2");
+    for s in &mut prj.pages[0].symbols {
+        s.label = s.label.replace("AIW", "AID");
+    }
+    prj.pages[0].symbols[1].label = "AID4".into();
+    assert_eq!(place(&mut prj, "plc_ai", Some(&card)).label, "AID8");
+    assert_eq!(points(&prj, &nl(&prj))[0].data_type, "DInt");
+    let out = place(&mut prj, "plc_ao", None);
+    assert_eq!((out.label.as_str(), points(&prj, &nl(&prj)).iter().find(|p| p.id == out.id).unwrap().io_kind()), ("QW0", "AO"));
+    // Beside digital inputs of the card, the first word follows their bytes.
+    let mut prj = Project::default();
+    let di = place(&mut prj, "plc_in", None).tag;
+    for _ in 0..8 {
+        place(&mut prj, "plc_in", Some(&di));
+    }
+    let mut ctx = crate::ops::PlaceCtx::default();
+    ctx.last_plc.insert("plc_ai".into(), di.clone());
+    let def = prj.symbol("plc_ai").unwrap();
+    assert_eq!(crate::ops::new_symbol(&mut prj, 0, &ctx, &def, crate::geom::p(0.0, 0.0), 0, false).label, "IW2");
+}
+
+#[test]
+fn new_cards_start_after_the_bytes_of_the_others() {
+    let mut prj = Project::default();
+    let a = place(&mut prj, "plc_in", None).tag;
+    place(&mut prj, "plc_in", Some(&a));
+    let q = place(&mut prj, "plc_out", None);
+    assert_eq!(q.label, "Q0.0", "outputs are an address area of their own");
+    let b = place(&mut prj, "plc_in", None);
+    assert_ne!(b.tag, a);
+    assert_eq!(b.label, "I1.0");
+    let ai = place(&mut prj, "plc_ai", None);
+    assert_eq!(ai.label, "IW2");
+    assert_eq!(place(&mut prj, "plc_out", None).label, "Q1.0");
+    let issues = crate::analysis::Analysis::checked(&prj).issues;
+    assert!(!issues.iter().any(|i| i.message().starts_with("PLC address")), "{:#?}", issues.iter().map(|i| i.message()).collect::<Vec<_>>());
+    // Readdressing keeps a card where it was placed.
+    assert_eq!(readdress(&mut prj, &b.tag), 0);
+    assert_eq!(readdress(&mut prj, &ai.tag), 0);
+    // Analog cards start on a word.
+    let mut prj = Project::default();
+    place(&mut prj, "plc_in", None);
+    let ai = place(&mut prj, "plc_ai", None);
+    assert_eq!(ai.label, "IW2", "not IW1");
+    assert_eq!(place(&mut prj, "plc_ai", Some(&ai.tag)).label, "IW4");
+}
+
+#[test]
+fn readdressing_gives_analog_cards_consecutive_words() {
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_ai", None).tag;
+    for label in ["IW80", "IW70"] {
+        place(&mut prj, "plc_ai", Some(&card));
+        prj.pages[0].symbols.last_mut().unwrap().label = label.into();
+    }
+    assert_eq!(set_card(&mut prj, &card, PlcCard { start_byte: 64, ..Default::default() }), 3);
+    assert_eq!(labels(&prj, &card), ["IW64", "IW66", "IW68"]);
+    assert_eq!(set_card(&mut prj, &card, PlcCard { start_byte: 64, description: "AI 4x".into(), ..Default::default() }), 0, "only addresses move a card");
+    // A prefix of their own stays, with its size.
+    prj.pages[0].symbols[0].label = "AID0".into();
+    assert_eq!(readdress(&mut prj, &card), 3);
+    assert_eq!(labels(&prj, &card), ["AID64", "AID68", "AID72"]);
+    let m = crate::plc_hw::modules(&prj, "").into_iter().find(|m| m.card == card).unwrap();
+    assert_eq!((m.inputs_used, m.input_bytes, m.input_start), (3, 12, 64));
+}
+
+#[test]
+fn analog_addresses_follow_the_scheme_of_the_station() {
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_ai", None).tag;
+    place(&mut prj, "plc_ai", Some(&card));
+    crate::plc_hw::auto_configure(&mut prj, false);
+    let module = crate::plc_hw::modules(&prj, "PLC1").into_iter().find(|m| m.card == card).unwrap();
+    assert_eq!((module.inputs_used, module.input_bytes), (2, 4));
+    prj.plc.stations[0].scheme = crate::plc_hw::Scheme::Iec;
+    crate::plc_hw::convert_addresses(&mut prj);
+    assert_eq!(labels(&prj, &card), ["%IW0", "%IW2"]);
+    prj.plc.stations[0].scheme = crate::plc_hw::Scheme::Rockwell;
+    crate::plc_hw::convert_addresses(&mut prj);
+    let slot = prj.plc_cards[&card].slot.clone();
+    assert_eq!(labels(&prj, &card), [format!("Local:{slot}:I.Ch0Data"), format!("Local:{slot}:I.Ch1Data")]);
+    assert_eq!(place(&mut prj, "plc_ai", Some(&card)).label, format!("Local:{slot}:I.Ch2Data"));
+    prj.plc.stations[0].scheme = crate::plc_hw::Scheme::Siemens;
+    crate::plc_hw::convert_addresses(&mut prj);
+    assert_eq!(labels(&prj, &card), ["IW0", "IW2", "IW4"]);
+}
+
+#[test]
+fn addresses_used_twice_on_one_card_are_reported() {
+    let mut prj = demo_project();
+    let s = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.label == "I0.2").unwrap();
+    s.label = "I0.0".into();
+    let msgs: Vec<String> = crate::analysis::Analysis::checked(&prj).issues.into_iter().map(|i| i.message()).collect();
+    assert!(msgs.iter().any(|m| m == "PLC address I0.0 used 2 times on card -A1"), "{msgs:#?}");
+    // Analog words too.
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_ai", None).tag;
+    place(&mut prj, "plc_ai", Some(&card));
+    prj.pages[0].symbols[1].label = "IW0".into();
+    let dup = duplicate_addresses(&prj, &nl(&prj));
+    assert_eq!(dup.len(), 1);
+    assert_eq!((dup[0].0.as_str(), dup[0].1.len()), ("IW0", 2));
+}
+
+#[test]
+fn analog_points_in_the_exports() {
+    let mut prj = Project::default();
+    let card = place(&mut prj, "plc_ai", None).tag;
+    prj.pages[0].symbols[0].label = "IW64".into();
+    prj.pages[0].symbols[0].function_text = "Pressure".into();
+    let table = symbol_table(&prj, &nl(&prj));
+    assert!(table.contains("Pressure;Int;%IW64;"), "{table}");
+    let gvl = global_variables(&prj, &nl(&prj));
+    assert!(gvl.contains("    Pressure AT %IW64 : Int;"), "{gvl}");
+    let tia = tia_tags(&prj, &nl(&prj));
+    assert_eq!(tia[1][2..4], ["Int", "%IW64"]);
+    // Other forms keep their address but get no direct address.
+    prj.pages[0].symbols[0].label = "AIW0".into();
+    assert!(symbol_table(&prj, &nl(&prj)).contains("Pressure;Int;AIW0;"));
+    assert!(global_variables(&prj, &nl(&prj)).contains("    Pressure : Int;"));
+    assert_eq!(tia_tags(&prj, &nl(&prj)).len(), 1);
+    assert!(!card.is_empty());
+}
