@@ -60,6 +60,11 @@ jobs:
           (cd artifacts/openecraft-parts-manager-web && zip -qr "$GITHUB_WORKSPACE/release-files/OpenECraft-Parts-Manager-$version-web.zip" .)
           # The entry of the MCP Registry, published by mcp-registry.yml with the release.
           python3 installer/mcp/build.py server-json release-files/*.mcpb --output release-files/mcp-server.json
+          # The symbol library as a package of KiCad's Plugin and Content Manager, from
+          # the library the website build wrote, and its entry in KiCad's repository.
+          python3 installer/kicad/build.py package --library artifacts/openecraft-website/symbols/kicad/OpenECraft.kicad_sym
+          cp target/installer/OpenECraft-KiCad-Symbols-"$version".zip release-files/
+          python3 installer/kicad/build.py metadata release-files/OpenECraft-KiCad-Symbols-"$version".zip --output release-files/kicad-metadata.json
           # SHA256SUMS.txt is the same list under the name other launchers ask for.
           (cd release-files && sha256sum -- * > SHA256SUMS && cp SHA256SUMS SHA256SUMS.txt)
           # The section of this version in the changelog, without its heading.

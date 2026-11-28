@@ -98,6 +98,9 @@ Connection points	Anslutningspunkter
 Connections	Förbindelser
 Connector	Kontaktdon
 Contact voltage UB (V)	Beröringsspänning UB (V)
+Contactor	Kontaktor
+Control	Styrning
+Control voltage	Manöverspänning
 Controller	Styrenhet
 Cooling	Kylning
 Copper	Koppar
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Kretskortets apparatbeteckn
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Apparat som stativets jordledare går till (jordnings- eller potentialutjämningsskena); tom: ingen
 Device {}	Apparat {}
 Devices	Apparater
+Diameter (mm)	Diameter (mm)
 Dimensions	Mått
 Direction	Riktning
 Discard	Ignorera
@@ -162,6 +166,7 @@ Editor	Redigerare
 Electrical separation	Elektrisk separation
 Electro-fluid cross reference	Elektro-fluid-korsreferens
 Email	E-post
+Emergency stop	Nödstopp
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tom: standardvärdet. Ange andra värden där utgåvan av standarden som installationen kontrolleras mot avviker.
 Enclosure	Kapsling
 Enclosures	Kapslingar
@@ -196,6 +201,7 @@ Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Format	Format
+Frequency converter	Frekvensomriktare
 From	Från
 Function	Funktion
 Function (=)	Funktion (=)
@@ -310,6 +316,7 @@ Module	Modul
 Modules	Moduler
 Modules in series	Moduler i serie
 Modules side by side in a row	Moduler bredvid varandra i en rad
+Motor protection switch	Motorskyddsbrytare
 Mounted	Monterad
 Mounting	Montering
 Mounting data	Monteringsdata
@@ -478,6 +485,7 @@ Protection	Skydd
 Protective conductor (Ω)	Skyddsledare (Ω)
 Protective device	Skyddsdon
 Protective measure	Skyddsåtgärd
+Pump	Pump
 Quantity	Mängd
 Quantity (default 1)	Antal (standard 1)
 Quantity unit	Mängdenhet
@@ -490,6 +498,7 @@ Rail	Skena
 Range	Område
 Rated current	Märkström
 Rated power	Märkeffekt
+Rated voltage	Märkspänning
 Rear wall	Bakvägg
 Reason for the test	Anledning till provningen
 Rectangle	Rektangel
@@ -578,6 +587,7 @@ Signed in as {} ({})	Inloggad som {} ({})
 Signed out	Utloggad
 Signing in…	Loggar in…
 Single-line / multi-line	Enlinje / flerlinje
+Single-line diagram	Enlinjeschema
 Site	Tomt
 Site plan	Situationsplan
 Size	Storlek
@@ -585,11 +595,13 @@ Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Standard	Standard
 Start	Start
 Start page	Startsida
 Started	Påbörjad
 State	Tillstånd
 Status	Status
+Stop	Stopp
 String	Sträng
 Strip	Avskalning
 Structure	Struktur
@@ -607,6 +619,7 @@ Symbols	Symboler
 System	System
 T-junction	T-stycke
 Tables	Tabeller
+Tag	Beteckning
 Technical data	Tekniska data
 Terminal	Plint
 Terminal diagram	Plintschema

@@ -269,7 +269,6 @@ Connections of the conductors	Spoje vodičů
 Connector pin-outs and flat cables	Zapojení konektorů a ploché kabely
 Connector pin-outs: mating faces and pin tables (SVG)	Zapojení konektorů: čelní strany a tabulky pinů (SVG)
 Contact material	Materiál kontaktů
-Contactor	Stykač
 Contactor (single-line)	Stykač (jednopólové zobrazení)
 Contactor at least (AC-3)	Stykač nejméně (AC-3)
 Contactor coil KM (GB)	Cívka stykače KM (GB)
@@ -282,7 +281,6 @@ Contents	Obsah
 Continued on the next page	Pokračování na další stránce
 Contour milling	Obrysové frézování
 Contractor	Zhotovitel
-Control	Řízení
 Control cabinet	Rozváděč
 Control circuit {}	Řídicí obvod {}
 Control mode	Způsob řízení
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Ovládací transformátor T (GOST)
 Control transformer T (JIS)	Ovládací transformátor T (JIS)
 Control transformer TC (GB)	Ovládací transformátor TC (GB)
 Control valve	Regulační ventil
-Control voltage	Řídicí napětí
 Control voltage type	Druh řídicího napětí
 Conventional touch voltage limit UL (V)	Dohodnutá mez dotykového napětí UL (V)
 Converted from file format {} to {}: {}	Převedeno z formátu souboru {} na {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Rosný bod (°C)
 Diagnostic coverage (DC)	Diagnostické pokrytí (DC)
 Diagnostics	Diagnostika
 Diagrams, warning notices and similar information present	Schémata, výstražné pokyny a podobné informace k dispozici
-Diameter (mm)	Průměr (mm)
 Different wire numbers in one connection: {}	Různá čísla vodičů v jednom spojení: {}
 Digital input / output module	Modul digitálních vstupů / výstupů
 Digital input module	Modul digitálních vstupů
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Cívka elektromagnetického stykače MC 
 Electronic (LSI)	Elektronická (LSI)
 Element	Prvek
 Embedded document: attached to this page in the PDF export	Vložený dokument: při exportu do PDF se připojí k této stránce
-Emergency stop	Nouzové zastavení
 Emergency stop NC	Nouzové zastavení rozpínací
 Emergency stop NC, key reset	Nouzové zastavení, rozpínací, odblokování klíčem
 Emergency stop NC, pull to reset	Nouzové zastavení, rozpínací, odblokování vytažením
@@ -591,7 +586,6 @@ Free air (mm)	Volné vedení (mm)
 Free run	Volné uložení
 FreeCAD panel layout (macro, .FCStd)	Rozvržení rozváděče pro FreeCAD (makro, .FCStd)
 Freestanding on posts	Pozemní na sloupcích
-Frequency converter	Frekvenční měnič
 Frequency meter	Frekvenční měřič
 From end	Od konce
 From start	Od začátku
@@ -926,7 +920,6 @@ Motor data	Údaje motoru
 Motor operator of a circuit breaker	Motorový pohon jističe
 Motor protection	Ochrana motoru
 Motor protection (class 10)	Ochrana motoru (třída 10)
-Motor protection switch	Motorový spouštěč
 Motor protection switch (single-line)	Motorový spouštěč (jednopólový)
 Motor protection switch 1-pole	Motorový spouštěč 1pólový
 Motor protection switch 2-pole	Motorový spouštěč 2pólový
@@ -1318,7 +1311,6 @@ Pulse counter	Čítač impulzů
 Pulse counter, electrical reset	Čítač impulzů, elektrické nulování
 Pulse counter, manual reset	Čítač impulzů, ruční nulování
 Pulse frequency	Pulzní frekvence
-Pump	Čerpadlo
 Pumps	Čerpadla
 Punching	Děrování
 Punching machine	Děrovací lis
@@ -1364,7 +1356,6 @@ Rated short-circuit breaking capacity	Jmenovitá zkratová vypínací schopnost
 Rated short-time withstand current	Jmenovitý krátkodobý výdržný proud
 Rated speed	Jmenovité otáčky
 Rated torque	Jmenovitý moment
-Rated voltage	Jmenovité napětí
 Rectangular punch	Obdélníkový razník
 Rectifier / inverter AC/DC, bidirectional	Usměrňovač / střídač AC/DC, obousměrný
 Redline	Redline
@@ -1526,7 +1517,6 @@ Silencer	Tlumič hluku
 Single, free-standing	Samostatně, volně stojící
 Single, wall mounted	Samostatně, montáž na stěnu
 Single-line / overview	Jednopólové / přehled
-Single-line diagram	Jednopólové schéma
 Single-pole switching devices in the line conductors	Jednopólové spínače ve fázových vodičích
 Siren	Siréna
 Site address	Adresa místa instalace
@@ -1558,7 +1548,6 @@ Speed	Otáčky
 Spiral	Točité
 Stainless steel	Nerezová ocel
 Stainless steel V4A	Nerezová ocel V4A
-Standard	Norma
 Star	Hvězda
 Star contactor	Stykač hvězdy
 Star time	Doba chodu do hvězdy
@@ -1574,7 +1563,6 @@ Station {}: bus system {} does not exist	Stanice {}: sběrnicový systém {} nee
 Steam	Pára
 Steel, hot-dip galvanised	Ocel žárově zinkovaná
 Stock	Zásoba
-Stop	Stop
 Stop category	Kategorie zastavení
 Storage temperature range	Rozsah skladovací teploty
 Straight	Přímé

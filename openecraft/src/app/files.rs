@@ -311,6 +311,31 @@ impl App {
         (name, args)
     }
 
+    /// File › Copy share link: the project in the address of this web editor, or of the
+    /// public one where the editor is no web page (`openecraft_core::share`).
+    pub(super) fn copy_share_link(&mut self, ctx: &egui::Context) {
+        let editor = openecraft_ui::io::page_address().unwrap_or_else(|| openecraft_core::share::PUBLIC_EDITOR.to_string());
+        let link = openecraft_core::share::link(&editor, &self.session.prj);
+        let n = link.len();
+        ctx.copy_text(link);
+        if n > openecraft_core::share::LONG {
+            self.notify_warning(ctx, tr_fmt!("Share link copied ({} characters). Many chats and forums cut addresses this long: send the project file instead.", n));
+        } else {
+            self.notify_ok(ctx, tr_fmt!("Share link copied ({} characters)", n));
+        }
+    }
+
+    /// Opens the project of a share link: the code after `#project=` in the address of
+    /// the web editor. Unsaved work of the last session is asked about first.
+    pub fn open_shared(mut self, ctx: &egui::Context, code: Option<&str>) -> Self {
+        match code.map(openecraft_core::share::project) {
+            Some(Ok(prj)) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+            Some(Err(e)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", e)),
+            None => {}
+        }
+        self
+    }
+
     pub(super) fn export_bytes(&mut self, ctx: &egui::Context, name: String, filter: (&str, &str), content: &[u8]) {
         match self.io.save_bytes_as(&name, filter, content) {
             Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Exported {}", io::short_name(&path))),

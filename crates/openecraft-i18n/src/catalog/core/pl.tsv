@@ -269,7 +269,6 @@ Connections of the conductors	Połączenia przewodów
 Connector pin-outs and flat cables	Rozkłady pinów złączy i kable płaskie
 Connector pin-outs: mating faces and pin tables (SVG)	Rozkłady pinów złączy: strony styku i tabele pinów (SVG)
 Contact material	Materiał styków
-Contactor	Stycznik
 Contactor (single-line)	Stycznik (jednokreskowy)
 Contactor at least (AC-3)	Stycznik co najmniej (AC-3)
 Contactor coil KM (GB)	Cewka stycznika KM (GB)
@@ -282,7 +281,6 @@ Contents	Zawartość
 Continued on the next page	Ciąg dalszy na następnej stronie
 Contour milling	Frezowanie konturowe
 Contractor	Wykonawca
-Control	Sterowanie
 Control cabinet	Szafa sterownicza
 Control circuit {}	Obwód sterowania {}
 Control mode	Tryb sterowania
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Transformator sterowniczy T (GOST)
 Control transformer T (JIS)	Transformator sterowniczy T (JIS)
 Control transformer TC (GB)	Transformator sterowniczy TC (GB)
 Control valve	Zawór regulacyjny
-Control voltage	Napięcie sterowania
 Control voltage type	Rodzaj napięcia sterowania
 Conventional touch voltage limit UL (V)	Umowne napięcie dotykowe dopuszczalne UL (V)
 Converted from file format {} to {}: {}	Przekonwertowano z formatu pliku {} na {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Punkt rosy (°C)
 Diagnostic coverage (DC)	Pokrycie diagnostyczne (DC)
 Diagnostics	Diagnostyka
 Diagrams, warning notices and similar information present	Schematy, ostrzeżenia i podobne informacje obecne
-Diameter (mm)	Średnica (mm)
 Different wire numbers in one connection: {}	Różne numery przewodów w jednym połączeniu: {}
 Digital input / output module	Moduł wejść / wyjść cyfrowych
 Digital input module	Moduł wejść cyfrowych
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Cewka stycznika elektromagnetycznego MC 
 Electronic (LSI)	Elektroniczny (LSI)
 Element	Element
 Embedded document: attached to this page in the PDF export	Osadzony dokument: dołączany do tej strony w eksporcie PDF
-Emergency stop	Zatrzymanie awaryjne
 Emergency stop NC	Wyłącznik awaryjny NC
 Emergency stop NC, key reset	Zatrzymanie awaryjne, rozwierny, odblokowanie kluczykiem
 Emergency stop NC, pull to reset	Zatrzymanie awaryjne, rozwierny, odblokowanie przez pociągnięcie
@@ -591,7 +586,6 @@ Free air (mm)	Swobodnie w powietrzu (mm)
 Free run	Ułożenie swobodne
 FreeCAD panel layout (macro, .FCStd)	Zabudowa szafy dla FreeCAD (makro, .FCStd)
 Freestanding on posts	Naziemne na słupach
-Frequency converter	Przemiennik częstotliwości
 Frequency meter	Częstościomierz
 From end	Od końca
 From start	Od początku
@@ -926,7 +920,6 @@ Motor data	Dane silnika
 Motor operator of a circuit breaker	Napęd silnikowy wyłącznika
 Motor protection	Zabezpieczenie silnika
 Motor protection (class 10)	Ochrona silnika (klasa 10)
-Motor protection switch	Wyłącznik silnikowy
 Motor protection switch (single-line)	Wyłącznik silnikowy (jednokreskowy)
 Motor protection switch 1-pole	Wyłącznik silnikowy 1-biegunowy
 Motor protection switch 2-pole	Wyłącznik silnikowy 2-biegunowy
@@ -1318,7 +1311,6 @@ Pulse counter	Licznik impulsów
 Pulse counter, electrical reset	Licznik impulsów, kasowanie elektryczne
 Pulse counter, manual reset	Licznik impulsów, kasowanie ręczne
 Pulse frequency	Częstotliwość impulsów
-Pump	Pompa
 Pumps	Pompy
 Punching	Wykrawanie
 Punching machine	Wykrawarka
@@ -1364,7 +1356,6 @@ Rated short-circuit breaking capacity	Znamionowa zwarciowa zdolność wyłączan
 Rated short-time withstand current	Znamionowy prąd krótkotrwały wytrzymywany
 Rated speed	Prędkość znamionowa
 Rated torque	Moment znamionowy
-Rated voltage	Napięcie znamionowe
 Rectangular punch	Stempel prostokątny
 Rectifier / inverter AC/DC, bidirectional	Prostownik / falownik AC/DC, dwukierunkowy
 Redline	Redline
@@ -1526,7 +1517,6 @@ Silencer	Tłumik
 Single, free-standing	Pojedyncza, wolnostojąca
 Single, wall mounted	Pojedyncza, montaż naścienny
 Single-line / overview	Schemat jednokreskowy / przegląd
-Single-line diagram	Schemat jednokreskowy
 Single-pole switching devices in the line conductors	Łączniki jednobiegunowe w przewodach fazowych
 Siren	Syrena
 Site address	Adres miejsca instalacji
@@ -1558,7 +1548,6 @@ Speed	Prędkość obrotowa
 Spiral	Kręcone
 Stainless steel	Stal nierdzewna
 Stainless steel V4A	Stal nierdzewna V4A
-Standard	Norma
 Star	Gwiazda
 Star contactor	Stycznik gwiazdy
 Star time	Czas gwiazdy
@@ -1574,7 +1563,6 @@ Station {}: bus system {} does not exist	Stacja {}: system magistrali {} nie ist
 Steam	Para
 Steel, hot-dip galvanised	Stal ocynkowana ogniowo
 Stock	Stan magazynowy
-Stop	Stop
 Stop category	Kategoria zatrzymania
 Storage temperature range	Zakres temperatury składowania
 Straight	Proste

@@ -262,6 +262,7 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(),
             Cmd::ImportDrawing => self.io.open(ctx, Purpose::Drawing),
             Cmd::ImportKicadBoard => self.io.open(ctx, Purpose::KicadBoard),

@@ -1,0 +1,58 @@
+title: Motor with frequency converter: wiring explained – OpenECraft
+description: How a pump motor is wired to a frequency converter: circuit breaker, converter, terminals and motor, with its run command and its fault signal on a PLC.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Motor with frequency converter</h1>
+        <p class="lead" data-t>A frequency converter starts a motor softly and sets its speed. In the example it feeds a pump behind a three-pole circuit breaker, and a PLC gives it the run command.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=pump_station&amp;page=6#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/pump-station/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/pump-station/page-6.svg" alt="Power circuit of a pump motor fed by the frequency converter -T1" data-t-alt="Power circuit of a pump motor fed by the frequency converter -T1" /><figcaption data-t>Power circuit</figcaption></figure>
+        <figure><img loading="lazy" src="~/examples/pump-station/page-2.svg" alt="Single-line diagram of two pumps, one direct on line and one with frequency converter" data-t-alt="Single-line diagram of two pumps, one direct on line and one with frequency converter" /><figcaption data-t>Single-line diagram</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>The three-pole circuit breaker -F1 protects the supply line of the converter.</li>
+        <li data-t>The converter -T1 feeds the motor +FLD-M1 through the terminals -X1. It protects the motor against overload itself, so there is no motor protection switch.</li>
+        <li data-t>The PLC output Q0.2 gives the run command to the digital input DI1 of the converter.</li>
+        <li data-t>The relay output of the converter reports ready through 11/14 to the input I0.3 and a fault through 11/12 to I0.5.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>The converter keeps the starting current near the rated current and lets the pump run at the speed the process needs.</li>
+        <li data-t>Between converter and motor a shielded motor cable is usual against interference, its shield connected over a large area at both ends.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-F1</th><td data-t>Circuit breaker, 3-pole</td><td data-t>Protects the supply line</td></tr>
+            <tr><th>-T1</th><td data-t>Frequency converter, 0.75 kW</td><td data-t>Starts the pump and sets its speed</td></tr>
+            <tr><th>-X1</th><td data-t>Terminal strip</td><td data-t>Leads to the motor in the field</td></tr>
+            <tr><th>+FLD-M1</th><td data-t>Three-phase motor, 0.75 kW</td><td data-t>Pump</td></tr>
+            <tr><th>+FLD-BL1</th><td data-t>Float switch</td><td data-t>Protection against running dry</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the converter is one device with its power terminals, its inputs and its relay output, each placed where the schematic needs it and cross-referenced to the others.</p>
+    <div class="actions">
+        <a class="button" href="@/circuits/direct-on-line-starter/" data-t>Direct on line starter</a>
+        <a class="button ghost" href="@/circuits/" data-t>More circuits</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

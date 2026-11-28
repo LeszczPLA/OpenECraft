@@ -98,6 +98,9 @@ Connection points	Aansluitpunten
 Connections	Verbindingen
 Connector	Connector
 Contact voltage UB (V)	Aanraakspanning UB (V)
+Contactor	Magneetschakelaar
+Control	Besturing
+Control voltage	Stuurspanning
 Controller	Controller
 Cooling	Koeling
 Copper	Koper
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Apparaataanduiding van de p
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Apparaat waar de aardgeleider van de onderconstructie naartoe loopt (aard- of potentiaalvereffeningsrail); leeg: geen
 Device {}	Apparaat {}
 Devices	Apparaten
+Diameter (mm)	Diameter (mm)
 Dimensions	Afmetingen
 Direction	Richting
 Discard	Verwerpen
@@ -162,6 +166,7 @@ Editor	Bewerker
 Electrical separation	Elektrische scheiding
 Electro-fluid cross reference	Elektro-fluïdum-kruisverwijzingen
 Email	E-mail
+Emergency stop	Noodstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Leeg: de standaard. Stel andere waarden in waar de editie van de norm waartegen de installatie wordt geverifieerd afwijkt.
 Enclosure	Behuizing
 Enclosures	Behuizingen
@@ -196,6 +201,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Frequency converter	Frequentieomvormer
 From	Van
 Function	Functie
 Function (=)	Functie (=)
@@ -310,6 +316,7 @@ Module	Module
 Modules	Modules
 Modules in series	Modules in serie
 Modules side by side in a row	Modules naast elkaar in een rij
+Motor protection switch	Motorbeveiligingsschakelaar
 Mounted	Gemonteerd
 Mounting	Montage
 Mounting data	Montagegegevens
@@ -478,6 +485,7 @@ Protection	Beveiliging
 Protective conductor (Ω)	Beschermingsleiding (Ω)
 Protective device	Beveiligingsapparaat
 Protective measure	Beschermingsmaatregel
+Pump	Pomp
 Quantity	Hoeveelheid
 Quantity (default 1)	Aantal (standaard 1)
 Quantity unit	Hoeveelheidseenheid
@@ -490,6 +498,7 @@ Rail	Rail
 Range	Bereik
 Rated current	Nominale stroom
 Rated power	Nominaal vermogen
+Rated voltage	Nominale spanning
 Rear wall	Achterwand
 Reason for the test	Reden van de test
 Rectangle	Rechthoek
@@ -578,6 +587,7 @@ Signed in as {} ({})	Aangemeld als {} ({})
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Single-line / multi-line	Eenlijnig / meerlijnig
+Single-line diagram	Eenlijnschema
 Site	Terrein
 Site plan	Situatietekening
 Size	Grootte
@@ -585,11 +595,13 @@ Socket side	Buszijde
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Standard	Norm
 Start	Begin
 Start page	Startpagina
 Started	Gestart
 State	Status
 Status	Status
+Stop	Stop
 String	String
 Strip	Strippen
 Structure	Structuur
@@ -607,6 +619,7 @@ Symbols	Symbolen
 System	Systeem
 T-junction	T-stuk
 Tables	Tabellen
+Tag	Aanduiding
 Technical data	Technische gegevens
 Terminal	Klem
 Terminal diagram	Klemmenplan

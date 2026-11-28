@@ -260,7 +260,6 @@ Connections of the conductors	도체의 접속
 Connector pin-outs and flat cables	커넥터 핀 배치와 리본 케이블
 Connector pin-outs: mating faces and pin tables (SVG)	커넥터 핀 배치: 결합면과 핀 표 (SVG)
 Contact material	접점 재질
-Contactor	접촉기
 Contactor (single-line)	접촉기(단선)
 Contactor at least (AC-3)	접촉기 최소 정격(AC-3)
 Contactor coil KM (GB)	접촉기 코일 KM(GB)
@@ -273,7 +272,6 @@ Contents	내용
 Continued on the next page	다음 페이지에 계속
 Contour milling	윤곽 밀링
 Contractor	계약자
-Control	제어
 Control cabinet	제어반
 Control circuit {}	제어 회로 {}
 Control mode	제어 방식
@@ -285,7 +283,6 @@ Control transformer T (GOST)	제어용 변압기 T(GOST)
 Control transformer T (JIS)	제어용 변압기 T(JIS)
 Control transformer TC (GB)	제어용 변압기 TC(GB)
 Control valve	제어 밸브
-Control voltage	제어 전압
 Control voltage type	제어 전압 유형
 Conventional touch voltage limit UL (V)	약정 접촉 전압 한계 UL (V)
 Converted from file format {} to {}: {}	파일 형식 {}에서 {}(으)로 변환됨: {}
@@ -389,7 +386,6 @@ Dew point (°C)	이슬점(°C)
 Diagnostic coverage (DC)	진단 범위(DC)
 Diagnostics	진단
 Diagrams, warning notices and similar information present	도면, 경고 표지 및 유사한 정보 있음
-Diameter (mm)	직경(mm)
 Different wire numbers in one connection: {}	한 연결에 서로 다른 전선 번호: {}
 Digital input / output module	디지털 입력 / 출력 모듈
 Digital input module	디지털 입력 모듈
@@ -467,7 +463,6 @@ Electromagnetic contactor coil MC (JIS)	전자 접촉기 코일 MC(JIS)
 Electronic (LSI)	전자식(LSI)
 Element	요소
 Embedded document: attached to this page in the PDF export	포함된 문서: PDF 내보내기 시 이 페이지에 첨부됨
-Emergency stop	비상 정지
 Emergency stop NC	비상 정지 b접점
 Emergency stop NC, key reset	비상 정지 b접점, 키 해제
 Emergency stop NC, pull to reset	비상 정지 b접점, 당김 해제
@@ -579,7 +574,6 @@ Free	자유
 Free air (mm)	자유 공간(mm)
 Free run	자유 포설
 Freestanding on posts	말뚝 위 지상형
-Frequency converter	주파수 변환기
 Frequency meter	주파수계
 From end	끝부터
 From start	시작부터
@@ -908,7 +902,6 @@ Motor cable {} of frequency converter {} must be shielded	주파수 변환기 {1
 Motor data	모터 데이터
 Motor protection	모터 보호
 Motor protection (class 10)	모터 보호(클래스 10)
-Motor protection switch	모터 보호 스위치
 Motor protection switch (single-line)	모터 보호 스위치(단선)
 Motor protection switch 1-pole	모터 보호 스위치 1극
 Motor protection switch 2-pole	모터 보호 스위치 2극
@@ -1291,7 +1284,6 @@ Pulse counter	펄스 카운터
 Pulse counter, electrical reset	펄스 카운터, 전기 리셋
 Pulse counter, manual reset	펄스 카운터, 수동 리셋
 Pulse frequency	펄스 주파수
-Pump	펌프
 Pumps	펌프
 Punching	펀칭
 Punching machine	펀칭기
@@ -1337,7 +1329,6 @@ Rated short-circuit breaking capacity	정격 단락 차단 용량
 Rated short-time withstand current	정격 단시간 내전류
 Rated speed	정격 속도
 Rated torque	정격 토크
-Rated voltage	정격 전압
 Rectangular punch	사각 펀치
 Rectifier / inverter AC/DC, bidirectional	정류기 / 인버터 AC/DC, 양방향
 Redline	레드라인
@@ -1498,7 +1489,6 @@ Silencer	소음기
 Single, free-standing	단독, 독립형
 Single, wall mounted	단독, 벽면 장착
 Single-line / overview	단선 / 개요
-Single-line diagram	단선도
 Single-pole switching devices in the line conductors	상도체의 단극 개폐 장치
 Siren	사이렌
 Site address	설치 장소 주소
@@ -1530,7 +1520,6 @@ Speed	속도
 Spiral	나선형
 Stainless steel	스테인리스강
 Stainless steel V4A	스테인리스강 V4A
-Standard	표준
 Star	스타
 Star contactor	스타 접촉기
 Star time	스타 시간
@@ -1546,7 +1535,6 @@ Station {}: bus system {} does not exist	스테이션 {0}: 버스 시스템 {1}�
 Steam	증기
 Steel, hot-dip galvanised	용융 아연 도금강
 Stock	재고
-Stop	정지
 Stop category	정지 범주
 Storage temperature range	보관 온도 범위
 Straight	직선

@@ -98,6 +98,9 @@ Connection points	Puncte de conexiune
 Connections	Conexiuni
 Connector	Conector
 Contact voltage UB (V)	Tensiune de atingere UB (V)
+Contactor	Contactor
+Control	Comandă
+Control voltage	Tensiune de comandă
 Controller	Controler
 Cooling	Răcire
 Copper	Cupru
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Identificatorul de dispozit
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Aparatul la care merge conductorul de împământare al structurii (bară de împământare sau de echipotențializare); gol: niciunul
 Device {}	Dispozitiv {}
 Devices	Dispozitive
+Diameter (mm)	Diametru (mm)
 Dimensions	Dimensiuni
 Direction	Direcție
 Discard	Renunțare
@@ -162,6 +166,7 @@ Editor	Editor
 Electrical separation	Separare electrică
 Electro-fluid cross reference	Referințe încrucișate electro-fluid
 Email	E-mail
+Emergency stop	Oprire de urgență
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Gol: valoarea implicită. Setați alte valori unde ediția standardului după care se verifică instalația diferă.
 Enclosure	Carcasă
 Enclosures	Carcase
@@ -196,6 +201,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Frequency converter	Convertizor de frecvență
 From	De la
 Function	Funcție
 Function (=)	Funcție (=)
@@ -310,6 +316,7 @@ Module	Modul
 Modules	Module
 Modules in series	Module în serie
 Modules side by side in a row	Module unul lângă altul într-un rând
+Motor protection switch	Întrerupător de protecție a motorului
 Mounted	Montat
 Mounting	Montaj
 Mounting data	Date de montaj
@@ -478,6 +485,7 @@ Protection	Protecție
 Protective conductor (Ω)	Conductor de protecție (Ω)
 Protective device	Dispozitiv de protecție
 Protective measure	Măsură de protecție
+Pump	Pompă
 Quantity	Cantitate
 Quantity (default 1)	Cantitate (implicit 1)
 Quantity unit	Unitate de cantitate
@@ -490,6 +498,7 @@ Rail	Șină
 Range	Domeniu
 Rated current	Curent nominal
 Rated power	Putere nominală
+Rated voltage	Tensiune nominală
 Rear wall	Perete din spate
 Reason for the test	Motivul verificării
 Rectangle	Dreptunghi
@@ -578,6 +587,7 @@ Signed in as {} ({})	Conectat ca {} ({})
 Signed out	Deconectat
 Signing in…	Se conectează…
 Single-line / multi-line	Monofilar / multifilar
+Single-line diagram	Schemă monofilară
 Site	Teren
 Site plan	Plan de situație
 Size	Dimensiune
@@ -585,11 +595,13 @@ Socket side	Partea mufei
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
 Source	Sursă
+Standard	Standard
 Start	Start
 Start page	Pagina de start
 Started	Început
 State	Stare
 Status	Stare
+Stop	Oprire
 String	Șir
 Strip	Dezizolare
 Structure	Structură
@@ -607,6 +619,7 @@ Symbols	Simboluri
 System	Sistem
 T-junction	Piesă T
 Tables	Tabele
+Tag	Identificator
 Technical data	Date tehnice
 Terminal	Bornă
 Terminal diagram	Schemă de borne

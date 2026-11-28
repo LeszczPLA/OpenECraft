@@ -333,11 +333,11 @@ hook of `Trunk.toml` runs `cargo run --release -p openecraft-site --example site
 
 | Folder | Pages | From |
 | --- | --- | --- |
-| `symbols/` | The symbol library: an overview and a page for every category, each symbol with its drawing (`symbols/art/<key>.svg`, drawn by the SVG export), its name, key, identifying letter and connection points; and a page for every symbol (`symbols/<name>/`, the folder is its English name: `symbols/no-contact/`) with its drawing to download as SVG and DXF (`symbols/art/<key>.dxf`, drawn by the DXF export), its data and the other symbols of its category | `openecraft_core::symbols::library` |
+| `symbols/` | The symbol library: an overview and a page for every category, each symbol with its drawing (`symbols/art/<key>.svg`, drawn by the SVG export), its name, key, identifying letter and connection points; and a page for every symbol (`symbols/<name>/`, the folder is its English name: `symbols/no-contact/`) with its drawing to download as SVG and DXF (`symbols/art/<key>.dxf`, drawn by the DXF export) and as a KiCad symbol (`symbols/art/<key>.kicad_sym`), its data and the other symbols of its category. The overview offers the whole library for KiCad (`symbols/kicad/OpenECraft.kicad_sym`), the export of *File › Export*, *KiCad symbol library*, which the release also packs for KiCad's Plugin and Content Manager ([releasing](releasing.md#kicad-packages)) | `openecraft_core::symbols::library`, `openecraft_core::kicad::sym` |
 | `examples/` | An overview and a page for every example project: what it shows, its first sheets as SVG, the list of its pages, its PDF and a link that opens it in the live demo | `openecraft_core::sample::EXAMPLES`, the SVG and PDF exports |
 | `docs/` | The documentation: the tutorial, the installation guide, the feature documents, the command line, the plugins and the servers (`DOCUMENTS` of `docs.rs`), in English, German, French and Spanish | The Markdown files of `docs/` and their translations in `docs/de/`, `docs/fr/` and `docs/es/` |
 | `news/` | A page for every released version, an overview and the feed `news/feed.xml` (Atom) | `CHANGELOG.md` |
-| `faq/`, `how-to/…`, `tools/…`, `reference/…`, `compare/<product>-alternative/` | Questions and answers, guides for single tasks, the tools, the reference tables (letter codes of IEC 81346-2, wire colours, IP ratings) and the comparison with one product | The content files of `website/content/` |
+| `faq/`, `how-to/…`, `circuits/…`, `tools/…`, `reference/…`, `compare/<product>-alternative/`, `education/exercises/` | Questions and answers, guides for single tasks, common control circuits explained with the sheets of the examples (self-holding, direct on line, star-delta, frequency converter, electro-pneumatics), the tools, the reference tables (letter codes of IEC 81346-2, wire colours, IP ratings, trip curves, utilisation categories, cable designations, ferrule colours, AWG), the comparison with one product and exercises for schools | The content files of `website/content/` |
 | `symbols/preview/<key>.png`, `symbols/<category>/preview.png`, `examples/<example>/preview.png` | The pictures of links to these pages ([above](#the-picture-of-a-link)) | The drawings of the symbols, the first schematic page of an example |
 | `404.html`, `404.de.html`, … | The page for an address that has none, in every language ([above](#language-models-missing-pages)) | `missing.rs` |
 | `llms.txt` | The list of the English pages for language models | The pages written, and the built main page and pages written by hand |
@@ -383,6 +383,9 @@ page that exists in every language (`@/compare/`, `@/#studio`,
 in every language (`~/docs/tutorial/`, `~/news/`; such a page is linked in the
 language of the content where it has it). A page of the kind `faq` names its questions to search engines
 as structured data (`FAQPage`): `<details><summary data-t>…</summary><p data-t>…</p></details>`.
+A picture of a sheet of an example is `<img src="~/examples/<example>/page-<n>.svg"
+alt="…" data-t-alt="…" />` (one of the sheets the example page shows, which the build
+draws; a test checks it), and `href="~/examples/<example>/<example>.pdf"` its PDF.
 Its texts are listed in `crates/openecraft-site/src/texts.rs` for the catalog (the
 tests compare). A new top-level folder is also an entry of `WRITTEN` in
 `website/src/pages.rs`, of `SECTIONS` in `frame.rs` (the footers), of the locations

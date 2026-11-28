@@ -85,6 +85,7 @@ impl Content {
     pub fn texts(&self) -> BTreeSet<String> {
         let mut out: BTreeSet<String> = between(&self.body, " data-t>", "<").into_iter().map(|t| unescape(t.trim())).collect();
         out.extend(between(&self.body, " data-t-placeholder=\"", "\"").into_iter().map(unescape));
+        out.extend(between(&self.body, " data-t-alt=\"", "\"").into_iter().map(unescape));
         out.insert(self.title.clone());
         out.insert(self.description.clone());
         out

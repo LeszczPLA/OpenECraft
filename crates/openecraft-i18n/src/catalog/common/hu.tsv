@@ -98,6 +98,9 @@ Connection points	Csatlakozási pontok
 Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)
+Contactor	Mágneskapcsoló
+Control	Vezérlés
+Control voltage	Vezérlőfeszültség
 Controller	Vezérlő
 Cooling	Hűtés
 Copper	Réz
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	A NYÁK készülékazonosí
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Eszköz, amelyhez a tartószerkezet földelővezetője fut (földelő- vagy potenciálkiegyenlítő sín); üres: nincs
 Device {}	{} készülék
 Devices	Készülékek
+Diameter (mm)	Átmérő (mm)
 Dimensions	Méretek
 Direction	Irány
 Discard	Elvetés
@@ -162,6 +166,7 @@ Editor	Szerkesztő
 Electrical separation	Villamos elválasztás
 Electro-fluid cross reference	Elektro-fluid kereszthivatkozások
 Email	E-mail
+Emergency stop	Vészleállítás
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Üres: az alapértelmezés. Adjon meg más értékeket, ahol a szabványnak az a kiadása, amely szerint a létesítményt ellenőrzik, eltér.
 Enclosure	Szekrény
 Enclosures	Szekrények
@@ -196,6 +201,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Frequency converter	Frekvenciaváltó
 From	Forrás
 Function	Funkció
 Function (=)	Funkció (=)
@@ -310,6 +316,7 @@ Module	Modul
 Modules	Modulok
 Modules in series	Sorba kötött modulok
 Modules side by side in a row	Modulok egymás mellett egy sorban
+Motor protection switch	Motorvédő kapcsoló
 Mounted	Felszerelve
 Mounting	Szerelés
 Mounting data	Szerelési adatok
@@ -478,6 +485,7 @@ Protection	Védelem
 Protective conductor (Ω)	Védővezető (Ω)
 Protective device	Védőkészülék
 Protective measure	Védelmi intézkedés
+Pump	Szivattyú
 Quantity	Mennyiség
 Quantity (default 1)	Mennyiség (alapértelmezés: 1)
 Quantity unit	Mennyiségi egység
@@ -490,6 +498,7 @@ Rail	Sín
 Range	Tartomány
 Rated current	Névleges áram
 Rated power	Névleges teljesítmény
+Rated voltage	Névleges feszültség
 Rear wall	Hátfal
 Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
@@ -578,6 +587,7 @@ Signed in as {} ({})	Bejelentkezve mint {} ({})
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
 Single-line / multi-line	Egyvonalas / többvonalas
+Single-line diagram	Egyvonalas rajz
 Site	Telek
 Site plan	Helyszínrajz
 Size	Méret
@@ -585,11 +595,13 @@ Socket side	Hüvelyoldal
 Solenoid not linked	A mágnestekercs nincs kapcsolva
 Sort by	Rendezés
 Source	Forrás
+Standard	Szabvány
 Start	Kezdés
 Start page	Kezdőlap
 Started	Elkezdve
 State	Állapot
 Status	Állapot
+Stop	Leállítás
 String	String
 Strip	Csupaszolás
 Structure	Struktúra
@@ -607,6 +619,7 @@ Symbols	Szimbólumok
 System	Rendszer
 T-junction	T-elem
 Tables	Táblázatok
+Tag	Azonosító
 Technical data	Műszaki adatok
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv

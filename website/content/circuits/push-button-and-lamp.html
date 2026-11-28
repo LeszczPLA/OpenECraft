@@ -1,0 +1,57 @@
+title: Push button and lamp: a first control circuit – OpenECraft
+description: The first control circuit to learn: a push button and a selector switch light two lamps between +24V and 0V, behind a circuit breaker. Schematic and live demo.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Push button and lamp</h1>
+        <p class="lead" data-t>Two circuits between the potentials +24V and 0V: a push button lights a lamp while it is pressed, a selector switch keeps another one on. A good first page to read and to draw.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=lamp_circuit&amp;page=2#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/lamp-circuit/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/lamp-circuit/page-2.svg" alt="Control circuit with circuit breaker -F1, push button -S1, selector switch -S2 and the lamps -P1 and -P2" data-t-alt="Control circuit with circuit breaker -F1, push button -S1, selector switch -S2 and the lamps -P1 and -P2" /><figcaption data-t>Lamp circuits</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>The circuit breaker -F1 protects both circuits against short circuit.</li>
+        <li data-t>Pressing the push button -S1 closes its normally open contact: the lamp -P1 lights as long as the button is held.</li>
+        <li data-t>The selector switch -S2 stays where it is turned: the lamp -P2 lights until it is turned back.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>The schematic is drawn between two potential rails, +24V at the top and 0V at the bottom; each circuit runs from top to bottom.</li>
+        <li data-t>Every device has a tag after IEC 81346-2: -F for protection, -S for a manual operation, -P for an indication.</li>
+        <li data-t>The wires of a DC control circuit are blue after IEC 60204-1.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-F1</th><td data-t>Miniature circuit breaker</td><td data-t>Protects the control circuit</td></tr>
+            <tr><th>-S1</th><td data-t>Push button, normally open</td><td data-t>Lamp test</td></tr>
+            <tr><th>-S2</th><td data-t>Selector switch, two positions</td><td data-t>Light on and off</td></tr>
+            <tr><th>-P1, -P2</th><td data-t>Indicator lamps, 24 V</td><td data-t>Lamp test, light</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the symbols come from the Insert center and get their tags by themselves; the wires on the rails take the colour of their potential, and every device has a part for the bill of materials.</p>
+    <div class="actions">
+        <a class="button" href="@/reference/iec-81346-letter-codes/" data-t>See the letter codes</a>
+        <a class="button ghost" href="@/reference/wire-colours-iec-60204/" data-t>See the wire colours</a>
+        <a class="button ghost" href="@/circuits/self-holding-circuit/" data-t>Self-holding circuit</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

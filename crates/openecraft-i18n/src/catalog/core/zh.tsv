@@ -258,7 +258,6 @@ Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
 Connector pin-outs: mating faces and pin tables (SVG)	连接器引脚分配：插合面和引脚表 (SVG)
 Contact material	触点材料
-Contactor	接触器
 Contactor (single-line)	接触器（单线）
 Contactor at least (AC-3)	接触器最小规格 (AC-3)
 Contactor coil KM (GB)	接触器线圈 KM (GB)
@@ -271,7 +270,6 @@ Contents	内容
 Continued on the next page	下页续
 Contour milling	轮廓铣削
 Contractor	承包商
-Control	控制
 Control cabinet	控制柜
 Control circuit {}	控制电路 {}
 Control mode	控制方式
@@ -283,7 +281,6 @@ Control transformer T (GOST)	控制变压器 T (GOST)
 Control transformer T (JIS)	控制变压器 T (JIS)
 Control transformer TC (GB)	控制变压器 TC (GB)
 Control valve	调节阀
-Control voltage	控制电压
 Control voltage type	控制电压类型
 Conventional touch voltage limit UL (V)	约定接触电压限值 UL (V)
 Converted from file format {} to {}: {}	已从文件格式 {} 转换为 {}：{}
@@ -387,7 +384,6 @@ Dew point (°C)	露点 (°C)
 Diagnostic coverage (DC)	诊断覆盖率 (DC)
 Diagnostics	诊断
 Diagrams, warning notices and similar information present	有图纸、警告标志和其他信息
-Diameter (mm)	直径 (mm)
 Different wire numbers in one connection: {}	一个连接中的线号不同：{}
 Digital input / output module	数字量输入 / 输出模块
 Digital input module	数字量输入模块
@@ -465,7 +461,6 @@ Electromagnetic contactor coil MC (JIS)	电磁接触器线圈 MC (JIS)
 Electronic (LSI)	电子式 (LSI)
 Element	元素
 Embedded document: attached to this page in the PDF export	嵌入的文档：在 PDF 导出中附加到此页
-Emergency stop	急停
 Emergency stop NC	急停 常闭触点
 Emergency stop NC, key reset	急停，常闭，钥匙复位
 Emergency stop NC, pull to reset	急停，常闭，拉出复位
@@ -576,7 +571,6 @@ Free	自由
 Free air (mm)	自由布线 (mm)
 Free run	自由敷设
 Freestanding on posts	立柱上的地面安装
-Frequency converter	变频器
 Frequency meter	频率表
 From end	从终点
 From start	从起点
@@ -905,7 +899,6 @@ Motor cable {} of frequency converter {} must be shielded	变频器 {1} 的电�
 Motor data	电机数据
 Motor protection	电机保护
 Motor protection (class 10)	电机保护（10 级）
-Motor protection switch	电机保护开关
 Motor protection switch (single-line)	电机保护开关（单线）
 Motor protection switch 1-pole	电机保护开关，1 极
 Motor protection switch 2-pole	电机保护开关，2 极
@@ -1288,7 +1281,6 @@ Pulse counter	脉冲计数器
 Pulse counter, electrical reset	脉冲计数器，电气复位
 Pulse counter, manual reset	脉冲计数器，手动复位
 Pulse frequency	脉冲频率
-Pump	泵
 Pumps	泵
 Punching	冲孔
 Punching machine	冲床
@@ -1334,7 +1326,6 @@ Rated short-circuit breaking capacity	额定短路分断能力
 Rated short-time withstand current	额定短时耐受电流
 Rated speed	额定转速
 Rated torque	额定转矩
-Rated voltage	额定电压
 Rectangular punch	矩形冲头
 Rectifier / inverter AC/DC, bidirectional	整流器 / 逆变器 AC/DC，双向
 Redline	红线
@@ -1495,7 +1486,6 @@ Silencer	消声器
 Single, free-standing	单柜，落地式
 Single, wall mounted	单柜，壁挂式
 Single-line / overview	单线 / 概览
-Single-line diagram	单线图
 Single-pole switching devices in the line conductors	相线中的单极开关装置
 Siren	警报器
 Site address	安装场所地址
@@ -1527,7 +1517,6 @@ Speed	转速
 Spiral	螺旋
 Stainless steel	不锈钢
 Stainless steel V4A	不锈钢 V4A
-Standard	标准
 Star	星形
 Star contactor	星形接触器
 Star time	星形运行时间
@@ -1543,7 +1532,6 @@ Station {}: bus system {} does not exist	站 {}：总线系统 {} 不存在
 Steam	蒸汽
 Steel, hot-dip galvanised	热镀锌钢
 Stock	库存
-Stop	停止
 Stop category	停止类别
 Storage temperature range	存储温度范围
 Straight	直跑

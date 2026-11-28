@@ -97,6 +97,7 @@ pub mod safety;
 pub mod search;
 pub mod sections;
 pub mod sexpr;
+pub mod share;
 pub mod sample;
 pub mod shortcircuit;
 pub mod singleline;
