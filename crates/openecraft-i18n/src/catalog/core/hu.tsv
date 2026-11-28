@@ -269,7 +269,6 @@ Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
 Connector pin-outs: mating faces and pin tables (SVG)	Csatlakozók lábkiosztása: csatlakozó felületek és lábtáblázatok (SVG)
 Contact material	Érintkezőanyag
-Contactor	Mágneskapcsoló
 Contactor (single-line)	Mágneskapcsoló (egyvonalas)
 Contactor at least (AC-3)	Mágneskapcsoló legalább (AC-3)
 Contactor coil KM (GB)	Mágneskapcsoló tekercse KM (GB)
@@ -282,7 +281,6 @@ Contents	Tartalom
 Continued on the next page	Folytatás a következő oldalon
 Contour milling	Kontúrmarás
 Contractor	Vállalkozó
-Control	Vezérlés
 Control cabinet	Kapcsolószekrény
 Control circuit {}	Vezérlőáramkör {}
 Control mode	Szabályozási mód
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Vezérlőtranszformátor T (GOST)
 Control transformer T (JIS)	Vezérlőtranszformátor T (JIS)
 Control transformer TC (GB)	Vezérlőtranszformátor TC (GB)
 Control valve	Szabályozószelep
-Control voltage	Vezérlőfeszültség
 Control voltage type	Vezérlőfeszültség fajtája
 Conventional touch voltage limit UL (V)	Megegyezés szerinti érintési feszültséghatár UL (V)
 Converted from file format {} to {}: {}	Átalakítva a(z) {} fájlformátumról erre: {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Harmatpont (°C)
 Diagnostic coverage (DC)	Diagnosztikai lefedettség (DC)
 Diagnostics	Diagnosztika
 Diagrams, warning notices and similar information present	Kapcsolási rajzok, figyelmeztetések és hasonló információk megvannak
-Diameter (mm)	Átmérő (mm)
 Different wire numbers in one connection: {}	Eltérő vezetékszámok egy összeköttetésben: {}
 Digital input / output module	Digitális be-/kimeneti modul
 Digital input module	Digitális bemeneti modul
@@ -477,7 +473,6 @@ Electronic (LSI)	Elektronikus (LSI)
 Elektroplanung project (.epr)	Elektroplanung-projekt (.epr)
 Element	Elem
 Embedded document: attached to this page in the PDF export	Beágyazott dokumentum: a PDF-exportban ehhez az oldalhoz csatolva
-Emergency stop	Vészleállítás
 Emergency stop NC	Vészleállító, nyitóérintkező
 Emergency stop NC, key reset	Vészleállító, nyitóérintkező, kulccsal oldható
 Emergency stop NC, pull to reset	Vészleállító, nyitóérintkező, kihúzással oldható
@@ -592,7 +587,6 @@ Free air (mm)	Szabad vezetés (mm)
 Free run	Szabad fektetés
 FreeCAD panel layout (macro, .FCStd)	FreeCAD szekrényelrendezés (makró, .FCStd)
 Freestanding on posts	Szabadföldi, oszlopokon
-Frequency converter	Frekvenciaváltó
 Frequency meter	Frekvenciamérő
 From end	A végétől
 From start	Az elejétől
@@ -931,7 +925,6 @@ Motor data	Motoradatok
 Motor operator of a circuit breaker	Megszakító motoros hajtása
 Motor protection	Motorvédelem
 Motor protection (class 10)	Motorvédelem (10. osztály)
-Motor protection switch	Motorvédő kapcsoló
 Motor protection switch (single-line)	Motorvédő kapcsoló (egyvonalas)
 Motor protection switch 1-pole	Motorvédő kapcsoló, 1 pólusú
 Motor protection switch 2-pole	Motorvédő kapcsoló, 2 pólusú
@@ -1323,7 +1316,6 @@ Pulse counter	Impulzusszámláló
 Pulse counter, electrical reset	Impulzusszámláló, villamos nullázás
 Pulse counter, manual reset	Impulzusszámláló, kézi nullázás
 Pulse frequency	Impulzusfrekvencia
-Pump	Szivattyú
 Pumps	Szivattyúk
 Punching	Lyukasztás
 Punching machine	Lyukasztógép
@@ -1369,7 +1361,6 @@ Rated short-circuit breaking capacity	Névleges zárlati megszakítóképesség
 Rated short-time withstand current	Névleges rövid idejű áramállóság
 Rated speed	Névleges fordulatszám
 Rated torque	Névleges nyomaték
-Rated voltage	Névleges feszültség
 Rectangular punch	Négyszögletes lyukasztó
 Rectifier / inverter AC/DC, bidirectional	Egyenirányító / inverter AC/DC, kétirányú
 Redline	Redline
@@ -1534,7 +1525,6 @@ Silencer	Hangtompító
 Single, free-standing	Egyedi, szabadon álló
 Single, wall mounted	Egyedi, falra szerelt
 Single-line / overview	Egyvonalas / áttekintés
-Single-line diagram	Egyvonalas rajz
 Single-pole switching devices in the line conductors	Egypólusú kapcsolókészülékek a fázisvezetőkben
 Siren	Sziréna
 Site address	Telephely címe
@@ -1566,7 +1556,6 @@ Speed	Fordulatszám
 Spiral	Csigalépcső
 Stainless steel	Rozsdamentes acél
 Stainless steel V4A	Rozsdamentes acél V4A
-Standard	Szabvány
 Star	Csillag
 Star contactor	Csillag mágneskapcsoló
 Star time	Csillagkapcsolási idő
@@ -1582,7 +1571,6 @@ Station {}: bus system {} does not exist	{} állomás: a(z) {} buszrendszer nem 
 Steam	Gőz
 Steel, hot-dip galvanised	Tűzihorganyzott acél
 Stock	Készlet
-Stop	Leállítás
 Stop category	Leállítási kategória
 Storage temperature range	Tárolási hőmérséklet-tartomány
 Straight	Egyenes

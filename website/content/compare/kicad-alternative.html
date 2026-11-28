@@ -1,0 +1,79 @@
+title: KiCad for control cabinets? OpenECraft beside KiCad
+description: KiCad designs circuit boards, OpenECraft control cabinets and installations. How the two free programs differ and how boards and netlists pass between them.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Comparison</p>
+        <h1 data-t>OpenECraft beside KiCad</h1>
+        <p class="lead" data-t>Both are free and open source, but made for different work. KiCad designs printed circuit boards. OpenECraft documents control cabinets, machines and buildings: devices with tags, terminal strips, cables, reports and the panel in 3D. Many projects need both, and the two exchange their data.</p>
+        <div class="actions">
+            <a class="button primary" href="@/#studio" data-t>Try the live demo</a>
+            <a class="button" data-link="editor" href="#" data-t>Open the web editor</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>At a glance</h2>
+    <p class="sub" data-t>General facts, no prices: the makers of the other products describe them in detail on their websites.</p>
+    <div class="compare-scroll">
+    <table class="compare">
+        <thead><tr><td></td><th scope="col">OpenECraft</th><th scope="col">KiCad</th></tr></thead>
+        <tbody>
+            <tr><th scope="row" data-t>License</th><td data-t>Open source: MIT or Apache-2.0</td><td data-t>Open source: GNU GPL</td></tr>
+            <tr><th scope="row" data-t>Cost of use</th><td data-t>Free of charge</td><td data-t>Free of charge</td></tr>
+            <tr><th scope="row" data-t>Source code</th><td data-t>Public</td><td data-t>Public</td></tr>
+            <tr><th scope="row" data-t>Platforms</th><td data-t>Windows, Linux, macOS and the web browser</td><td data-t>Windows, Linux and macOS</td></tr>
+            <tr><th scope="row" data-t>Focus</th><td data-t>Schematics, reports, panel layout in 3D, the workshop and building installation in one program</td><td data-t>Printed circuit boards: schematic capture, board layout and manufacturing files</td></tr>
+            <tr><th scope="row" data-t>Maturity</th><td data-t>New: first release in November 2026</td><td data-t>Established for many years</td></tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Where each one is at home</h2>
+    <ul class="points">
+        <li data-t>A schematic in KiCad leads to a board: its symbols have pins that become pads, and its output is copper, drill and assembly data.</li>
+        <li data-t>A schematic in OpenECraft leads to a cabinet: its devices have tags after IEC 81346, contacts cross-referenced to their coils, terminals, wires with colours and cross-sections, and its output is the terminal diagram, the wire list, the bill of materials and the panel layout.</li>
+        <li data-t>OpenECraft knows the devices of control cabinets: contactors, motor protection switches, PLC cards, terminals and cables, each with its part and its mounting data.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>What comes across</h2>
+    <ul class="points">
+        <li data-t>A board designed in KiCad comes in as a device: OpenECraft reads its netlist and gives the device the connectors of the board as connection points.</li>
+        <li data-t>A circuit of OpenECraft goes to KiCad as a netlist, for a board made from it.</li>
+        <li data-t>Symbols pass both ways as a KiCad symbol library, on the grid of KiCad.</li>
+        <li data-t>The STEP model of a board that KiCad writes is the 3D model of its part in the panel layout.</li>
+    </ul>
+    <div class="actions">
+        <a class="button" href="~/docs/data-exchange/" data-t>Data exchange in the documentation</a>
+        <a class="button ghost" href="@/compare/" data-t>See the comparison</a>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Where OpenECraft is still young</h2>
+    <ul class="points caveats">
+        <li data-t>It is a new project and has not been proven in years of production use the way the established tools have. Try it on a real project of yours before you rely on it.</li>
+        <li data-t>Its symbol libraries and editing tools grow with every release, but users of the established tools will still miss functions they are used to.</li>
+        <li data-t>Help comes from the documentation and from the issue tracker of the project.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Which one fits?</h2>
+    <div class="cards">
+        <article class="card"><h3>KiCad</h3><p data-t>When you design a printed circuit board.</p></article>
+        <article class="card"><h3>OpenECraft</h3><p data-t>When you document a control cabinet, a machine or an installation: devices, terminals, cables, reports and the panel in 3D. A board of KiCad can be one of its devices.</p></article>
+    </div>
+</section>
+
+<section id="trademarks" class="band">
+    <h2 data-t>Trademarks</h2>
+    <p class="text" data-t>KiCad is the name of an independent open source project. OpenECraft is not affiliated with it.</p>
+    <p class="text" data-t>The name is used only to compare, and what this page says about the other product is general public information as of November 2026.</p>
+</section>

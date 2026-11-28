@@ -96,6 +96,9 @@ Connection points	接続ポイント
 Connections	接続
 Connector	コネクター
 Contact voltage UB (V)	接触電圧 UB (V)
+Contactor	電磁接触器
+Control	制御
+Control voltage	制御電圧
 Controller	コントローラー
 Cooling	冷却
 Copper	銅
@@ -136,6 +139,7 @@ Device tag	デバイスタグ
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	架台の接地導体の接続先デバイス (接地ブスバーまたは等電位ボンディングブスバー)。空欄: なし
 Device {}	デバイス {}
 Devices	デバイス
+Diameter (mm)	直径 (mm)
 Dimensions	寸法
 Direction	方向
 Discard	破棄
@@ -159,6 +163,7 @@ Editor	編集者
 Electrical separation	電気的分離
 Electro-fluid cross reference	電気-流体相互参照
 Email	メール
+Emergency stop	非常停止
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	空：既定値。設備の検証に用いる規格の版が異なる場合は、別の値を設定してください。
 Enclosure	エンクロージャー
 Enclosures	エンクロージャー
@@ -193,6 +198,7 @@ Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Format	書式
+Frequency converter	インバーター
 From	接続元
 Function	機能
 Function (=)	機能 (=)
@@ -307,6 +313,7 @@ Module	モジュール
 Modules	モジュール
 Modules in series	直列のモジュール
 Modules side by side in a row	1列に並ぶモジュール
+Motor protection switch	モーター保護スイッチ
 Mounted	取付済み
 Mounting	取付
 Mounting data	取付データ
@@ -477,6 +484,7 @@ Protection	保護
 Protective conductor (Ω)	保護導体 (Ω)
 Protective device	保護機器
 Protective measure	保護方式
+Pump	ポンプ
 Quantity	量
 Quantity (default 1)	数量 (既定値 1)
 Quantity unit	数量単位
@@ -489,6 +497,7 @@ Rail	レール
 Range	範囲
 Rated current	定格電流
 Rated power	定格出力
+Rated voltage	定格電圧
 Rear wall	背板
 Reason for the test	試験の理由
 Rectangle	四角形
@@ -576,6 +585,7 @@ Signed in as {} ({})	{} ({}) としてサインイン中
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Single-line / multi-line	単線 / 複線
+Single-line diagram	単線結線図
 Site	敷地
 Site plan	敷地図
 Size	サイズ
@@ -583,11 +593,13 @@ Socket side	ソケット側
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Standard	規格
 Start	開始
 Start page	スタートページ
 Started	開始済み
 State	状態
 Status	ステータス
+Stop	停止
 String	ストリング
 Strip	被覆剥き
 Structure	構造
@@ -605,6 +617,7 @@ Symbols	シンボル
 System	システム
 T-junction	T分岐
 Tables	テーブル
+Tag	タグ
 Technical characteristics	技術特性
 Technical data	技術データ
 Terminal	端子

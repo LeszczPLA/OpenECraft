@@ -21,10 +21,11 @@ pub struct Entry {
 
 /// The headings of the list with the folders of their pages, in their order. A page
 /// of a folder no heading names is left out.
-const GROUPS: [(&str, &[&str]); 8] = [
+const GROUPS: [(&str, &[&str]); 9] = [
     ("Who it is for", &["panel-builders", "electricians", "education"]),
     ("Documentation", &["docs", "faq"]),
     ("Guides", &["how-to"]),
+    ("Circuits explained", &["circuits"]),
     ("Tools that run in the browser", &["tools"]),
     ("Reference", &["reference"]),
     ("Comparisons", &["compare"]),

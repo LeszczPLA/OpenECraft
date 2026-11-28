@@ -319,7 +319,6 @@ Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
 Connector pin-outs: mating faces and pin tables (SVG)	Steckerbelegungen: Steckseiten und Pintabellen (SVG)	Brochages des connecteurs : faces d'accouplement et tableaux des broches (SVG)	Asignación de pines: caras de acoplamiento y tablas de pines (SVG)
 Contact material	Kontaktmaterial	Matériau des contacts	Material de los contactos
-Contactor	Schütz	Contacteur	Contactor
 Contactor (single-line)	Schütz (einpolig dargestellt)	Contacteur (unifilaire)	Contactor (unifilar)
 Contactor at least (AC-3)	Schütz mindestens (AC-3)	Contacteur au moins (AC-3)	Contactor como mínimo (AC-3)
 Contactor coil KM (GB)	Schützspule KM (GB)	Bobine de contacteur KM (GB)	Bobina de contactor KM (GB)
@@ -332,7 +331,6 @@ Contents	Inhalt	Contenu	Contenido
 Continued on the next page	Fortsetzung auf der nächsten Seite	Suite à la page suivante	Continúa en la página siguiente
 Contour milling	Konturfräsen	Fraisage de contour	Fresado de contorno
 Contractor	Auftragnehmer	Entrepreneur	Contratista
-Control	Steuerung	Commande	Control
 Control cabinet	Schaltschrank	Armoire de commande	Armario de control
 Control circuit {}	Steuerstromkreis {}	Circuit de commande {}	Circuito de mando {}
 Control mode	Regelverfahren	Mode de commande	Modo de control
@@ -344,7 +342,6 @@ Control transformer T (GOST)	Steuertransformator T (GOST)	Transformateur de comm
 Control transformer T (JIS)	Steuertransformator T (JIS)	Transformateur de commande T (JIS)	Transformador de control T (JIS)
 Control transformer TC (GB)	Steuertransformator TC (GB)	Transformateur de commande TC (GB)	Transformador de control TC (GB)
 Control valve	Stellventil	Vanne de régulation	Válvula de control
-Control voltage	Steuerspannung	Tension de commande	Tensión de mando
 Control voltage type	Steuerspannungsart	Type de tension de commande	Tipo de tensión de mando
 Conventional touch voltage limit UL (V)	Vereinbarte Grenze der Berührungsspannung UL (V)	Tension limite conventionnelle de contact UL (V)	Tensión límite convencional de contacto UL (V)
 Converted from file format {} to {}: {}	Von Dateiformat {} nach {} konvertiert: {}	Converti du format de fichier {} au format {} : {}	Convertido del formato de archivo {} al {}: {}
@@ -454,7 +451,6 @@ Dew point (°C)	Taupunkt (°C)	Point de rosée (°C)	Punto de rocío (°C)
 Diagnostic coverage (DC)	Diagnosedeckungsgrad (DC)	Couverture du diagnostic (DC)	Cobertura de diagnóstico (DC)
 Diagnostics	Diagnose	Diagnostic	Diagnóstico
 Diagrams, warning notices and similar information present	Schaltpläne, Warnhinweise und ähnliche Informationen vorhanden	Schémas, avertissements et informations similaires présents	Esquemas, avisos de advertencia e información similar presentes
-Diameter (mm)	Durchmesser (mm)	Diamètre (mm)	Diámetro (mm)
 Different wire numbers in one connection: {}	Unterschiedliche Leitungsnummern in einer Verbindung: {}	Numéros de fil différents dans une liaison : {}	Números de hilo distintos en una conexión: {}
 Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / sorties TOR	Módulo de entradas / salidas digitales
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
@@ -537,7 +533,6 @@ Elektroplanung project (.epr)	Elektroplanung-Projekt (.epr)	Projet Elektroplanun
 Element	Element	Élément	Elemento
 Embedded document: attached to this page in the PDF export	Eingebettetes Dokument: im PDF-Export an diese Seite angehängt	Document intégré : joint à cette page dans l'export PDF	Documento incrustado: adjunto a esta página en la exportación PDF
 Emergency light	Notleuchte	Bloc de secours	Luminaria de emergencia
-Emergency stop	Not-Halt	Arrêt d'urgence	Parada de emergencia
 Emergency stop NC	Not-Halt Öffner	Arrêt d'urgence NF	Parada de emergencia NC
 Emergency stop NC, key reset	Not-Halt Öffner, Entriegelung mit Schlüssel	Arrêt d'urgence NF, déverrouillage par clé	Parada de emergencia NC, desbloqueo con llave
 Emergency stop NC, pull to reset	Not-Halt Öffner, Entriegelung durch Ziehen	Arrêt d'urgence NF, déverrouillage par traction	Parada de emergencia NC, desbloqueo por tracción
@@ -593,7 +588,6 @@ Exports the wires with cut length, stripping and ferrules for wire processing ma
 External	Extern	Externe	Externo
 External target	Externes Ziel	Cible externe	Destino externo
 Fail-safe	Fehlersicher	Sécurité positive	A prueba de fallos
-Fan	Lüfter	Ventilateur	Ventilador
 Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
 Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
@@ -661,7 +655,6 @@ Free air (mm)	Freie Verlegung (mm)	Air libre (mm)	Aire libre (mm)
 Free run	Freie Verlegung	Pose libre	Tendido libre
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-Schaltschrankaufbau (Makro, .FCStd)	Implantation d'armoire FreeCAD (macro, .FCStd)	Diseño de armario para FreeCAD (macro, .FCStd)
 Freestanding on posts	Freiflächenanlage auf Pfosten	Au sol sur pieux	Sobre suelo en postes
-Frequency converter	Frequenzumrichter	Variateur de fréquence	Variador de frecuencia
 Frequency meter	Frequenzmesser	Fréquencemètre	Frecuencímetro
 From end	Vom Ende	Depuis la fin	Desde el final
 From start	Vom Anfang	Depuis le début	Desde el inicio
@@ -1053,7 +1046,6 @@ Motor data	Motordaten	Données moteur	Datos del motor
 Motor operator of a circuit breaker	Motorantrieb eines Leistungsschalters	Commande motorisée d'un disjoncteur	Accionamiento motorizado de un interruptor automático
 Motor protection	Motorschutz	Protection moteur	Protección del motor
 Motor protection (class 10)	Motorschutz (Klasse 10)	Protection moteur (classe 10)	Protección de motor (clase 10)
-Motor protection switch	Motorschutzschalter	Disjoncteur-moteur	Guardamotor
 Motor protection switch (single-line)	Motorschutzschalter (einpolig)	Disjoncteur moteur (unifilaire)	Guardamotor (unifilar)
 Motor protection switch 1-pole	Motorschutzschalter 1-polig	Disjoncteur-moteur 1 pôle	Guardamotor 1 polo
 Motor protection switch 2-pole	Motorschutzschalter 2-polig	Disjoncteur-moteur 2 pôles	Guardamotor 2 polos
@@ -1482,7 +1474,6 @@ Pulse counter	Impulszähler	Compteur d'impulsions	Contador de impulsos
 Pulse counter, electrical reset	Impulszähler, elektrische Rückstellung	Compteur d'impulsions, remise à zéro électrique	Contador de impulsos, puesta a cero eléctrica
 Pulse counter, manual reset	Impulszähler, Rückstellung von Hand	Compteur d'impulsions, remise à zéro manuelle	Contador de impulsos, puesta a cero manual
 Pulse frequency	Pulsfrequenz	Fréquence de découpage	Frecuencia de pulsos
-Pump	Pumpe	Pompe	Bomba
 Pumps	Pumpen	Pompes	Bombas
 Punching	Stanzen	Poinçonnage	Punzonado
 Punching machine	Stanzmaschine	Poinçonneuse	Punzonadora
@@ -1529,7 +1520,6 @@ Rated short-circuit breaking capacity	Bemessungskurzschlussausschaltvermögen	Po
 Rated short-time withstand current	Bemessungskurzzeitstromfestigkeit	Courant assigné de courte durée admissible	Corriente nominal de corta duración admisible
 Rated speed	Bemessungsdrehzahl	Vitesse assignée	Velocidad nominal
 Rated torque	Bemessungsmoment	Couple assigné	Par nominal
-Rated voltage	Bemessungsspannung	Tension assignée	Tensión nominal
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
 Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
 Rectifier / inverter AC/DC, bidirectional	Gleich- / Wechselrichter AC/DC, bidirektional	Redresseur / onduleur AC/DC, bidirectionnel	Rectificador / inversor AC/DC, bidireccional
@@ -1706,7 +1696,6 @@ Silencer	Schalldämpfer	Silencieux	Silenciador
 Single, free-standing	Einzeln, freistehend	Seule, autoportante	Individual, autoportante
 Single, wall mounted	Einzeln, Wandmontage	Seule, montage mural	Individual, montaje mural
 Single-line / overview	Einpolig / Übersicht	Unifilaire / vue d'ensemble	Unifilar / resumen
-Single-line diagram	Übersichtsschaltplan	Schéma unifilaire	Esquema unifilar
 Single-pole switching devices in the line conductors	Einpolige Schaltgeräte in den Außenleitern	Appareils de commande unipolaires dans les conducteurs de phase	Aparatos de maniobra unipolares en los conductores de línea
 Siren	Sirene	Sirène	Sirena
 Site address	Adresse des Aufstellorts	Adresse du site	Dirección del emplazamiento
@@ -1747,7 +1736,6 @@ Stainless steel V4A	Edelstahl V4A	Acier inoxydable V4A	Acero inoxidable V4A
 Stair {} of {}: its levels are missing or its upper level is not above the lower one	Treppe {} von {}: ihre Ebenen fehlen oder ihre obere Ebene liegt nicht über der unteren	Escalier {} de {} : ses niveaux manquent ou son niveau supérieur n'est pas au-dessus de l'inférieur	Escalera {} de {}: faltan sus niveles o su nivel superior no está por encima del inferior
 Stair {} of {}: rise of {} mm per step, aim for 160 - 190 mm	Treppe {} von {}: Steigung von {} mm je Stufe, anzustreben sind 160 - 190 mm	Escalier {} de {} : hauteur de {} mm par marche, visez 160 - 190 mm	Escalera {} de {}: contrahuella de {} mm por peldaño, procure 160 - 190 mm
 Stair {} of {}: twice the rise and the going make {} mm, the step rule asks for 590 - 650 mm	Treppe {} von {}: zweimal Steigung plus Auftritt ergeben {} mm, die Schrittmaßregel verlangt 590 - 650 mm	Escalier {} de {} : deux hauteurs plus le giron font {} mm, la loi de Blondel demande 590 - 650 mm	Escalera {} de {}: dos contrahuellas más la huella suman {} mm, la regla del paso pide 590 - 650 mm
-Standard	Norm	Norme	Norma
 Star	Stern	Étoile	Estrella
 Star contactor	Sternschütz	Contacteur étoile	Contactor de estrella
 Star time	Sternzeit	Temps étoile	Tiempo de estrella
@@ -1763,7 +1751,6 @@ Station {}: bus system {} does not exist	Station {}: Bussystem {} existiert nich
 Steam	Dampf	Vapeur	Vapor
 Steel, hot-dip galvanised	Stahl, feuerverzinkt	Acier galvanisé à chaud	Acero galvanizado en caliente
 Stock	Bestand	Stock	Existencias
-Stop	Aus	Arrêt	Paro
 Stop category	Stoppkategorie	Catégorie d'arrêt	Categoría de parada
 Storage temperature range	Lagertemperaturbereich	Plage de température de stockage	Rango de temperatura de almacenamiento
 Straight	Gerade	Droit	Recta
@@ -1899,6 +1886,7 @@ The last page cannot be deleted	Die letzte Seite kann nicht gelöscht werden	La 
 The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de plan	El nivel no tiene plano
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
+The link does not hold a project	Der Link enthält kein Projekt	Le lien ne contient pas de projet	El enlace no contiene ningún proyecto
 The macro box has no items left	Der Makrokasten hat keine Elemente mehr	La boîte de macro n'a plus d'éléments	La caja de macro ya no tiene elementos
 The netlist has no component {} with connected pins	Die Netzliste hat kein Bauteil {} mit angeschlossenen Pins	La liste d'équipotentielles n'a pas de composant {} avec des broches connectées	La lista de redes no tiene ningún componente {} con pines conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Die Netzliste hat keine Steckverbinder (Referenzen J, P, X, CN, TB): die Bauteile angeben, deren Pins die Anschlüsse der Platine sind	La liste d'équipotentielles n'a pas de connecteurs (références J, P, X, CN, TB) : indiquez les composants dont les broches sont les connexions de la carte	La lista de redes no tiene conectores (referencias J, P, X, CN, TB): indique los componentes cuyos pines son las conexiones de la placa

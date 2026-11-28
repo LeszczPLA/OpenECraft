@@ -1,0 +1,114 @@
+title: Exercises in drawing electrical schematics – OpenECraft
+description: Free exercises for schools and training: draw control circuits from a lamp to a star-delta starter, answer questions on them and check the solution in the browser.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Schools</p>
+        <h1 data-t>Exercises in drawing schematics</h1>
+        <p class="lead" data-t>Four exercises from a lamp circuit to a star-delta starter, simplest first. Each has a sheet to draw, questions on how the circuit works and its solution, which opens in the browser without installing anything.</p>
+        <div class="actions">
+            <a class="button primary" data-link="editor" href="#" data-t>Open the web editor</a>
+            <a class="button" href="~/docs/tutorial/" data-t>Tutorial</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Exercise 1: Push button and lamp</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/lamp-circuit/page-2.svg" alt="Control circuit with circuit breaker -F1, push button -S1, selector switch -S2 and the lamps -P1 and -P2" data-t-alt="Control circuit with circuit breaker -F1, push button -S1, selector switch -S2 and the lamps -P1 and -P2" /><figcaption data-t>The sheet to draw</figcaption></figure>
+    </div>
+    <ol class="points steps">
+        <li data-t>Start a new project and draw the potential rails +24V at the top and 0V at the bottom.</li>
+        <li data-t>Place the circuit breaker -F1, the push button -S1 with the lamp -P1 and the selector switch -S2 with the lamp -P2, and wire them.</li>
+        <li data-t>Give each device a part and insert the bill of materials as a page.</li>
+    </ol>
+    <details><summary data-t>Questions and answers</summary>
+        <p data-t>Why is the push button called -S1 and the lamp -P1? The letter says what a device does after IEC 81346-2: S for a manual operation, P for an indication.</p>
+        <p data-t>What colour do the wires of the 24 V circuit take? Blue, the colour of DC control circuits after IEC 60204-1.</p>
+    </details>
+    <div class="actions">
+        <a class="button" href="@/?example=lamp_circuit&amp;page=2#studio" data-t>Open the solution</a>
+        <a class="button" href="~/examples/lamp-circuit/lamp-circuit.pdf" download data-t>Download the PDF</a>
+        <a class="button ghost" href="@/circuits/push-button-and-lamp/" data-t>The circuit explained</a>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Exercise 2: Self-holding circuit</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/self-holding-relay/page-2.svg" alt="Self-holding circuit with stop button -S1, start button -S2 and relay -K1" data-t-alt="Self-holding circuit with stop button -S1, start button -S2 and relay -K1" /><figcaption data-t>The sheet to draw</figcaption></figure>
+    </div>
+    <ol class="points steps">
+        <li data-t>Draw Stop -S1, Start -S2 and the coil of -K1 between the rails, then the holding contact 13/14 of -K1 in parallel to Start.</li>
+        <li data-t>Add the lamps for machine on and machine off, each through a contact of -K1.</li>
+        <li data-t>Connect the push buttons through the terminal strip -X1 and insert the terminal diagram.</li>
+        <li data-t>Change the circuit so that a second Stop button and a second Start button work as well.</li>
+    </ol>
+    <details><summary data-t>Questions and answers</summary>
+        <p data-t>What happens when the wire to the Stop button breaks? The circuit opens as if Stop were pressed: the machine stops, which is why Stop is a normally closed contact.</p>
+        <p data-t>Why does the machine not start again after a power failure? -K1 drops out with the voltage and opens its holding contact; only Start closes the circuit again.</p>
+        <p data-t>Where do the second buttons go? A second Stop in series with the first, a second Start in parallel to the first.</p>
+    </details>
+    <div class="actions">
+        <a class="button" href="@/?example=self_holding_relay&amp;page=2#studio" data-t>Open the solution</a>
+        <a class="button" href="~/examples/self-holding-relay/self-holding-relay.pdf" download data-t>Download the PDF</a>
+        <a class="button ghost" href="@/circuits/self-holding-circuit/" data-t>The circuit explained</a>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Exercise 3: Star-delta starter</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/star-delta-starter/page-3.svg" alt="Control circuit of a star-delta starter with the timer -K4 and the interlocks" data-t-alt="Control circuit of a star-delta starter with the timer -K4 and the interlocks" /><figcaption data-t>The sheet to draw</figcaption></figure>
+    </div>
+    <ol class="points steps">
+        <li data-t>Draw the power circuit: main switch, motor protection switch, the contactors -K1, -K2 and -K3 and the motor with its six winding ends.</li>
+        <li data-t>Draw the control circuit with the timer -K4 on its own page and check the cross references of the contactors.</li>
+        <li data-t>Add the motor cable and insert the cable diagram.</li>
+    </ol>
+    <details><summary data-t>Questions and answers</summary>
+        <p data-t>Which contacts keep star and delta from being on together? The normally closed contact 61/62 of -K3 before the coil of -K2, and that of -K2 before the coil of -K3.</p>
+        <p data-t>How many cores does the motor cable need? Seven: the six winding ends U1 V1 W1 and U2 V2 W2, and the protective conductor.</p>
+    </details>
+    <div class="actions">
+        <a class="button" href="@/?example=star_delta_starter&amp;page=2#studio" data-t>Open the solution</a>
+        <a class="button" href="~/examples/star-delta-starter/star-delta-starter.pdf" download data-t>Download the PDF</a>
+        <a class="button ghost" href="@/circuits/star-delta-starter/" data-t>The circuit explained</a>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Exercise 4: Electro-pneumatic press</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/pneumatic-press/page-2.svg" alt="Pneumatic circuit with service unit, two 5/2 valves, flow control valves and two cylinders" data-t-alt="Pneumatic circuit with service unit, two 5/2 valves, flow control valves and two cylinders" /><figcaption data-t>The sheet to draw</figcaption></figure>
+    </div>
+    <ol class="points steps">
+        <li data-t>Draw the pneumatic circuit with the service unit, the two 5/2 valves, the flow control valves and the two cylinders.</li>
+        <li data-t>Draw the control on a page of its own: the emergency stop, the coils of the valves and the position switches.</li>
+        <li data-t>Insert the electro-fluid cross reference and see which coil switches which valve.</li>
+    </ol>
+    <details><summary data-t>Questions and answers</summary>
+        <p data-t>Which device lets the press go down only with the part clamped? The position switch -BG1 in the circuit of the coil -MB2.</p>
+        <p data-t>What makes the press go back up? At the bottom position -BG2 opens, -MB2 drops out and the spring returns the valve.</p>
+    </details>
+    <div class="actions">
+        <a class="button" href="@/?example=pneumatic_press&amp;page=2#studio" data-t>Open the solution</a>
+        <a class="button" href="~/examples/pneumatic-press/pneumatic-press.pdf" download data-t>Download the PDF</a>
+        <a class="button ghost" href="@/circuits/electro-pneumatic-control/" data-t>The circuit explained</a>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>For the classroom</h2>
+    <ul class="points">
+        <li data-t>The web editor runs in any current browser, also on school computers where nothing may be installed. Projects stay on the computer unless they are saved elsewhere.</li>
+        <li data-t>Every example is a PDF as well, to print as a sheet or to hand out as the solution.</li>
+        <li data-t>The check of the project shows mistakes as they are made: an open wire, a missing part, a device tag used twice.</li>
+    </ul>
+    <div class="actions">
+        <a class="button" href="@/examples/" data-t>Examples</a>
+        <a class="button ghost" href="@/education/" data-t>OpenECraft for schools</a>
+    </div>
+</section>

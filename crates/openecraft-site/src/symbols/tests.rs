@@ -83,10 +83,10 @@ fn the_site_has_the_pages_and_the_drawings() {
     let files = site();
     let paths: BTreeSet<&str> = files.iter().map(|f| f.path.as_str()).collect();
     assert_eq!(paths.len(), files.len());
-    // The overview and the categories in every language; of every symbol two drawings
-    // and a page in the required languages.
-    assert_eq!(files.len(), (categories().len() + 1) * Lang::ALL.len() + library().len() * (2 + Lang::REQUIRED.len()));
-    for path in ["symbols/index.html", "symbols/de.html", "symbols/contacts/index.html", "symbols/contacts/ko.html", "symbols/art/no.svg", "symbols/art/no.dxf", "symbols/no-contact/index.html", "symbols/no-contact/es.html"] {
+    // The overview and the categories in every language, the library for KiCad; of
+    // every symbol two drawings, its KiCad symbol and a page in the required languages.
+    assert_eq!(files.len(), (categories().len() + 1) * Lang::ALL.len() + 1 + library().len() * (3 + Lang::REQUIRED.len()));
+    for path in ["symbols/index.html", "symbols/de.html", "symbols/contacts/index.html", "symbols/contacts/ko.html", "symbols/art/no.svg", "symbols/art/no.dxf", "symbols/art/no.kicad_sym", "symbols/kicad/OpenECraft.kicad_sym", "symbols/no-contact/index.html", "symbols/no-contact/es.html"] {
         assert!(paths.contains(path), "{path}");
     }
     assert!(!paths.contains("symbols/no-contact/ko.html"));
@@ -115,10 +115,10 @@ fn a_symbol_has_a_page_with_its_drawing_to_download() {
     let english = openecraft_i18n::with_lang(Lang::En, || symbol_page(def, Lang::En));
     assert_eq!(english.folder, "symbols/no-contact");
     assert_eq!(english.langs, Langs::Required);
-    assert_eq!(english.title, "NO contact – electrical symbol, SVG and DXF | OpenECraft");
+    assert_eq!(english.title, "NO contact – electrical symbol, SVG, DXF and KiCad | OpenECraft");
     assert_eq!(english.main.matches("<h1").count(), 1);
     assert!(english.main.contains("<h1>NO contact</h1>"));
-    assert!(english.main.contains("href=\"../../symbols/art/no.svg\" download>") && english.main.contains("href=\"../../symbols/art/no.dxf\" download>"));
+    assert!(english.main.contains("href=\"../../symbols/art/no.svg\" download>") && english.main.contains("href=\"../../symbols/art/no.dxf\" download>") && english.main.contains("href=\"../../symbols/art/no.kicad_sym\" download>"));
     assert!(english.main.contains("<a href=\"../../symbols/contacts/\">Contacts</a>") && english.main.contains("<dt>Identifying letter</dt><dd>K</dd>"));
     assert!(english.main.contains(&format!("<dt>Connection points</dt><dd>{}", def.pins.len())));
     // The other symbols of the category, each with its page.
@@ -133,6 +133,21 @@ fn a_symbol_has_a_page_with_its_drawing_to_download() {
     let dxf = dxf(def);
     assert!(dxf.starts_with("0\nSECTION\n2\nHEADER\n") && dxf.contains("\n0\nLINE\n") && dxf.ends_with("0\nEOF\n"));
     assert_eq!(dxf_file(def), "art/no.dxf");
+    // The KiCad symbol is the export of the editor, which reads it back.
+    let kicad = kicad(def);
+    assert_eq!(kicad_file(def), "art/no.kicad_sym");
+    assert!(kicad.starts_with("(kicad_symbol_lib ") && kicad.contains("(symbol \"no\" "));
+    assert_eq!(openecraft_core::kicad::sym::import(&kicad, "OpenECraft").map(|symbols| symbols.len()), Ok(1));
+}
+
+#[test]
+fn the_overview_offers_the_whole_library_for_kicad() {
+    let english = openecraft_i18n::with_lang(Lang::En, || overview(Lang::En));
+    assert!(english.main.contains("href=\"../symbols/kicad/OpenECraft.kicad_sym\" download>"));
+    assert!(english.main.contains("href=\"../compare/kicad-alternative/\""));
+    let library = site().into_iter().find(|f| f.path == format!("{FOLDER}/{KICAD_LIBRARY}")).unwrap();
+    let text = String::from_utf8(library.bytes).unwrap();
+    assert_eq!(text.matches("\n  (symbol ").count(), self::library().len());
 }
 
 #[test]

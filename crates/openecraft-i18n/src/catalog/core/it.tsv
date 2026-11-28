@@ -269,7 +269,6 @@ Connections of the conductors	Connessioni dei conduttori
 Connector pin-outs and flat cables	Piedinature dei connettori e cavi piatti
 Connector pin-outs: mating faces and pin tables (SVG)	Piedinature dei connettori: facce di accoppiamento e tabelle dei pin (SVG)
 Contact material	Materiale dei contatti
-Contactor	Contattore
 Contactor (single-line)	Contattore (unifilare)
 Contactor at least (AC-3)	Contattore almeno (AC-3)
 Contactor coil KM (GB)	Bobina contattore KM (GB)
@@ -282,7 +281,6 @@ Contents	Contenuto
 Continued on the next page	Continua alla pagina successiva
 Contour milling	Fresatura di contorno
 Contractor	Appaltatore
-Control	Comando
 Control cabinet	Quadro di comando
 Control circuit {}	Circuito di comando {}
 Control mode	Modalità di regolazione
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Trasformatore di comando T (GOST)
 Control transformer T (JIS)	Trasformatore di comando T (JIS)
 Control transformer TC (GB)	Trasformatore di comando TC (GB)
 Control valve	Valvola di regolazione
-Control voltage	Tensione di comando
 Control voltage type	Tipo di tensione di comando
 Conventional touch voltage limit UL (V)	Tensione di contatto limite convenzionale UL (V)
 Converted from file format {} to {}: {}	Convertito dal formato di file {} a {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Punto di rugiada (°C)
 Diagnostic coverage (DC)	Copertura diagnostica (DC)
 Diagnostics	Diagnostica
 Diagrams, warning notices and similar information present	Schemi, avvertenze e informazioni simili presenti
-Diameter (mm)	Diametro (mm)
 Different wire numbers in one connection: {}	Numeri conduttore diversi in un collegamento: {}
 Digital input / output module	Modulo di ingressi / uscite digitali
 Digital input module	Modulo di ingressi digitali
@@ -477,7 +473,6 @@ Electronic (LSI)	Elettronico (LSI)
 Elektroplanung project (.epr)	Progetto Elektroplanung (.epr)
 Element	Elemento
 Embedded document: attached to this page in the PDF export	Documento incorporato: allegato a questa pagina nell'esportazione PDF
-Emergency stop	Arresto di emergenza
 Emergency stop NC	Arresto di emergenza NC
 Emergency stop NC, key reset	Arresto di emergenza NC, sblocco a chiave
 Emergency stop NC, pull to reset	Arresto di emergenza NC, sblocco a trazione
@@ -592,7 +587,6 @@ Free air (mm)	Aria libera (mm)
 Free run	Posa libera
 FreeCAD panel layout (macro, .FCStd)	Layout del quadro per FreeCAD (macro, .FCStd)
 Freestanding on posts	A terra su pali
-Frequency converter	Convertitore di frequenza
 Frequency meter	Frequenzimetro
 From end	Dalla fine
 From start	Dall'inizio
@@ -931,7 +925,6 @@ Motor data	Dati del motore
 Motor operator of a circuit breaker	Comando motorizzato di un interruttore automatico
 Motor protection	Protezione motore
 Motor protection (class 10)	Protezione motore (classe 10)
-Motor protection switch	Salvamotore
 Motor protection switch (single-line)	Interruttore salvamotore (unifilare)
 Motor protection switch 1-pole	Interruttore salvamotore unipolare
 Motor protection switch 2-pole	Interruttore salvamotore bipolare
@@ -1323,7 +1316,6 @@ Pulse counter	Contaimpulsi
 Pulse counter, electrical reset	Contaimpulsi, azzeramento elettrico
 Pulse counter, manual reset	Contaimpulsi, azzeramento manuale
 Pulse frequency	Frequenza degli impulsi
-Pump	Pompa
 Pumps	Pompe
 Punching	Punzonatura
 Punching machine	Punzonatrice
@@ -1369,7 +1361,6 @@ Rated short-circuit breaking capacity	Potere di interruzione nominale in cortoci
 Rated short-time withstand current	Corrente nominale ammissibile di breve durata
 Rated speed	Velocità nominale
 Rated torque	Coppia nominale
-Rated voltage	Tensione nominale
 Rectangular punch	Punzone rettangolare
 Rectifier / inverter AC/DC, bidirectional	Raddrizzatore / inverter AC/DC, bidirezionale
 Redline	Redline
@@ -1534,7 +1525,6 @@ Silencer	Silenziatore
 Single, free-standing	Singolo, autoportante
 Single, wall mounted	Singolo, montaggio a parete
 Single-line / overview	Unifilare / panoramica
-Single-line diagram	Schema unifilare
 Single-pole switching devices in the line conductors	Dispositivi di manovra unipolari nei conduttori di fase
 Siren	Sirena
 Site address	Indirizzo del sito
@@ -1566,7 +1556,6 @@ Speed	Velocità
 Spiral	A chiocciola
 Stainless steel	Acciaio inox
 Stainless steel V4A	Acciaio inox V4A
-Standard	Norma
 Star	Stella
 Star contactor	Contattore di stella
 Star time	Tempo di stella
@@ -1582,7 +1571,6 @@ Station {}: bus system {} does not exist	Stazione {}: il sistema bus {} non esis
 Steam	Vapore
 Steel, hot-dip galvanised	Acciaio zincato a caldo
 Stock	Giacenza
-Stop	Arresto
 Stop category	Categoria di arresto
 Storage temperature range	Campo di temperatura di immagazzinamento
 Straight	Dritta

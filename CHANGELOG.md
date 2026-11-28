@@ -22,6 +22,21 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   ([#277](https://github.com/nilres/OpenECraft/issues/277),
   [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
   [file format](docs/epr-format.md), [plugins](docs/plugins.md)).
+- **Share links:** *File › Copy share link* copies an address of the web editor that
+  holds the whole project (`…#project=…`, compressed): whoever opens it sees the
+  project in the browser, with nothing uploaded, as the part of an address after `#`
+  stays in the browser. The desktop editor opens such a link given as its argument;
+  the command `share_link` writes one on the command line and for MCP clients
+  ([user interface](docs/user-interface.md)).
+- **More on the website:** common control circuits explained with the sheets of the
+  example projects (self-holding circuit, direct on line and star-delta starters,
+  frequency converter, electro-pneumatic control), each opening in the live demo;
+  reference tables of the trip curves of circuit breakers, the utilisation categories
+  of IEC 60947, cable designations after HD 361, ferrule colours after DIN 46228-4 and
+  AWG to mm²; comparisons with KiCad, SOLIDWORKS Electrical and ProfiCAD; exercises for
+  schools with questions, answers and solutions. Every symbol of the library can be
+  downloaded for KiCad, the whole library as one KiCad symbol library, and releases
+  pack it for KiCad's Plugin and Content Manager ([releasing](docs/releasing.md#kicad-packages)).
 - **PLC overview:** every input and output has a row of its own again (the rows of
   several points ended up side by side in one row), an address used more than once is
   shown in red with the cause, and a new start byte or slot of a card readdresses it at

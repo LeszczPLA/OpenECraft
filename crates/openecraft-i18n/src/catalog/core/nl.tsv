@@ -269,7 +269,6 @@ Connections of the conductors	Verbindingen van de geleiders
 Connector pin-outs and flat cables	Pinbezettingen van connectoren en platte kabels
 Connector pin-outs: mating faces and pin tables (SVG)	Pinbezettingen: steekzijden en pintabellen (SVG)
 Contact material	Contactmateriaal
-Contactor	Magneetschakelaar
 Contactor (single-line)	Magneetschakelaar (eenlijnig)
 Contactor at least (AC-3)	Magneetschakelaar minimaal (AC-3)
 Contactor coil KM (GB)	Magneetschakelaarspoel KM (GB)
@@ -282,7 +281,6 @@ Contents	Inhoud
 Continued on the next page	Vervolg op de volgende pagina
 Contour milling	Contourfrezen
 Contractor	Aannemer
-Control	Besturing
 Control cabinet	Schakelkast
 Control circuit {}	Stuurstroomkring {}
 Control mode	Regelmodus
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Stuurtransformator T (GOST)
 Control transformer T (JIS)	Stuurtransformator T (JIS)
 Control transformer TC (GB)	Stuurtransformator TC (GB)
 Control valve	Regelafsluiter
-Control voltage	Stuurspanning
 Control voltage type	Type stuurspanning
 Conventional touch voltage limit UL (V)	Conventionele aanraakspanningsgrens UL (V)
 Converted from file format {} to {}: {}	Geconverteerd van bestandsindeling {} naar {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Dauwpunt (°C)
 Diagnostic coverage (DC)	Diagnosedekkingsgraad (DC)
 Diagnostics	Diagnose
 Diagrams, warning notices and similar information present	Schema's, waarschuwingen en soortgelijke informatie aanwezig
-Diameter (mm)	Diameter (mm)
 Different wire numbers in one connection: {}	Verschillende draadnummers in één verbinding: {}
 Digital input / output module	Digitale in-/uitgangsmodule
 Digital input module	Digitale ingangsmodule
@@ -477,7 +473,6 @@ Electronic (LSI)	Elektronisch (LSI)
 Elektroplanung project (.epr)	Elektroplanung-project (.epr)
 Element	Element
 Embedded document: attached to this page in the PDF export	Ingesloten document: bij de PDF-export aan deze pagina gekoppeld
-Emergency stop	Noodstop
 Emergency stop NC	Noodstop verbreekcontact
 Emergency stop NC, key reset	Noodstop verbreekcontact, ontgrendelen met sleutel
 Emergency stop NC, pull to reset	Noodstop verbreekcontact, ontgrendelen door trekken
@@ -592,7 +587,6 @@ Free air (mm)	Vrij in de lucht (mm)
 Free run	Vrije installatie
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-kastlay-out (macro, .FCStd)
 Freestanding on posts	Vrijstaand op palen
-Frequency converter	Frequentieomvormer
 Frequency meter	Frequentiemeter
 From end	Vanaf einde
 From start	Vanaf begin
@@ -931,7 +925,6 @@ Motor data	Motorgegevens
 Motor operator of a circuit breaker	Motoraandrijving van een vermogensschakelaar
 Motor protection	Motorbeveiliging
 Motor protection (class 10)	Motorbeveiliging (klasse 10)
-Motor protection switch	Motorbeveiligingsschakelaar
 Motor protection switch (single-line)	Motorbeveiligingsschakelaar (eenlijnig)
 Motor protection switch 1-pole	Motorbeveiligingsschakelaar 1-polig
 Motor protection switch 2-pole	Motorbeveiligingsschakelaar 2-polig
@@ -1323,7 +1316,6 @@ Pulse counter	Impulsteller
 Pulse counter, electrical reset	Impulsteller, elektrische reset
 Pulse counter, manual reset	Impulsteller, handmatige reset
 Pulse frequency	Pulsfrequentie
-Pump	Pomp
 Pumps	Pompen
 Punching	Ponsen
 Punching machine	Ponsmachine
@@ -1369,7 +1361,6 @@ Rated short-circuit breaking capacity	Nominaal kortsluitonderbrekingsvermogen
 Rated short-time withstand current	Nominale kortstondig toelaatbare stroom
 Rated speed	Nominaal toerental
 Rated torque	Nominaal koppel
-Rated voltage	Nominale spanning
 Rectangular punch	Rechthoekige stempel
 Rectifier / inverter AC/DC, bidirectional	Gelijkrichter / omvormer AC/DC, bidirectioneel
 Redline	Redline
@@ -1534,7 +1525,6 @@ Silencer	Geluiddemper
 Single, free-standing	Enkel, vrijstaand
 Single, wall mounted	Enkel, wandmontage
 Single-line / overview	Eenlijnig / overzicht
-Single-line diagram	Eenlijnschema
 Single-pole switching devices in the line conductors	Eenpolige schakelaars in de fasegeleiders
 Siren	Sirene
 Site address	Adres van de opstellingsplaats
@@ -1566,7 +1556,6 @@ Speed	Toerental
 Spiral	Wenteltrap
 Stainless steel	Roestvrij staal
 Stainless steel V4A	Roestvast staal V4A
-Standard	Norm
 Star	Ster
 Star contactor	Stermagneetschakelaar
 Star time	Stertijd
@@ -1582,7 +1571,6 @@ Station {}: bus system {} does not exist	Station {}: bussysteem {} bestaat niet
 Steam	Stoom
 Steel, hot-dip galvanised	Staal, thermisch verzinkt
 Stock	Voorraad
-Stop	Stop
 Stop category	Stopcategorie
 Storage temperature range	Opslagtemperatuurbereik
 Straight	Recht

@@ -269,7 +269,6 @@ Connections of the conductors	Ledarnas anslutningar
 Connector pin-outs and flat cables	Kontakters stiftbeläggning och flatkablar
 Connector pin-outs: mating faces and pin tables (SVG)	Kontakters stiftbeläggning: anslutningssidor och stifttabeller (SVG)
 Contact material	Kontaktmaterial
-Contactor	Kontaktor
 Contactor (single-line)	Kontaktor (enlinje)
 Contactor at least (AC-3)	Kontaktor minst (AC-3)
 Contactor coil KM (GB)	Kontaktorspole KM (GB)
@@ -282,7 +281,6 @@ Contents	Innehåll
 Continued on the next page	Fortsätter på nästa sida
 Contour milling	Konturfräsning
 Contractor	Entreprenör
-Control	Styrning
 Control cabinet	Apparatskåp
 Control circuit {}	Styrkrets {}
 Control mode	Styrmetod
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Manövertransformator T (GOST)
 Control transformer T (JIS)	Manövertransformator T (JIS)
 Control transformer TC (GB)	Manövertransformator TC (GB)
 Control valve	Reglerventil
-Control voltage	Manöverspänning
 Control voltage type	Typ av manöverspänning
 Conventional touch voltage limit UL (V)	Konventionell gräns för beröringsspänning UL (V)
 Converted from file format {} to {}: {}	Konverterad från filformat {} till {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Daggpunkt (°C)
 Diagnostic coverage (DC)	Diagnostisk täckning (DC)
 Diagnostics	Diagnostik
 Diagrams, warning notices and similar information present	Scheman, varningsskyltar och liknande information finns
-Diameter (mm)	Diameter (mm)
 Different wire numbers in one connection: {}	Olika ledningsnummer i en förbindelse: {}
 Digital input / output module	Digital in-/utgångsmodul
 Digital input module	Digital ingångsmodul
@@ -477,7 +473,6 @@ Electronic (LSI)	Elektronisk (LSI)
 Elektroplanung project (.epr)	Elektroplanung-projekt (.epr)
 Element	Element
 Embedded document: attached to this page in the PDF export	Inbäddat dokument: bifogas till den här sidan i PDF-exporten
-Emergency stop	Nödstopp
 Emergency stop NC	Nödstopp brytande
 Emergency stop NC, key reset	Nödstopp, brytande, återställning med nyckel
 Emergency stop NC, pull to reset	Nödstopp, brytande, återställning genom dragning
@@ -592,7 +587,6 @@ Free air (mm)	Fri förläggning (mm)
 Free run	Fri förläggning
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-skåplayout (makro, .FCStd)
 Freestanding on posts	Markmonterat på stolpar
-Frequency converter	Frekvensomriktare
 Frequency meter	Frekvensmätare
 From end	Från slutet
 From start	Från början
@@ -931,7 +925,6 @@ Motor data	Motordata
 Motor operator of a circuit breaker	Motordon för effektbrytare
 Motor protection	Motorskydd
 Motor protection (class 10)	Motorskydd (klass 10)
-Motor protection switch	Motorskyddsbrytare
 Motor protection switch (single-line)	Motorskydd (enlinje)
 Motor protection switch 1-pole	Motorskydd 1-poligt
 Motor protection switch 2-pole	Motorskydd 2-poligt
@@ -1323,7 +1316,6 @@ Pulse counter	Pulsräknare
 Pulse counter, electrical reset	Pulsräknare, elektrisk återställning
 Pulse counter, manual reset	Pulsräknare, manuell återställning
 Pulse frequency	Pulsfrekvens
-Pump	Pump
 Pumps	Pumpar
 Punching	Stansning
 Punching machine	Stansmaskin
@@ -1369,7 +1361,6 @@ Rated short-circuit breaking capacity	Märkbrytförmåga vid kortslutning
 Rated short-time withstand current	Märkkorttidsström
 Rated speed	Märkvarvtal
 Rated torque	Märkmoment
-Rated voltage	Märkspänning
 Rectangular punch	Rektangulär stans
 Rectifier / inverter AC/DC, bidirectional	Likriktare / växelriktare AC/DC, dubbelriktad
 Redline	Redline
@@ -1534,7 +1525,6 @@ Silencer	Ljuddämpare
 Single, free-standing	Enskild, fristående
 Single, wall mounted	Enskild, väggmonterad
 Single-line / overview	Enlinje / översikt
-Single-line diagram	Enlinjeschema
 Single-pole switching devices in the line conductors	Enpoliga kopplingsdon i fasledarna
 Siren	Siren
 Site address	Uppställningsplatsens adress
@@ -1566,7 +1556,6 @@ Speed	Varvtal
 Spiral	Spiraltrappa
 Stainless steel	Rostfritt stål
 Stainless steel V4A	Rostfritt stål V4A
-Standard	Standard
 Star	Stjärna
 Star contactor	Stjärnkontaktor
 Star time	Tid i stjärnkoppling
@@ -1582,7 +1571,6 @@ Station {}: bus system {} does not exist	Station {}: bussystemet {} finns inte
 Steam	Ånga
 Steel, hot-dip galvanised	Varmförzinkat stål
 Stock	Lager
-Stop	Stopp
 Stop category	Stoppkategori
 Storage temperature range	Lagringstemperaturområde
 Straight	Rak

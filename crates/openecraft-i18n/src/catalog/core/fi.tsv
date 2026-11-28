@@ -269,7 +269,6 @@ Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
 Connector pin-outs: mating faces and pin tables (SVG)	Liittimien nastajärjestykset: liitinpinnat ja nastataulukot (SVG)
 Contact material	Kosketinmateriaali
-Contactor	Kontaktori
 Contactor (single-line)	Kontaktori (yksinapainen esitys)
 Contactor at least (AC-3)	Kontaktori vähintään (AC-3)
 Contactor coil KM (GB)	Kontaktorin kela KM (GB)
@@ -282,7 +281,6 @@ Contents	Sisältö
 Continued on the next page	Jatkuu seuraavalla sivulla
 Contour milling	Muotojyrsintä
 Contractor	Urakoitsija
-Control	Ohjaus
 Control cabinet	Ohjauskaappi
 Control circuit {}	Ohjauspiiri {}
 Control mode	Ohjaustapa
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Ohjausmuuntaja T (GOST)
 Control transformer T (JIS)	Ohjausmuuntaja T (JIS)
 Control transformer TC (GB)	Ohjausmuuntaja TC (GB)
 Control valve	Säätöventtiili
-Control voltage	Ohjausjännite
 Control voltage type	Ohjausjännitteen laji
 Conventional touch voltage limit UL (V)	Sovittu kosketusjänniteraja UL (V)
 Converted from file format {} to {}: {}	Muunnettu tiedostomuodosta {} muotoon {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Kastepiste (°C)
 Diagnostic coverage (DC)	Diagnostiikan kattavuus (DC)
 Diagnostics	Diagnostiikka
 Diagrams, warning notices and similar information present	Kaaviot, varoitukset ja vastaavat tiedot saatavilla
-Diameter (mm)	Halkaisija (mm)
 Different wire numbers in one connection: {}	Eri johtonumerot yhdessä yhteydessä: {}
 Digital input / output module	Digitaalitulo- / -lähtömoduuli
 Digital input module	Digitaalitulomoduuli
@@ -477,7 +473,6 @@ Electronic (LSI)	Elektroninen (LSI)
 Elektroplanung project (.epr)	Elektroplanung-projekti (.epr)
 Element	Elementti
 Embedded document: attached to this page in the PDF export	Upotettu dokumentti: liitetään tähän sivuun PDF-viennissä
-Emergency stop	Hätäpysäytys
 Emergency stop NC	Hätäpysäytys avautuva
 Emergency stop NC, key reset	Hätäpysäytys, avautuva, palautus avaimella
 Emergency stop NC, pull to reset	Hätäpysäytys, avautuva, palautus vetämällä
@@ -592,7 +587,6 @@ Free air (mm)	Vapaa reititys (mm)
 Free run	Vapaa asennus
 FreeCAD panel layout (macro, .FCStd)	FreeCAD-kaappiasennus (makro, .FCStd)
 Freestanding on posts	Maa-asennus paaluilla
-Frequency converter	Taajuusmuuttaja
 Frequency meter	Taajuusmittari
 From end	Lopusta
 From start	Alusta
@@ -931,7 +925,6 @@ Motor data	Moottorin tiedot
 Motor operator of a circuit breaker	Katkaisijan moottoriohjain
 Motor protection	Moottorinsuoja
 Motor protection (class 10)	Moottorinsuoja (luokka 10)
-Motor protection switch	Moottorinsuojakytkin
 Motor protection switch (single-line)	Moottorinsuojakatkaisija (yksinapainen)
 Motor protection switch 1-pole	Moottorinsuojakatkaisija, 1-napainen
 Motor protection switch 2-pole	Moottorinsuojakatkaisija, 2-napainen
@@ -1323,7 +1316,6 @@ Pulse counter	Pulssilaskuri
 Pulse counter, electrical reset	Pulssilaskuri, sähköinen nollaus
 Pulse counter, manual reset	Pulssilaskuri, käsinollaus
 Pulse frequency	Pulssitaajuus
-Pump	Pumppu
 Pumps	Pumput
 Punching	Lävistys
 Punching machine	Lävistyskone
@@ -1369,7 +1361,6 @@ Rated short-circuit breaking capacity	Mitoitusoikosulkukatkaisukyky
 Rated short-time withstand current	Mitoituslyhytaikaiskestovirta
 Rated speed	Mitoituspyörimisnopeus
 Rated torque	Mitoitusvääntömomentti
-Rated voltage	Mitoitusjännite
 Rectangular punch	Suorakulmainen lävistin
 Rectifier / inverter AC/DC, bidirectional	Tasa- / vaihtosuuntaaja AC/DC, kaksisuuntainen
 Redline	Redline
@@ -1534,7 +1525,6 @@ Silencer	Äänenvaimennin
 Single, free-standing	Yksittäinen, vapaasti seisova
 Single, wall mounted	Yksittäinen, seinäasennus
 Single-line / overview	Yksinapainen / yleiskatsaus
-Single-line diagram	Yksinapainen kaavio
 Single-pole switching devices in the line conductors	Yksinapaiset kytkinlaitteet vaihejohtimissa
 Siren	Sireeni
 Site address	Asennuspaikan osoite
@@ -1566,7 +1556,6 @@ Speed	Pyörimisnopeus
 Spiral	Kierreportaat
 Stainless steel	Ruostumaton teräs
 Stainless steel V4A	Ruostumaton teräs V4A
-Standard	Standardi
 Star	Tähti
 Star contactor	Tähtikontaktori
 Star time	Tähtikytkennän aika
@@ -1582,7 +1571,6 @@ Station {}: bus system {} does not exist	Asema {}: väyläjärjestelmää {} ei 
 Steam	Höyry
 Steel, hot-dip galvanised	Kuumasinkitty teräs
 Stock	Varasto
-Stop	Seis
 Stop category	Pysäytysluokka
 Storage temperature range	Varastointilämpötila-alue
 Straight	Suorat

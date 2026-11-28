@@ -1,0 +1,60 @@
+title: Direct on line starter with PLC: schematic explained – OpenECraft
+description: A direct on line (DOL) motor starter explained: motor protection switch, contactor and PLC control, with the power and the control circuit as a schematic.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Direct on line starter</h1>
+        <p class="lead" data-t>The simplest way to start a three-phase motor: a motor protection switch and a contactor connect it straight to the supply. Here a PLC switches the contactor of a pump.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=pump_station&amp;page=4#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/pump-station/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/pump-station/page-4.svg" alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -K1" data-t-alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -K1" /><figcaption data-t>Power circuit</figcaption></figure>
+        <figure><img loading="lazy" src="~/examples/pump-station/page-5.svg" alt="Control circuit of the pump with the inputs and outputs of the PLC" data-t-alt="Control circuit of the pump with the inputs and outputs of the PLC" /><figcaption data-t>Control circuit</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>The motor protection switch -Q1 protects the motor against short circuit and overload. Its contact 13/14 tells the PLC input I0.0 that the pump is ready.</li>
+        <li data-t>The PLC output Q0.0 switches the coil of the contactor -K1, which connects the motor to L1, L2 and L3 through the terminals -X1.</li>
+        <li data-t>The contact 13/14 of -K1 reports to the input I0.1 that the pump runs; the float switch -BL1 at I0.2 keeps it from running dry.</li>
+        <li data-t>On a fault the PLC lights the lamp -P1 through its output Q0.1.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>A motor started direct on line draws several times its rated current for a few seconds. For larger motors a star-delta starter, a soft starter or a frequency converter keeps the current down.</li>
+        <li data-t>The devices carry structure identifiers after IEC 81346: =P1+CAB1-K1 is the contactor of pump 1 in cabinet 1, +FLD-M1 the motor in the field.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-Q1</th><td data-t>Motor protection switch</td><td data-t>Protects the motor against short circuit and overload</td></tr>
+            <tr><th>-K1</th><td data-t>Contactor</td><td data-t>Switches the motor</td></tr>
+            <tr><th>-X1</th><td data-t>Terminal strip</td><td data-t>Leads to the motor in the field</td></tr>
+            <tr><th>+FLD-M1</th><td data-t>Three-phase motor, 0.75 kW</td><td data-t>Pump</td></tr>
+            <tr><th>+FLD-BL1</th><td data-t>Float switch</td><td data-t>Protection against running dry</td></tr>
+            <tr><th>=PLC-A1, -A2</th><td data-t>PLC cards with digital inputs and outputs</td><td data-t>Control</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the PLC assignment lists every channel with its address and function text, and the single-line diagram of the example shows both pumps at a glance.</p>
+    <div class="actions">
+        <a class="button" href="@/circuits/star-delta-starter/" data-t>Star-delta starter</a>
+        <a class="button ghost" href="@/circuits/frequency-converter/" data-t>Frequency converter</a>
+        <a class="button ghost" href="@/circuits/" data-t>More circuits</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

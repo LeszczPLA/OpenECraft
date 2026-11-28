@@ -1,0 +1,21 @@
+{
+  "$schema": "https://go.kicad.org/pcm/schemas/v1",
+  "name": "OpenECraft electrical symbols",
+  "description": "IEC 60617 symbols for control circuits: contacts, coils, motors, PLC, terminals.",
+  "description_full": "The symbol library of OpenECraft, the free open source electrical CAE, for KiCad: IEC 60617 symbols for schematics of control circuits and control cabinets (contacts, coils and relays, switches, protective devices, motors, terminals, plugs, PLC, sensors, power supplies), NFPA, GB, GOST and JIS sets, fluid power after ISO 1219 and installation plans. The connection points lie on KiCad's 100 mil grid. Every symbol has a page with its drawing at https://openecraft.org/symbols/.",
+  "identifier": "org.openecraft.symbols",
+  "type": "library",
+  "author": {
+    "name": "OpenECraft",
+    "contact": {
+      "web": "https://openecraft.org/"
+    }
+  },
+  "license": "MIT",
+  "resources": {
+    "homepage": "https://openecraft.org/symbols/",
+    "Source code": "https://github.com/nilres/OpenECraft"
+  },
+  "tags": ["symbols", "IEC 60617", "electrical", "control", "PLC"],
+  "versions": []
+}

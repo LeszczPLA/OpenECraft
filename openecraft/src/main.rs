@@ -43,10 +43,13 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
     // `--wiring` opens the wiring assistant (touch screens in the workshop), another
-    // argument is a project file to open (file association of the installer).
+    // argument is a project file to open (file association of the installer) or a share
+    // link (`…#project=…`, `openecraft_core::share`).
     let wiring = std::env::args().any(|a| a == "--wiring");
-    let file = std::env::args().skip(1).find(|a| !a.starts_with("--"));
-    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, file)))))
+    let argument = std::env::args().skip(1).find(|a| !a.starts_with("--"));
+    let shared = argument.as_deref().and_then(openecraft_core::share::code_of).map(String::from);
+    let file = argument.filter(|_| shared.is_none());
+    eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
 }
 
 /// Window and taskbar icon (`assets/icon.png`, generated with `installer/icon.py`).
@@ -71,8 +74,11 @@ fn main() {
     }
     // The worker of the page (`worker.js`) has no window: it only searches routings.
     let Some(window) = web_sys::window() else { return };
-    // `…/#wiring` opens the wiring assistant (tablets in the workshop).
-    let wiring = window.location().hash().is_ok_and(|h| h == "#wiring");
+    // `…/#wiring` opens the wiring assistant (tablets in the workshop), `…/#project=…`
+    // the project of a share link (`openecraft_core::share`).
+    let hash = window.location().hash().unwrap_or_default();
+    let wiring = hash.split(['#', '&']).any(|part| part == "wiring");
+    let shared = openecraft_core::share::code_of(&hash).map(String::from);
     wasm_bindgen_futures::spawn_local(async move {
         let document = window.document().expect("no document");
         let canvas = document
@@ -83,7 +89,7 @@ fn main() {
         // The texts of the language before anything is shown or generated in it.
         openecraft_ui::io::fetch_language(openecraft_i18n::chosen_lang()).await;
         let result = eframe::WebRunner::new()
-            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, None)))))
+            .start(canvas, eframe::WebOptions::default(), Box::new(move |cc| Ok(Box::new(app::App::new(cc).start(wiring, None).open_shared(&cc.egui_ctx, shared.as_deref())))))
             .await;
         if let Some(loading) = document.get_element_by_id("loading") {
             match result {

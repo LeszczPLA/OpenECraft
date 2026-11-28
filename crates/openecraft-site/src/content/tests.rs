@@ -55,7 +55,8 @@ fn the_pages_of_the_site_are_complete() {
         assert!(folders.contains(&folder), "{folder}");
     }
     // The pages the links of the content files may lead to.
-    let site: Vec<String> = folders.iter().map(|f| format!("{f}/")).chain(["", "compare/", "panel-builders/", "electricians/", "education/", "symbols/", "examples/"].map(String::from)).collect();
+    let examples: Vec<String> = openecraft_core::sample::EXAMPLES.iter().map(|e| format!("examples/{}/", crate::examples::slug(e))).collect();
+    let site: Vec<String> = folders.iter().map(|f| format!("{f}/")).chain(["", "compare/", "panel-builders/", "electricians/", "education/", "symbols/", "examples/"].map(String::from)).chain(examples.iter().cloned()).collect();
     let mut titles = std::collections::BTreeSet::new();
     for content in &contents {
         let name = &content.folder;
@@ -73,9 +74,21 @@ fn the_pages_of_the_site_are_complete() {
             assert!(site.iter().any(|page| page == folder), "{name}: no page {folder}");
         }
         for target in between(&content.body, "href=\"~/", "\"") {
+            // The PDF of an example.
+            if let Some(file) = target.strip_prefix("examples/") {
+                assert!(openecraft_core::sample::EXAMPLES.iter().any(|e| file == format!("{0}/{0}.pdf", crate::examples::slug(e))), "{name}: no file {target}");
+                continue;
+            }
             assert!(target.starts_with("docs/") || target.starts_with("news/"), "{name}: {target}");
             let document = target.trim_start_matches("docs/").trim_end_matches('/');
             assert!(document.is_empty() || target.starts_with("news/") || crate::docs::DOCUMENTS.iter().any(|file| crate::docs::slug(file) == document), "{name}: no document {target}");
+        }
+        // A picture of the site is a sheet the build draws of an example.
+        for target in between(&content.body, "src=\"~/", "\"") {
+            let (folder, sheet) = target.rsplit_once('/').unwrap();
+            let example = openecraft_core::sample::EXAMPLES.iter().find(|e| format!("examples/{}", crate::examples::slug(e)) == folder);
+            let n: usize = sheet.strip_prefix("page-").and_then(|s| s.strip_suffix(".svg")).and_then(|n| n.parse().ok()).unwrap_or(0);
+            assert!(example.is_some_and(|e| (1..=(e.build)().pages.len().min(crate::examples::SHEETS)).contains(&n)), "{name}: no sheet {target}");
         }
         // A tool names the function of the module it runs, and only a tool does.
         assert_eq!(content.kind == "tool", content.body.contains(" data-tool=\""), "{name}");
