@@ -1,0 +1,64 @@
+title: Star-delta starter: wiring diagram explained – OpenECraft
+description: The star-delta starter explained: power and control circuit with mains, star and delta contactors, timer and interlocks, as a schematic to open and change.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Circuit</p>
+        <h1 data-t>Star-delta starter</h1>
+        <p class="lead" data-t>A three-phase motor starts in star, with a third of the current of a direct start, and is switched to delta once it has run up. Three contactors and a timer do it.</p>
+        <div class="actions">
+            <a class="button primary" href="@/?example=star_delta_starter&amp;page=2#studio" data-t>Open it in the live demo</a>
+            <a class="button" href="@/examples/star-delta-starter/" data-t>See the whole example</a>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>The schematic</h2>
+    <div class="gallery sheets">
+        <figure><img loading="lazy" src="~/examples/star-delta-starter/page-2.svg" alt="Power circuit of a star-delta starter with the contactors -K1, -K2 and -K3 and the motor -M1" data-t-alt="Power circuit of a star-delta starter with the contactors -K1, -K2 and -K3 and the motor -M1" /><figcaption data-t>Power circuit</figcaption></figure>
+        <figure><img loading="lazy" src="~/examples/star-delta-starter/page-3.svg" alt="Control circuit of a star-delta starter with the timer -K4 and the interlocks" data-t-alt="Control circuit of a star-delta starter with the timer -K4 and the interlocks" /><figcaption data-t>Control circuit</figcaption></figure>
+    </div>
+    <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>How it works</h2>
+    <ol class="points steps">
+        <li data-t>Start -S2 energizes the mains contactor -K1, which holds itself through 13/14, and the timer -K4.</li>
+        <li data-t>The star contactor -K2 picks up through the timed normally closed contact 25/26 of -K4. It joins W2, U2 and V2 to the star point, and the motor runs up in star.</li>
+        <li data-t>When the time of -K4 has run, 25/26 opens and -K2 drops out; 17/18 closes and the delta contactor -K3 connects W2, U2 and V2 to L1, L2 and L3.</li>
+        <li data-t>Stop -S1 or the overload contact 21/22 of the motor protection switch -Q1 switches everything off.</li>
+    </ol>
+    <ul class="points">
+        <li data-t>Star and delta lock each other out: the normally closed contact 61/62 of -K3 lies before the coil of -K2 and that of -K2 before the coil of -K3. Both on together would short-circuit the supply.</li>
+        <li data-t>The motor needs all six ends of its windings, U1 V1 W1 and U2 V2 W2: here the cable -W1 with seven cores runs from the terminals -X1:1 to 6 and PE.</li>
+        <li data-t>In delta the motor gets the full voltage of the supply: on a 400 V supply its rating plate has to say 400/690 V.</li>
+        <li data-t>The torque in star is a third of that in delta too, so the motor has to run up without full load.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Devices</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
+        <tbody>
+            <tr><th>-Q0</th><td data-t>Main switch, 3-pole</td><td data-t>Disconnects the supply</td></tr>
+            <tr><th>-Q1</th><td data-t>Motor protection switch</td><td data-t>Protects the motor against short circuit and overload</td></tr>
+            <tr><th>-K1</th><td data-t>Contactor</td><td data-t>Mains: feeds U1, V1 and W1</td></tr>
+            <tr><th>-K2</th><td data-t>Contactor</td><td data-t>Star: joins W2, U2 and V2</td></tr>
+            <tr><th>-K3</th><td data-t>Contactor</td><td data-t>Delta: feeds W2, U2 and V2</td></tr>
+            <tr><th>-K4</th><td data-t>Timer, on-delay</td><td data-t>Time in star</td></tr>
+            <tr><th>-F1, -T1</th><td data-t>Circuit breaker and power supply 24 V DC</td><td data-t>Control voltage</td></tr>
+            <tr><th>-M1</th><td data-t>Three-phase motor, 1.5 kW</td><td data-t>Fan</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft the power and the control circuit are pages of their own; each contactor is one device on both, its contacts cross-referenced to its coil. The motor cable with its cores, the terminal diagram and the cable reports are written from the schematic.</p>
+    <div class="actions">
+        <a class="button" href="@/tools/cable-size-calculator/" data-t>Cable size calculator</a>
+        <a class="button ghost" href="@/circuits/direct-on-line-starter/" data-t>Direct on line starter</a>
+        <a class="button ghost" href="@/circuits/" data-t>More circuits</a>
+    </div>
+    <p class="fine" data-t>The circuit is an example for learning. A real machine needs a risk assessment and the protective measures of its standards, such as IEC 60204-1.</p>
+</section>

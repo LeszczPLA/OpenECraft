@@ -98,6 +98,9 @@ Connection points	Pontos de conexão
 Connections	Conexões
 Connector	Conector
 Contact voltage UB (V)	Tensão de contato UB (V)
+Contactor	Contator
+Control	Comando
+Control voltage	Tensão de comando
 Controller	Controlador
 Cooling	Refrigeração
 Copper	Cobre
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Identificador de dispositiv
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Dispositivo ao qual vai o condutor de aterramento da estrutura (barramento de aterramento ou de equipotencialização); vazio: nenhum
 Device {}	Dispositivo {}
 Devices	Dispositivos
+Diameter (mm)	Diâmetro (mm)
 Dimensions	Dimensões
 Direction	Direção
 Discard	Descartar
@@ -162,6 +166,7 @@ Editor	Editor
 Electrical separation	Separação elétrica
 Electro-fluid cross reference	Referência cruzada eletrofluídica
 Email	E-mail
+Emergency stop	Parada de emergência
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Vazio: o padrão. Defina outros valores onde a edição da norma pela qual a instalação é verificada for diferente.
 Enclosure	Gabinete
 Enclosures	Gabinetes
@@ -196,6 +201,7 @@ Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Format	Formato
+Frequency converter	Inversor de frequência
 From	De
 Function	Função
 Function (=)	Função (=)
@@ -310,6 +316,7 @@ Module	Módulo
 Modules	Módulos
 Modules in series	Módulos em série
 Modules side by side in a row	Módulos lado a lado numa fileira
+Motor protection switch	Disjuntor-motor
 Mounted	Montado
 Mounting	Montagem
 Mounting data	Dados de montagem
@@ -480,6 +487,7 @@ Protection	Proteção
 Protective conductor (Ω)	Condutor de proteção (Ω)
 Protective device	Dispositivo de proteção
 Protective measure	Medida de proteção
+Pump	Bomba
 Quantity	Quantidade
 Quantity (default 1)	Quantidade (padrão 1)
 Quantity unit	Unidade de quantidade
@@ -492,6 +500,7 @@ Rail	Trilho
 Range	Faixa
 Rated current	Corrente nominal
 Rated power	Potência nominal
+Rated voltage	Tensão nominal
 Rear wall	Parede traseira
 Reason for the test	Motivo do ensaio
 Rectangle	Retângulo
@@ -580,6 +589,7 @@ Signed in as {} ({})	Conectado como {} ({})
 Signed out	Desconectado
 Signing in…	Entrando…
 Single-line / multi-line	Unifilar / multifilar
+Single-line diagram	Diagrama unifilar
 Site	Terreno
 Site plan	Planta de situação
 Size	Tamanho
@@ -587,11 +597,13 @@ Socket side	Lado do soquete
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Standard	Norma
 Start	Início
 Start page	Página inicial
 Started	Iniciado
 State	Estado
 Status	Status
+Stop	Desligar
 String	String
 Strip	Decapagem
 Structure	Estrutura
@@ -609,6 +621,7 @@ Symbols	Símbolos
 System	Sistema
 T-junction	Peça em T
 Tables	Tabelas
+Tag	Identificador
 Technical data	Dados técnicos
 Terminal	Borne
 Terminal diagram	Diagrama de bornes

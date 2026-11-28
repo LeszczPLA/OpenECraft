@@ -111,6 +111,7 @@ curl -fsS -o /dev/null "$url/examples/conveyor/preview.png"
 has "$url/faq/" -F '<meta property="og:image" content="https://site.example/openecraft/social.jpg" />'
 has "$url/symbols/no-contact/de.html" -F '"item": "https://site.example/openecraft/symbols/contacts/de.html"'
 has "$url/reference/ip-ratings/" -F 'IEC 60529'
+has "$url/circuits/star-delta-starter/" -F 'examples/star-delta-starter/page-2.svg'
 has "$url/examples/conveyor/" -F 'page-1.svg'
 curl -fsS -o /dev/null "$url/examples/conveyor/page-1.svg"
 has "$url/examples/conveyor/conveyor.pdf" -a '^%PDF'
@@ -187,6 +188,9 @@ grep -qi '^content-type: text/plain' headers.txt
 # The drawings to download as well, the pictures of the pages not.
 curl -fsS -o /dev/null -D headers.txt "$url/symbols/art/no.dxf"
 grep -qi '^x-robots-tag: noindex' headers.txt
+curl -fsS -o /dev/null -D headers.txt "$url/symbols/kicad/OpenECraft.kicad_sym"
+grep -qi '^x-robots-tag: noindex' headers.txt
+has "$url/symbols/art/no.kicad_sym" -F '(kicad_symbol_lib'
 curl -fsS -o /dev/null -D headers.txt "$url/symbols/art/no.svg"
 if grep -qi '^x-robots-tag' headers.txt; then exit 1; fi
 curl -fsS -o /dev/null -D headers.txt "$url/"

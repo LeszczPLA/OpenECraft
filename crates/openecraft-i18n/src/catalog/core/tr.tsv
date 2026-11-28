@@ -269,7 +269,6 @@ Connections of the conductors	İletken bağlantıları
 Connector pin-outs and flat cables	Konnektör pin dizilimleri ve yassı kablolar
 Connector pin-outs: mating faces and pin tables (SVG)	Konnektör pin dizilimleri: eşleşme yüzleri ve pin tabloları (SVG)
 Contact material	Kontak malzemesi
-Contactor	Kontaktör
 Contactor (single-line)	Kontaktör (tek hat)
 Contactor at least (AC-3)	Kontaktör en az (AC-3)
 Contactor coil KM (GB)	Kontaktör bobini KM (GB)
@@ -282,7 +281,6 @@ Contents	İçerik
 Continued on the next page	Sonraki sayfada devam ediyor
 Contour milling	Kontur frezeleme
 Contractor	Yüklenici
-Control	Kumanda
 Control cabinet	Kumanda panosu
 Control circuit {}	Kumanda devresi {}
 Control mode	Kontrol yöntemi
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Kumanda transformatörü T (GOST)
 Control transformer T (JIS)	Kumanda transformatörü T (JIS)
 Control transformer TC (GB)	Kumanda transformatörü TC (GB)
 Control valve	Kontrol vanası
-Control voltage	Kumanda gerilimi
 Control voltage type	Kumanda gerilimi tipi
 Conventional touch voltage limit UL (V)	Geleneksel dokunma gerilimi sınırı UL (V)
 Converted from file format {} to {}: {}	{} dosya formatından {} formatına dönüştürüldü: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Çiğ noktası (°C)
 Diagnostic coverage (DC)	Teşhis kapsamı (DC)
 Diagnostics	Teşhis
 Diagrams, warning notices and similar information present	Şemalar, uyarı notları ve benzeri bilgiler mevcut
-Diameter (mm)	Çap (mm)
 Different wire numbers in one connection: {}	Bir bağlantıda farklı tel numaraları: {}
 Digital input / output module	Dijital giriş / çıkış modülü
 Digital input module	Dijital giriş modülü
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Elektromanyetik kontaktör bobini MC (JI
 Electronic (LSI)	Elektronik (LSI)
 Element	Öğe
 Embedded document: attached to this page in the PDF export	Gömülü belge: PDF dışa aktarımında bu sayfaya eklenir
-Emergency stop	Acil durdurma
 Emergency stop NC	Acil durdurma NK
 Emergency stop NC, key reset	Acil durdurma NK, anahtarla açma
 Emergency stop NC, pull to reset	Acil durdurma NK, çekerek açma
@@ -591,7 +586,6 @@ Free air (mm)	Serbest hava (mm)
 Free run	Serbest döşeme
 FreeCAD panel layout (macro, .FCStd)	FreeCAD pano yerleşimi (makro, .FCStd)
 Freestanding on posts	Direkler üzerinde arazi tipi
-Frequency converter	Frekans konvertörü
 Frequency meter	Frekansmetre
 From end	Sondan
 From start	Baştan
@@ -926,7 +920,6 @@ Motor data	Motor verileri
 Motor operator of a circuit breaker	Devre kesicinin motor tahriki
 Motor protection	Motor koruma
 Motor protection (class 10)	Motor koruma (sınıf 10)
-Motor protection switch	Motor koruma şalteri
 Motor protection switch (single-line)	Motor koruma şalteri (tek hatlı)
 Motor protection switch 1-pole	Motor koruma şalteri 1 kutuplu
 Motor protection switch 2-pole	Motor koruma şalteri 2 kutuplu
@@ -1317,7 +1310,6 @@ Pulse counter	Darbe sayacı
 Pulse counter, electrical reset	Darbe sayacı, elektrikli sıfırlamalı
 Pulse counter, manual reset	Darbe sayacı, elle sıfırlamalı
 Pulse frequency	Darbe frekansı
-Pump	Pompa
 Pumps	Pompalar
 Punching	Zımbalama
 Punching machine	Zımbalama makinesi
@@ -1363,7 +1355,6 @@ Rated short-circuit breaking capacity	Anma kısa devre kesme kapasitesi
 Rated short-time withstand current	Anma kısa süreli dayanım akımı
 Rated speed	Anma devri
 Rated torque	Anma momenti
-Rated voltage	Anma gerilimi
 Rectangular punch	Dikdörtgen zımba
 Rectifier / inverter AC/DC, bidirectional	Doğrultucu / invertör AC/DC, çift yönlü
 Redline	Redline
@@ -1525,7 +1516,6 @@ Silencer	Susturucu
 Single, free-standing	Tekli, serbest duran
 Single, wall mounted	Tekli, duvara monte
 Single-line / overview	Tek hat / genel bakış
-Single-line diagram	Tek hat şeması
 Single-pole switching devices in the line conductors	Faz iletkenlerinde tek kutuplu anahtarlama cihazları
 Siren	Siren
 Site address	Kurulum yeri adresi
@@ -1557,7 +1547,6 @@ Speed	Hız
 Spiral	Döner
 Stainless steel	Paslanmaz çelik
 Stainless steel V4A	Paslanmaz çelik V4A
-Standard	Standart
 Star	Yıldız
 Star contactor	Yıldız kontaktörü
 Star time	Yıldız süresi
@@ -1573,7 +1562,6 @@ Station {}: bus system {} does not exist	İstasyon {}: {} bus sistemi mevcut de�
 Steam	Buhar
 Steel, hot-dip galvanised	Sıcak daldırma galvanizli çelik
 Stock	Stok
-Stop	Dur
 Stop category	Durdurma kategorisi
 Storage temperature range	Depolama sıcaklığı aralığı
 Straight	Düz

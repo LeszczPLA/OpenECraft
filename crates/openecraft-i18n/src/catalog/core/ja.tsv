@@ -260,7 +260,6 @@ Connections of the conductors	導体の接続
 Connector pin-outs and flat cables	コネクタのピン配置とフラットケーブル
 Connector pin-outs: mating faces and pin tables (SVG)	コネクタのピン配置: 嵌合面とピン表 (SVG)
 Contact material	接点材質
-Contactor	電磁接触器
 Contactor (single-line)	電磁接触器 (単線)
 Contactor at least (AC-3)	電磁接触器の最小定格 (AC-3)
 Contactor coil KM (GB)	電磁接触器コイル KM (GB)
@@ -273,7 +272,6 @@ Contents	内容
 Continued on the next page	次のページに続く
 Contour milling	輪郭フライス加工
 Contractor	請負業者
-Control	制御
 Control cabinet	制御盤
 Control circuit {}	制御回路 {}
 Control mode	制御方式
@@ -285,7 +283,6 @@ Control transformer T (GOST)	制御用変圧器 T (GOST)
 Control transformer T (JIS)	制御用変圧器 T (JIS)
 Control transformer TC (GB)	制御用変圧器 TC (GB)
 Control valve	調節弁
-Control voltage	制御電圧
 Control voltage type	制御電圧の種類
 Conventional touch voltage limit UL (V)	規約接触電圧限度 UL (V)
 Converted from file format {} to {}: {}	ファイル形式 {} から {} に変換しました: {}
@@ -389,7 +386,6 @@ Dew point (°C)	露点 (°C)
 Diagnostic coverage (DC)	診断範囲 (DC)
 Diagnostics	診断
 Diagrams, warning notices and similar information present	図面、警告表示などの情報あり
-Diameter (mm)	直径 (mm)
 Different wire numbers in one connection: {}	1 つの接続内で電線番号が異なります: {}
 Digital input / output module	デジタル入出力モジュール
 Digital input module	デジタル入力モジュール
@@ -467,7 +463,6 @@ Electromagnetic contactor coil MC (JIS)	電磁接触器コイル MC (JIS)
 Electronic (LSI)	電子式 (LSI)
 Element	要素
 Embedded document: attached to this page in the PDF export	埋め込みドキュメント: PDF エクスポートでこのページに添付されます
-Emergency stop	非常停止
 Emergency stop NC	非常停止 b接点
 Emergency stop NC, key reset	非常停止 b接点 (キーリセット)
 Emergency stop NC, pull to reset	非常停止 b接点 (引きリセット)
@@ -578,7 +573,6 @@ Free	自由
 Free air (mm)	空中 (mm)
 Free run	フリー敷設
 Freestanding on posts	杭の上の野立て
-Frequency converter	インバーター
 Frequency meter	周波数計
 From end	終点から
 From start	始点から
@@ -907,7 +901,6 @@ Motor cable {} of frequency converter {} must be shielded	インバーター {1}
 Motor data	モーターデータ
 Motor protection	モーター保護
 Motor protection (class 10)	モーター保護 (クラス 10)
-Motor protection switch	モーター保護スイッチ
 Motor protection switch (single-line)	モーター保護スイッチ (単線)
 Motor protection switch 1-pole	モーター保護スイッチ 1 極
 Motor protection switch 2-pole	モーター保護スイッチ 2 極
@@ -1289,7 +1282,6 @@ Pulse counter	パルスカウンター
 Pulse counter, electrical reset	パルスカウンター (電気リセット)
 Pulse counter, manual reset	パルスカウンター (手動リセット)
 Pulse frequency	パルス周波数
-Pump	ポンプ
 Pumps	ポンプ
 Punching	パンチング
 Punching machine	パンチングマシン
@@ -1335,7 +1327,6 @@ Rated short-circuit breaking capacity	定格短絡遮断容量
 Rated short-time withstand current	定格短時間耐電流
 Rated speed	定格回転速度
 Rated torque	定格トルク
-Rated voltage	定格電圧
 Rectangular punch	角パンチ
 Rectifier / inverter AC/DC, bidirectional	整流器 / インバーター AC/DC (双方向)
 Redline	レッドライン
@@ -1496,7 +1487,6 @@ Silencer	サイレンサー
 Single, free-standing	単独、自立型
 Single, wall mounted	単独、壁掛け型
 Single-line / overview	単線 / 概要
-Single-line diagram	単線結線図
 Single-pole switching devices in the line conductors	相導体の単極開閉器
 Siren	サイレン
 Site address	設置場所の住所
@@ -1528,7 +1518,6 @@ Speed	速度
 Spiral	らせん
 Stainless steel	ステンレス鋼
 Stainless steel V4A	ステンレス鋼 V4A
-Standard	規格
 Star	スター
 Star contactor	スター電磁接触器
 Star time	スター時間
@@ -1544,7 +1533,6 @@ Station {}: bus system {} does not exist	ステーション {}: バスシステ�
 Steam	蒸気
 Steel, hot-dip galvanised	溶融亜鉛めっき鋼
 Stock	在庫
-Stop	停止
 Stop category	停止カテゴリ
 Storage temperature range	保管温度範囲
 Straight	直進

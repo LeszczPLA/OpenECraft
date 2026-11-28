@@ -24,6 +24,12 @@ impl Plugin for Management {
 
 pub static COMMANDS: &[Spec] = &[
     Spec {
+        name: "share_link",
+        help: tr_const!("A share link of the project: an address of the web editor that holds the whole project, compressed; whoever opens it sees the project in the browser, without a server"),
+        params: &[optional("editor", Kind::Str, tr_const!("Address of the web editor (default: the public one, https://editor.openecraft.org/)"))],
+        run: share_link,
+    },
+    Spec {
         name: "check_project_data",
         help: tr_const!("Verifies the project data (ids, references, options, subprojects) and runs the checks; optionally repairs what can be repaired"),
         params: &[optional("repair", Kind::Bool, tr_const!("Repair the repairable findings"))],
@@ -99,6 +105,12 @@ fn severity(s: Severity) -> &'static str {
         Severity::Warning => "warning",
         Severity::Info => "info",
     }
+}
+
+fn share_link(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let editor = a.str("editor").filter(|e| !e.trim().is_empty()).unwrap_or(openecraft_core::share::PUBLIC_EDITOR);
+    let link = openecraft_core::share::link(editor.trim(), prj);
+    Ok(json!({ "link": link, "characters": link.len(), "long": link.len() > openecraft_core::share::LONG }))
 }
 
 fn check_project_data(prj: &mut Project, a: &Args) -> Result<Value, String> {

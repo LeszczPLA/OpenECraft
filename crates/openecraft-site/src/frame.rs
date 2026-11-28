@@ -168,9 +168,10 @@ pub const BAR: [(&str, &str); 7] = [
 
 /// The sections of the site every footer links: folder and text. The texts are
 /// translated where the footer is written; the languages of each are [`Langs::of`].
-pub const SECTIONS: [(&str, &str); 9] = [
+pub const SECTIONS: [(&str, &str); 10] = [
     ("symbols/", "Symbols"),
     ("examples/", "Examples"),
+    ("circuits/", "Circuits"),
     ("tools/", "Tools"),
     ("how-to/", "How-to"),
     ("reference/", "Reference"),
@@ -201,6 +202,7 @@ pub fn section_text(text: &str) -> &'static str {
     match text {
         "Symbols" => tr("Symbols"),
         "Examples" => tr("Examples"),
+        "Circuits" => tr("Circuits"),
         "Tools" => tr("Tools"),
         "How-to" => tr("How-to"),
         "Reference" => tr("Reference"),

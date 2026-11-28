@@ -98,6 +98,9 @@ Connection points	Точки подключения
 Connections	Соединения
 Connector	Разъём
 Contact voltage UB (V)	Напряжение прикосновения UB (В)
+Contactor	Контактор
+Control	Управление
+Control voltage	Напряжение управления
 Controller	Контроллер
 Cooling	Охлаждение
 Copper	Медь
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Обозначение ус
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Устройство, к которому идёт заземляющий проводник конструкции (шина заземления или уравнивания потенциалов); пусто: нет
 Device {}	Устройство {}
 Devices	Устройства
+Diameter (mm)	Диаметр (мм)
 Dimensions	Размеры
 Direction	Направление
 Discard	Отменить
@@ -162,6 +166,7 @@ Editor	Редактор
 Electrical separation	Электрическое разделение
 Electro-fluid cross reference	Перекрёстные ссылки электрика – гидропневматика
 Email	Эл. почта
+Emergency stop	Аварийный останов
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Пусто: значение по умолчанию. Задайте другие значения там, где издание стандарта, по которому проверяется установка, отличается.
 Enclosure	Корпус
 Enclosures	Корпуса
@@ -196,6 +201,7 @@ Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
 Format	Формат
+Frequency converter	Преобразователь частоты
 From	От
 Function	Функция
 Function (=)	Функциональное назначение (=)
@@ -310,6 +316,7 @@ Module	Модуль
 Modules	Модули
 Modules in series	Модули последовательно
 Modules side by side in a row	Модули рядом в ряду
+Motor protection switch	Автомат защиты двигателя
 Mounted	Смонтировано
 Mounting	Монтаж
 Mounting data	Монтажные данные
@@ -480,6 +487,7 @@ Protection	Защита
 Protective conductor (Ω)	Защитный проводник (Ом)
 Protective device	Защитное устройство
 Protective measure	Мера защиты
+Pump	Насос
 Quantity	Количество
 Quantity (default 1)	Количество (по умолчанию 1)
 Quantity unit	Единица количества
@@ -492,6 +500,7 @@ Rail	Рейка
 Range	Диапазон
 Rated current	Номинальный ток
 Rated power	Номинальная мощность
+Rated voltage	Номинальное напряжение
 Rear wall	Задняя стенка
 Reason for the test	Причина испытания
 Rectangle	Прямоугольник
@@ -580,6 +589,7 @@ Signed in as {} ({})	Вход выполнен как {} ({})
 Signed out	Выход выполнен
 Signing in…	Вход…
 Single-line / multi-line	Однолинейная / многолинейная
+Single-line diagram	Однолинейная схема
 Site	Участок
 Site plan	Генплан
 Size	Размер
@@ -587,11 +597,13 @@ Socket side	Сторона гнёзд
 Solenoid not linked	Катушка не связана
 Sort by	Сортировать по
 Source	Источник
+Standard	Стандарт
 Start	Начало
 Start page	Начальная страница
 Started	Начато
 State	Состояние
 Status	Состояние
+Stop	Стоп
 String	Цепочка
 Strip	Зачистка
 Structure	Структура
@@ -609,6 +621,7 @@ Symbols	Символы
 System	Система
 T-junction	Т-образный узел
 Tables	Таблицы
+Tag	Обозначение
 Technical data	Технические данные
 Terminal	Клемма
 Terminal diagram	Схема клемм

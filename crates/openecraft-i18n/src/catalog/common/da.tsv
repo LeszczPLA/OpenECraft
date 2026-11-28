@@ -98,6 +98,9 @@ Connection points	Tilslutningspunkter
 Connections	Forbindelser
 Connector	Stikforbinder
 Contact voltage UB (V)	Berøringsspænding UB (V)
+Contactor	Kontaktor
+Control	Styring
+Control voltage	Styrespænding
 Controller	Controller
 Cooling	Køling
 Copper	Kobber
@@ -139,6 +142,7 @@ Device tag of the board (default: the next free one)	Printkortets enhedsmærknin
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	Apparat, som stativets jordleder går til (jord- eller potentialudligningsskinne); tom: ingen
 Device {}	Enhed {}
 Devices	Enheder
+Diameter (mm)	Diameter (mm)
 Dimensions	Dimensioner
 Direction	Retning
 Discard	Kassér
@@ -162,6 +166,7 @@ Editor	Redaktør
 Electrical separation	Elektrisk adskillelse
 Electro-fluid cross reference	Elektro-fluid-krydsreference
 Email	E-mail
+Emergency stop	Nødstop
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	Tom: standardværdien. Angiv andre værdier, hvor udgaven af standarden, som installationen kontrolleres efter, afviger.
 Enclosure	Kapsling
 Enclosures	Kapslinger
@@ -196,6 +201,7 @@ Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
 Format	Format
+Frequency converter	Frekvensomformer
 From	Fra
 Function	Funktion
 Function (=)	Funktion (=)
@@ -310,6 +316,7 @@ Module	Modul
 Modules	Moduler
 Modules in series	Moduler i serie
 Modules side by side in a row	Moduler side om side i en række
+Motor protection switch	Motorværn
 Mounted	Monteret
 Mounting	Montering
 Mounting data	Monteringsdata
@@ -480,6 +487,7 @@ Protection	Beskyttelse
 Protective conductor (Ω)	Beskyttelsesleder (Ω)
 Protective device	Beskyttelsesenhed
 Protective measure	Beskyttelsesforanstaltning
+Pump	Pumpe
 Quantity	Mængde
 Quantity (default 1)	Antal (standard 1)
 Quantity unit	Mængdeenhed
@@ -492,6 +500,7 @@ Rail	Skinne
 Range	Område
 Rated current	Mærkestrøm
 Rated power	Mærkeeffekt
+Rated voltage	Mærkespænding
 Rear wall	Bagvæg
 Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
@@ -580,6 +589,7 @@ Signed in as {} ({})	Logget på som {} ({})
 Signed out	Logget af
 Signing in…	Logger på…
 Single-line / multi-line	Enstreget / flerstreget
+Single-line diagram	Enstregsdiagram
 Site	Grund
 Site plan	Situationsplan
 Size	Størrelse
@@ -587,11 +597,13 @@ Socket side	Bøsningsside
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
 Source	Kilde
+Standard	Standard
 Start	Start
 Start page	Startside
 Started	Startet
 State	Tilstand
 Status	Status
+Stop	Stop
 String	Streng
 Strip	Afisolering
 Structure	Struktur
@@ -609,6 +621,7 @@ Symbols	Symboler
 System	System
 T-junction	T-stykke
 Tables	Tabeller
+Tag	Betegnelse
 Technical data	Tekniske data
 Terminal	Klemme
 Terminal diagram	Klemdiagram

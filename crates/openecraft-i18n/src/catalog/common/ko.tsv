@@ -96,6 +96,9 @@ Connection points	연결 지점
 Connections	연결
 Connector	커넥터
 Contact voltage UB (V)	접촉 전압 UB (V)
+Contactor	접촉기
+Control	제어
+Control voltage	제어 전압
 Controller	컨트롤러
 Cooling	냉각
 Copper	구리
@@ -136,6 +139,7 @@ Device tag	장치 태그
 Device the earthing conductor of the mounting runs to (earthing or equipotential bonding busbar); empty: none	가대의 접지 도체가 연결되는 장치 (접지 또는 등전위 본딩 부스바); 비어 있음: 없음
 Device {}	장치 {}
 Devices	장치
+Diameter (mm)	직경(mm)
 Dimensions	치수
 Direction	방향
 Discard	폐기
@@ -159,6 +163,7 @@ Editor	편집자
 Electrical separation	전기적 분리
 Electro-fluid cross reference	전기-유체 상호 참조
 Email	이메일
+Emergency stop	비상 정지
 Empty: the default. Set other values where the edition of the standard the installation is verified against differs.	비어 있음: 기본값. 설비를 검증하는 규격의 판이 다르면 다른 값을 설정하세요.
 Enclosure	외함
 Enclosures	외함
@@ -193,6 +198,7 @@ Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Format	형식
+Frequency converter	주파수 변환기
 From	시작
 Function	기능
 Function (=)	기능 (=)
@@ -307,6 +313,7 @@ Module	모듈
 Modules	모듈
 Modules in series	직렬 모듈
 Modules side by side in a row	한 열에 나란히 놓인 모듈
+Motor protection switch	모터 보호 스위치
 Mounted	장착됨
 Mounting	장착
 Mounting data	장착 데이터
@@ -477,6 +484,7 @@ Protection	보호
 Protective conductor (Ω)	보호 도체 (Ω)
 Protective device	보호 장치
 Protective measure	보호 조치
+Pump	펌프
 Quantity	수량
 Quantity (default 1)	수량(기본값 1)
 Quantity unit	수량 단위
@@ -489,6 +497,7 @@ Rail	레일
 Range	범위
 Rated current	정격 전류
 Rated power	정격 전력
+Rated voltage	정격 전압
 Rear wall	후면벽
 Reason for the test	시험 사유
 Rectangle	사각형
@@ -576,6 +585,7 @@ Signed in as {} ({})	{}({})(으)로 로그인됨
 Signed out	로그아웃됨
 Signing in…	로그인 중…
 Single-line / multi-line	단선 / 복선
+Single-line diagram	단선도
 Site	부지
 Site plan	부지 계획
 Size	크기
@@ -583,11 +593,13 @@ Socket side	소켓 측
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Standard	표준
 Start	시작
 Start page	시작 페이지
 Started	시작됨
 State	상태
 Status	상태
+Stop	정지
 String	스트링
 Strip	피복 제거
 Structure	구조
@@ -605,6 +617,7 @@ Symbols	심볼
 System	시스템
 T-junction	T분기점
 Tables	테이블
+Tag	태그
 Technical data	기술 데이터
 Terminal	단자
 Terminal diagram	단자 다이어그램

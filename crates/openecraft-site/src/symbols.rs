@@ -2,7 +2,8 @@
 //! symbol with its drawing (the symbol itself, drawn by the SVG export), its name in
 //! the language of the page, its key, identifying letter and connection points, an
 //! overview that lists the categories, and a page for every symbol with its drawing
-//! to download as SVG and DXF ([`symbol_page`], in the required languages).
+//! to download as SVG, DXF and as a KiCad symbol ([`symbol_page`], in the required
+//! languages). The overview offers the whole library for KiCad ([`KICAD_LIBRARY`]).
 
 use crate::frame::{attribute, escape, files, hero, shortened, File, Kind, Langs, Page, Place, DESCRIPTION};
 use openecraft_core::geom::p;
@@ -17,6 +18,9 @@ use std::sync::OnceLock;
 
 /// The folder of the pages below the site.
 pub const FOLDER: &str = "symbols";
+
+/// The whole library as a KiCad symbol library, below [`FOLDER`].
+pub const KICAD_LIBRARY: &str = "kicad/OpenECraft.kicad_sym";
 
 /// White around a symbol in its drawing, in mm.
 const MARGIN: f32 = 4.0;
@@ -126,6 +130,16 @@ pub fn dxf(def: &SymbolDef) -> String {
     drawing_dxf((max.y - min.y).max(1.0) + 2.0 * MARGIN, |d| draw_symbol(d, def, &symbol, Ink::Line))
 }
 
+/// The file of the symbol as a KiCad symbol library below [`FOLDER`].
+pub fn kicad_file(def: &SymbolDef) -> String {
+    drawing_file(def).replace(".svg", ".kicad_sym")
+}
+
+/// The symbol alone as a KiCad symbol library, as the export of the editor writes it.
+pub fn kicad(def: &SymbolDef) -> String {
+    openecraft_core::kicad::sym::export(&[def])
+}
+
 fn card(def: &SymbolDef, place: Place) -> String {
     let name = tr(def.name);
     let mut facts = format!("<dt>{}</dt><dd><code>{}</code></dd>", escape(tr("Key")), escape(def.key));
@@ -192,10 +206,10 @@ pub fn symbol_page(def: &SymbolDef, lang: Lang) -> Page {
         _ if same.iter().filter(|other| other.category == def.category).count() == 1 => format!("{name} ({category})"),
         _ => format!("{name} ({})", def.key),
     };
-    let (svg, dxf) = (place.file(&format!("{FOLDER}/{}", drawing_file(def))), place.file(&format!("{FOLDER}/{}", dxf_file(def))));
-    let lead = tr_fmt!("The symbol {} of the category {} from the symbol library of OpenECraft: its drawing, free to download as SVG and DXF, and its data.", name, category);
+    let (svg, dxf, kicad) = (place.file(&format!("{FOLDER}/{}", drawing_file(def))), place.file(&format!("{FOLDER}/{}", dxf_file(def))), place.file(&format!("{FOLDER}/{}", kicad_file(def))));
+    let lead = tr_fmt!("The symbol {} of the category {} from the symbol library of OpenECraft: its drawing, free to download as SVG, DXF and for KiCad, and its data.", name, category);
     let mut main = format!(
-        "<section class=\"hero page-hero\">\n    <div class=\"hero-text\">\n        <p class=\"eyebrow\"><a href=\"{}\">{}</a> › <a href=\"{}\">{}</a></p>\n        <h1>{}</h1>\n        <p class=\"lead\">{}</p>\n        <div class=\"actions\"><a class=\"button primary\" href=\"{svg}\" download>{}</a><a class=\"button\" href=\"{dxf}\" download>{}</a><a class=\"button ghost\" href=\"{}\">{}</a></div>\n    </div>\n</section>\n",
+        "<section class=\"hero page-hero\">\n    <div class=\"hero-text\">\n        <p class=\"eyebrow\"><a href=\"{}\">{}</a> › <a href=\"{}\">{}</a></p>\n        <h1>{}</h1>\n        <p class=\"lead\">{}</p>\n        <div class=\"actions\"><a class=\"button primary\" href=\"{svg}\" download>{}</a><a class=\"button\" href=\"{dxf}\" download>{}</a><a class=\"button\" href=\"{kicad}\" download>{}</a><a class=\"button ghost\" href=\"{}\">{}</a></div>\n    </div>\n</section>\n",
         place.to(&format!("{FOLDER}/")),
         escape(tr("Symbol library")),
         place.to(&format!("{FOLDER}/{}/", slug(def.category))),
@@ -204,6 +218,7 @@ pub fn symbol_page(def: &SymbolDef, lang: Lang) -> Page {
         escape(&lead),
         escape(tr("Download as SVG")),
         escape(tr("Download as DXF")),
+        escape(tr("Download for KiCad")),
         place.to("#studio"),
         escape(tr("Try the live demo")),
     );
@@ -235,8 +250,8 @@ pub fn symbol_page(def: &SymbolDef, lang: Lang) -> Page {
         main.push_str("    </p>\n</section>\n");
     }
     Page {
-        title: crate::frame::title(tr_fmt!("{} – electrical symbol, SVG and DXF | OpenECraft", label), &label),
-        description: shortened(&tr_fmt!("{}: electrical symbol of the category {} with its drawing, identifying letter and connection points. Free to download as SVG and DXF.", name, category), DESCRIPTION.end - 1),
+        title: crate::frame::title(tr_fmt!("{} – electrical symbol, SVG, DXF and KiCad | OpenECraft", label), &label),
+        description: shortened(&tr_fmt!("{}: electrical symbol of the category {} with its drawing, identifying letter and connection points. Free to download as SVG, DXF and for KiCad.", name, category), DESCRIPTION.end - 1),
         folder,
         main,
         kind: Kind::Plain,
@@ -272,7 +287,15 @@ pub fn overview(lang: Lang) -> Page {
         count
     );
     let mut main = hero(tr("Symbol library"), tr("Electrical symbols for schematics"), &lead, &actions(place));
-    main.push('\n');
+    main.push_str(&format!(
+        "\n<section class=\"band\">\n    <h2>{}</h2>\n    <p class=\"text\">{}</p>\n    <div class=\"actions\"><a class=\"button primary\" href=\"{}\" download>{}</a><a class=\"button ghost\" href=\"{}\">{}</a></div>\n</section>\n\n",
+        escape(tr("The library for KiCad")),
+        escape(&tr_fmt!("All {} symbols as one KiCad symbol library, their connection points on the 100 mil grid of KiCad: add it in Preferences › Manage Symbol Libraries. Every symbol page has its symbol alone as well.", count)),
+        place.file(&format!("{FOLDER}/{KICAD_LIBRARY}")),
+        escape(tr("Download the KiCad library")),
+        place.to("compare/kicad-alternative/"),
+        escape(tr("OpenECraft beside KiCad")),
+    ));
     main.push_str(&others(None, place));
     Page {
         folder: FOLDER.to_string(),
@@ -288,11 +311,13 @@ pub fn overview(lang: Lang) -> Page {
 /// the page of every symbol.
 pub fn site() -> Vec<File> {
     let mut out = files(Langs::All, overview);
+    out.push(File::text(format!("{FOLDER}/{KICAD_LIBRARY}"), openecraft_core::kicad::sym::export(&library().iter().collect::<Vec<_>>())));
     for category in categories() {
         out.extend(files(Langs::All, |lang| category_page(category, lang)));
         for def in of(category) {
             out.push(File::text(format!("{FOLDER}/{}", drawing_file(def)), drawing(def)));
             out.push(File::text(format!("{FOLDER}/{}", dxf_file(def)), dxf(def)));
+            out.push(File::text(format!("{FOLDER}/{}", kicad_file(def)), kicad(def)));
             out.extend(files(Langs::Required, |lang| symbol_page(def, lang)));
         }
     }

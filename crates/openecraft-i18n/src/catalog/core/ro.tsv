@@ -269,7 +269,6 @@ Connections of the conductors	Conexiunile conductoarelor
 Connector pin-outs and flat cables	Configurația pinilor conectorilor și cabluri plate
 Connector pin-outs: mating faces and pin tables (SVG)	Configurația pinilor conectorilor: fețe de cuplare și tabele de pini (SVG)
 Contact material	Material de contact
-Contactor	Contactor
 Contactor (single-line)	Contactor (monofilar)
 Contactor at least (AC-3)	Contactor minim (AC-3)
 Contactor coil KM (GB)	Bobină de contactor KM (GB)
@@ -282,7 +281,6 @@ Contents	Conținut
 Continued on the next page	Continuare pe pagina următoare
 Contour milling	Frezare de contur
 Contractor	Contractant
-Control	Comandă
 Control cabinet	Tablou de comandă
 Control circuit {}	Circuit de comandă {}
 Control mode	Mod de reglare
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Transformator de comandă T (GOST)
 Control transformer T (JIS)	Transformator de comandă T (JIS)
 Control transformer TC (GB)	Transformator de comandă TC (GB)
 Control valve	Robinet de reglare
-Control voltage	Tensiune de comandă
 Control voltage type	Tipul tensiunii de comandă
 Conventional touch voltage limit UL (V)	Tensiune de atingere limită convențională UL (V)
 Converted from file format {} to {}: {}	Convertit din formatul de fișier {} în {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Punct de rouă (°C)
 Diagnostic coverage (DC)	Acoperire de diagnosticare (DC)
 Diagnostics	Diagnosticare
 Diagrams, warning notices and similar information present	Scheme, avertizări și informații similare prezente
-Diameter (mm)	Diametru (mm)
 Different wire numbers in one connection: {}	Numere de conductor diferite într-o conexiune: {}
 Digital input / output module	Modul de intrări / ieșiri digitale
 Digital input module	Modul de intrări digitale
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Bobină de contactor electromagnetic MC 
 Electronic (LSI)	Electronic (LSI)
 Element	Element
 Embedded document: attached to this page in the PDF export	Document încorporat: atașat acestei pagini în exportul PDF
-Emergency stop	Oprire de urgență
 Emergency stop NC	Oprire de urgență NÎ
 Emergency stop NC, key reset	Oprire de urgență NÎ, deblocare cu cheie
 Emergency stop NC, pull to reset	Oprire de urgență NÎ, deblocare prin tragere
@@ -591,7 +586,6 @@ Free air (mm)	Pozare liberă (mm)
 Free run	Pozare liberă
 FreeCAD panel layout (macro, .FCStd)	Amplasare în tablou pentru FreeCAD (macro, .FCStd)
 Freestanding on posts	La sol pe stâlpi
-Frequency converter	Convertizor de frecvență
 Frequency meter	Frecvențmetru
 From end	De la sfârșit
 From start	De la început
@@ -926,7 +920,6 @@ Motor data	Date motor
 Motor operator of a circuit breaker	Acționare cu motor a unui întreruptor automat
 Motor protection	Protecția motorului
 Motor protection (class 10)	Protecția motorului (clasa 10)
-Motor protection switch	Întrerupător de protecție a motorului
 Motor protection switch (single-line)	Întrerupător de protecție a motorului (monofilar)
 Motor protection switch 1-pole	Întrerupător de protecție a motorului monopolar
 Motor protection switch 2-pole	Întrerupător de protecție a motorului bipolar
@@ -1317,7 +1310,6 @@ Pulse counter	Contor de impulsuri
 Pulse counter, electrical reset	Contor de impulsuri, resetare electrică
 Pulse counter, manual reset	Contor de impulsuri, resetare manuală
 Pulse frequency	Frecvența impulsurilor
-Pump	Pompă
 Pumps	Pompe
 Punching	Poansonare
 Punching machine	Mașină de poansonat
@@ -1363,7 +1355,6 @@ Rated short-circuit breaking capacity	Capacitate nominală de rupere la scurtcir
 Rated short-time withstand current	Curent nominal de scurtă durată admisibil
 Rated speed	Turație nominală
 Rated torque	Cuplu nominal
-Rated voltage	Tensiune nominală
 Rectangular punch	Poanson dreptunghiular
 Rectifier / inverter AC/DC, bidirectional	Redresor / invertor c.a./c.c., bidirecțional
 Redline	Redline
@@ -1525,7 +1516,6 @@ Silencer	Amortizor de zgomot
 Single, free-standing	Individual, independent
 Single, wall mounted	Individual, montat pe perete
 Single-line / overview	Monofilar / prezentare generală
-Single-line diagram	Schemă monofilară
 Single-pole switching devices in the line conductors	Aparate de comutație unipolare în conductoarele de fază
 Siren	Sirenă
 Site address	Adresa amplasamentului
@@ -1557,7 +1547,6 @@ Speed	Turație
 Spiral	În spirală
 Stainless steel	Oțel inoxidabil
 Stainless steel V4A	Oțel inoxidabil V4A
-Standard	Standard
 Star	Stea
 Star contactor	Contactor de stea
 Star time	Durata în stea
@@ -1573,7 +1562,6 @@ Station {}: bus system {} does not exist	Stația {}: sistemul de magistrală {} 
 Steam	Abur
 Steel, hot-dip galvanised	Oțel zincat la cald
 Stock	Stoc
-Stop	Oprire
 Stop category	Categorie de oprire
 Storage temperature range	Domeniu de temperatură de depozitare
 Straight	Dreaptă

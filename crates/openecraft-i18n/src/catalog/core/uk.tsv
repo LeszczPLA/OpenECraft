@@ -269,7 +269,6 @@ Connections of the conductors	З'єднання провідників
 Connector pin-outs and flat cables	Розпіновки роз'ємів і плоскі кабелі
 Connector pin-outs: mating faces and pin tables (SVG)	Розпіновки роз'ємів: боки з'єднання і таблиці контактів (SVG)
 Contact material	Матеріал контактів
-Contactor	Контактор
 Contactor (single-line)	Контактор (однолінійне зображення)
 Contactor at least (AC-3)	Контактор щонайменше (AC-3)
 Contactor coil KM (GB)	Котушка контактора KM (GB)
@@ -282,7 +281,6 @@ Contents	Вміст
 Continued on the next page	Продовження на наступній сторінці
 Contour milling	Контурне фрезерування
 Contractor	Підрядник
-Control	Керування
 Control cabinet	Шафа керування
 Control circuit {}	Коло керування {}
 Control mode	Спосіб керування
@@ -294,7 +292,6 @@ Control transformer T (GOST)	Трансформатор кіл керуванн�
 Control transformer T (JIS)	Трансформатор кіл керування T (JIS)
 Control transformer TC (GB)	Трансформатор кіл керування TC (GB)
 Control valve	Регулювальний клапан
-Control voltage	Напруга керування
 Control voltage type	Рід струму керування
 Conventional touch voltage limit UL (V)	Умовна гранична напруга дотику UL (В)
 Converted from file format {} to {}: {}	Перетворено з формату файлу {} на {}: {}
@@ -398,7 +395,6 @@ Dew point (°C)	Точка роси (°C)
 Diagnostic coverage (DC)	Діагностичне покриття (DC)
 Diagnostics	Діагностика
 Diagrams, warning notices and similar information present	Схеми, попереджувальні написи та подібна інформація наявні
-Diameter (mm)	Діаметр (мм)
 Different wire numbers in one connection: {}	Різні номери проводів в одному з’єднанні: {}
 Digital input / output module	Модуль дискретних входів / виходів
 Digital input module	Модуль дискретних входів
@@ -476,7 +472,6 @@ Electromagnetic contactor coil MC (JIS)	Котушка електромагні�
 Electronic (LSI)	Електронний (LSI)
 Element	Елемент
 Embedded document: attached to this page in the PDF export	Вбудований документ: під час експорту PDF долучається до цієї сторінки
-Emergency stop	Аварійна зупинка
 Emergency stop NC	Аварійна зупинка, розмикальний контакт
 Emergency stop NC, key reset	Аварійна зупинка, розмикальний контакт, розблокування ключем
 Emergency stop NC, pull to reset	Аварійна зупинка, розмикальний контакт, розблокування витягуванням
@@ -591,7 +586,6 @@ Free air (mm)	Вільне прокладання (мм)
 Free run	Вільне прокладання
 FreeCAD panel layout (macro, .FCStd)	Компонування шафи для FreeCAD (макрос, .FCStd)
 Freestanding on posts	Наземне на стійках
-Frequency converter	Перетворювач частоти
 Frequency meter	Частотомір
 From end	Від кінця
 From start	Від початку
@@ -926,7 +920,6 @@ Motor data	Дані двигуна
 Motor operator of a circuit breaker	Моторний привід автоматичного вимикача
 Motor protection	Захист двигуна
 Motor protection (class 10)	Захист двигуна (клас 10)
-Motor protection switch	Автоматичний вимикач захисту двигуна
 Motor protection switch (single-line)	Автоматичний вимикач захисту двигуна (однолінійне зображення)
 Motor protection switch 1-pole	Автоматичний вимикач захисту двигуна, 1-полюсний
 Motor protection switch 2-pole	Автоматичний вимикач захисту двигуна, 2-полюсний
@@ -1317,7 +1310,6 @@ Pulse counter	Лічильник імпульсів
 Pulse counter, electrical reset	Лічильник імпульсів, електричне скидання
 Pulse counter, manual reset	Лічильник імпульсів, ручне скидання
 Pulse frequency	Частота імпульсів
-Pump	Насос
 Pumps	Насоси
 Punching	Пробивання
 Punching machine	Координатно-пробивний прес
@@ -1363,7 +1355,6 @@ Rated short-circuit breaking capacity	Номінальна комутаційн�
 Rated short-time withstand current	Номінальний короткочасно витримуваний струм
 Rated speed	Номінальна частота обертання
 Rated torque	Номінальний момент
-Rated voltage	Номінальна напруга
 Rectangular punch	Прямокутний пуансон
 Rectifier / inverter AC/DC, bidirectional	Випрямляч / інвертор AC/DC, двонаправлений
 Redline	Червона розмітка
@@ -1525,7 +1516,6 @@ Silencer	Глушник
 Single, free-standing	Окрема, окремостояча
 Single, wall mounted	Окрема, настінна
 Single-line / overview	Однолінійна / огляд
-Single-line diagram	Однолінійна схема
 Single-pole switching devices in the line conductors	Однополюсні комутаційні апарати у фазних провідниках
 Siren	Сирена
 Site address	Адреса місця встановлення
@@ -1557,7 +1547,6 @@ Speed	Швидкість обертання
 Spiral	Гвинтові
 Stainless steel	Нержавна сталь
 Stainless steel V4A	Нержавна сталь V4A
-Standard	Стандарт
 Star	Зірка
 Star contactor	Контактор зірки
 Star time	Час роботи в зірці
@@ -1573,7 +1562,6 @@ Station {}: bus system {} does not exist	Станція {}: шинна сист�
 Steam	Пара
 Steel, hot-dip galvanised	Сталь гарячеоцинкована
 Stock	Запас
-Stop	Стоп
 Stop category	Категорія зупинки
 Storage temperature range	Діапазон температури зберігання
 Straight	Прямі
