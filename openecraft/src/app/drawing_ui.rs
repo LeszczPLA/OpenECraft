@@ -776,12 +776,20 @@ impl App {
     /// Side of the name and cross reference of interruption points (`syms`: their
     /// indices on the page), and a reset of the texts placed by hand.
     pub(super) fn interruption_texts(&mut self, ui: &mut egui::Ui, pi: usize, syms: &[usize]) {
+        // Only the texts of a vertical point can be turned along its conductor.
+        let vertical = syms.iter().all(|&i| {
+            let s = &self.session.prj.pages[pi].symbols[i];
+            self.session.prj.symbol(&s.sym).is_some_and(|d| render::is_vertical_point(&d, s))
+        });
         let page = &mut self.session.prj.pages[pi];
         let first = page.symbols[syms[0]].text_side;
         let same = syms.iter().all(|&i| page.symbols[i].text_side == first);
         let by_hand = syms.iter().any(|&i| page.symbols[i].label_place.is_some() || page.symbols[i].xref_place.is_some());
         let placed = syms.iter().any(|&i| page.symbols[i].texts_placed());
         let mut chosen = None;
+        let mut reset = false;
+        let mut turned = syms.iter().all(|&i| page.symbols[i].text_along);
+        let mut turn = false;
         ui.separator();
         ui.horizontal(|ui| {
             ui.label(tr("Name and cross reference"));
@@ -794,8 +802,13 @@ impl App {
             });
             if placed && icons::button(ui, Icon::Undo, tr("Reset to automatic placement")).clicked() {
                 chosen = Some(TextSide::Auto);
+                reset = true;
             }
         });
+        let can_turn = vertical || turned;
+        if ui.add_enabled(can_turn, egui::Checkbox::new(&mut turned, tr("Turn along a vertical conductor"))).changed() {
+            turn = true;
+        }
         if by_hand {
             ui.weak(tr("Placed by hand; choosing a side places them anew."));
         } else if syms.len() == 1 {
@@ -804,6 +817,14 @@ impl App {
         if let Some(side) = chosen {
             for &i in syms {
                 page.symbols[i].set_text_side(side);
+                if reset {
+                    page.symbols[i].text_along = false;
+                }
+            }
+        }
+        if turn {
+            for &i in syms {
+                page.symbols[i].set_text_along(turned);
             }
         }
     }
