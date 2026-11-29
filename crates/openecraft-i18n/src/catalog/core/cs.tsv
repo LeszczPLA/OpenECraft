@@ -2056,6 +2056,8 @@ yellow	žlutá
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují
 {} objects of a kind that is not known	Objekty neznámého druhu: {}
 {} of {} passed	{} z {} vyhovuje
+{} of {} sheets do not fit the drawing area of their page	Listy, které se nevejdou do kreslicí plochy své stránky: {} z {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Listy, které se nevejdou do kreslicí plochy své stránky: {} z {}; přesahují ji nejvýše o {} %
 {} option assignments of deleted objects removed	Odebráno {} přiřazení voleb odstraněných objektů
 {} placed properties converted to property keys	{} umístěných vlastností převedeno na klíče vlastností
 {} planned devices are not in the schematic yet	{} plánovaných přístrojů ještě není ve schématu

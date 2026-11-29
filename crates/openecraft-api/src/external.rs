@@ -99,6 +99,9 @@ struct ImporterDesc {
     extensions: Vec<String>,
     #[serde(default)]
     params: Vec<Param>,
+    /// The plugin answers the request `import_notes`.
+    #[serde(default)]
+    notes: bool,
 }
 
 pub struct External {
@@ -349,6 +352,19 @@ impl Plugin for External {
                 let project = Project::from_json(&a.project.to_string()).map_err(|e| tr_fmt!("Invalid answer of the plugin: {}", e))?;
                 Ok(Imported { project, left_out: a.left_out })
             });
+            if i.notes {
+                let (t, name) = (self.transport.clone(), i.name.clone());
+                reg.notes(move |bytes| {
+                    #[derive(Deserialize)]
+                    struct Answer {
+                        #[serde(default)]
+                        notes: Vec<String>,
+                    }
+                    let data = openecraft_core::document::base64_encode(bytes);
+                    let a: Answer = decode(ask(&t, json!({ "method": "import_notes", "name": name, "data": data }))?)?;
+                    Ok(a.notes)
+                });
+            }
         }
         Ok(())
     }

@@ -15,10 +15,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   *Fuse overview*). Contacts with the tag of a coil become its auxiliary functions,
   wires are joined exactly where the file names a connection, and a wire that ends on a
   reference goes on at the reference of the other sheet that points back. Sheets larger
-  than their page are scaled down on request (`fit=true`). A message lists what the file
+  than their page are scaled down on request (`fit=true`): the dialog of the import says
+  how many sheets do not fit and by how many percent each reaches over its drawing area
+  (`import_project --inspect` on the command line). A message lists what the file
   holds and the project does not. Plugins can add importers of further project files
-  (`Registry::importer`, with parameters `Registry::importer_with`, request `import` of
-  external plugins)
+  (`Registry::importer`, with parameters `Registry::importer_with`, with what to know
+  about a file before the import `Registry::notes`; requests `import` and `import_notes`
+  of external plugins)
   ([#277](https://github.com/nilres/OpenECraft/issues/277),
   [data exchange](docs/features/data-exchange.md#projects-of-elektroplanung),
   [file format](docs/epr-format.md), [plugins](docs/plugins.md)).

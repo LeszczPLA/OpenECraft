@@ -2056,6 +2056,8 @@ yellow	gul
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringer tilhører elementer, der ikke længere findes
 {} objects of a kind that is not known	{} objekter af en ukendt slags
 {} of {} passed	{} af {} godkendt
+{} of {} sheets do not fit the drawing area of their page	{} af {} ark passer ikke i deres sides tegneområde
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} af {} ark passer ikke i deres sides tegneområde: de rager op til {} % ud over det
 {} option assignments of deleted objects removed	{} optionstildelinger for slettede objekter fjernet
 {} placed properties converted to property keys	{} placerede egenskaber konverteret til egenskabsnøgler
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet

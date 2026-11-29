@@ -15,8 +15,11 @@ Sätzen, mit dem, was die Datei enthält und das Projekt nicht (`Registry::impor
 den Dateiendungen, die er liest); die Frontends wählen ihn nach der Endung der Datei. Die
 Parameter eines Importers (`Registry::importer_with`) sind das, was der Benutzer wählen
 kann: Der Editor fragt vor dem Import nach ihnen, die Kommandozeile nimmt sie als
-`--options`. Das eingebaute Plugin `project_imports` liest die Projekte von
-Elektroplanung (`.epr`).
+`--options`. Ein Importer kann außerdem sagen, was über eine Datei zu wissen ist, bevor
+sie importiert wird (`Registry::notes`): Der Editor zeigt diese Sätze über den
+Parametern, die Kommandozeile mit `import_project --inspect`. Das eingebaute Plugin
+`project_imports` liest die Projekte von Elektroplanung (`.epr`) und nennt die Blätter,
+die nicht auf ihre Seite passen.
 
 Namen sind snake_case und unter allen Plugins eindeutig; Befehle dürfen nicht den Namen
 eines eingebauten Werkzeugs tragen. Änderungen, die ein Befehl am Projekt vornimmt, sind
@@ -138,12 +141,13 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content"}` (Text; `params` enthält, was das Frontend übergeben hat: nach Konvention `page`, der Name einer Seite, und `file`, der Dateiname) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` ist der Inhalt der Datei, base64-kodiert; `left_out` (optional) sagt in Sätzen, was die Datei enthält und das Projekt nicht |
+| `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – nur bei einem Importer, der mit `"notes": true` beschrieben ist: was über die Datei zu wissen ist, bevor sie importiert wird, in Sätzen; der erste fasst zusammen, die weiteren listet der Editor darunter auf |
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt). `required` ist standardmäßig `true`.

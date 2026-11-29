@@ -51,6 +51,7 @@ pub static TOOLS: &[Tool] = &[
             param("path", Kind::Str, tr_const!("File of the other program, e.g. a project of Elektroplanung (.epr)")),
             optional("importer", Kind::Str, tr_const!("Name of the importer (default: chosen by the extension)")),
             optional("options", Kind::Str, tr_const!("Parameters of the importer as name=value, separated by commas, e.g. fit=true")),
+            optional("inspect", Kind::Bool, tr_const!("Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has")),
             DISCARD,
         ],
         needs_project: false,
@@ -173,7 +174,10 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    ensure_unsaved_ok(s, a)?;
+    let inspect = a.flag("inspect");
+    if !inspect {
+        ensure_unsaved_ok(s, a)?;
+    }
     let path = a.req("path");
     // What can be imported, for the answer to a file or a name no importer knows.
     let known = || s.plugins.importers().map(|i| format!("{} (.{})", i.name, i.extensions.join(", ."))).collect::<Vec<_>>().join("; ");
@@ -183,6 +187,10 @@ fn import_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     .clone();
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, e))?;
+    if inspect {
+        let parameters: Vec<Value> = importer.params.iter().map(|p| json!({ "name": p.name, "help": openecraft_api::params::text(&p.help) })).collect();
+        return Ok(json!({ "importer": importer.name, "notes": importer.notes_of(&bytes)?, "parameters": parameters }));
+    }
     let mut options = serde_json::Map::new();
     for (k, v) in super::output::split_options(a.str("options").unwrap_or_default())? {
         let p = importer.params.iter().find(|p| p.name == k).ok_or_else(|| tr_fmt!("Unknown parameter: {}", k))?;

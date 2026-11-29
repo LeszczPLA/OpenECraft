@@ -2056,6 +2056,8 @@ yellow	жовтий
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
 {} objects of a kind that is not known	Об'єкти невідомого виду: {}
 {} of {} passed	Пройдено {} з {}
+{} of {} sheets do not fit the drawing area of their page	Аркушів, що не вміщуються в область креслення своєї сторінки: {} з {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Аркушів, що не вміщуються в область креслення своєї сторінки: {} з {}; вони виходять за неї щонайбільше на {} %
 {} option assignments of deleted objects removed	Вилучено призначень опцій для видалених об’єктів: {}
 {} placed properties converted to property keys	Розміщених властивостей, перетворених на ключі властивостей: {}
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}

@@ -158,7 +158,11 @@ reference of the other sheet continues a wire: two references are joined when th
 texts name each other's current path (`2.1` and `1.8`), else in their order from the top.
 A sheet whose drawing is larger than the drawing area of its page is scaled down when
 the import is told to (*Scale sheets … down to fit* in the dialog of the import, `fit=true`
-on the command line). After the import a message lists what the file holds and the
+on the command line). The dialog says how many sheets do not fit and names each of them
+with how far its drawing reaches over the drawing area, in percent of the area;
+`import_project --inspect` says the same on the command line without importing. The
+texts of the title block lie in the middle of their fields, as large as the field
+allows. After the import a message lists what the file holds and the
 project does not, such as references that were joined by their order or found no other
 end. The file format is described in `docs/epr-format.md` of the repository.
 

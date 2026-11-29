@@ -2056,6 +2056,8 @@ yellow	gul
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
 {} objects of a kind that is not known	{} objekt av okänt slag
 {} of {} passed	{} av {} godkända
+{} of {} sheets do not fit the drawing area of their page	{} av {} blad får inte plats i sin sidas ritområde
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} av {} blad får inte plats i sin sidas ritområde: de sticker ut över det med upp till {} %
 {} option assignments of deleted objects removed	{} alternativtilldelningar för borttagna objekt borttagna
 {} placed properties converted to property keys	{} placerade egenskaper konverterade till egenskapsnycklar
 {} planned devices are not in the schematic yet	{} planerade apparater finns ännu inte i kretsschemat

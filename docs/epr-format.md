@@ -133,6 +133,11 @@ location, `%ZNR` for the drawing number, `%Von` for who created the plant, `%Own
 `%Kunde` for owner and customer, `%Status` for the state of the project. A plant may
 have a `FUS` of its own.
 
+A text of the block is written in the middle of its rectangle, as large as the
+rectangle allows in height and width. A text of several lines (`%Owner` followed by
+three empty lines; the number of lines is also at 36 of its record) divides the
+rectangle into that many lines and starts in the first one.
+
 ## Symbols
 
 `SYM` (116 bytes): name (40 bytes), template of the tag (40, 24 bytes; `%C` stands for
@@ -172,7 +177,7 @@ of a sheet (`ZCN`, one record per chunk).
 | 3 | quadrilateral through the four points |
 | 4 | triangle through the first three points |
 | 5 | ellipse inside the rectangle point 1 – point 2 |
-| 6 | text of a symbol or title block inside the rectangle point 1 – point 2: alignment (16, one byte: 0 left, 1 centred, 2 right), angle in 1/10 degree (20), number of the text in `STR` (28), turning (32, one byte: 0 always horizontal, 1 upright, 2 turns with the symbol) |
+| 6 | text of a symbol or title block inside the rectangle point 1 – point 2: alignment (16, one byte: 0 left, 1 centred, 2 right), angle in 1/10 degree (20), number of the text in `STR` (28), turning (32, one byte: 0 always horizontal, 1 upright, 2 turns with the symbol), number of lines (36) |
 | 7 | connection point of a symbol at point 1; point 2 is the inner end of its line; number of the connection point (16), number of its name in `STR` (20) |
 | 8 | reference point |
 | 9, 10 | where the tag and the value of a placed symbol are written (point 1), alignment as for texts |

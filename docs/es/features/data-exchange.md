@@ -171,7 +171,11 @@ la otra hoja continúa un cable: dos referencias se unen cuando sus textos nombr
 camino de corriente de la otra (`2.1` y `1.8`), si no en su orden desde arriba. Una hoja
 cuyo dibujo es mayor que el área de dibujo de su página se reduce si la importación lo
 pide (*Reducir las hojas … para que quepan* en el diálogo de la importación, `fit=true`
-en la línea de comandos). Tras la importación, un mensaje indica lo que el archivo
+en la línea de comandos). El diálogo dice cuántas hojas no caben y nombra cada una con
+lo que su dibujo sobrepasa el área de dibujo, en porcentaje del área;
+`import_project --inspect` dice lo mismo en la línea de comandos sin importar. Los
+textos del cajetín quedan en el centro de sus campos, tan grandes como el campo lo
+permite. Tras la importación, un mensaje indica lo que el archivo
 contiene y el proyecto no, por ejemplo las referencias unidas por su orden o que no
 encontraron otro extremo. El formato de archivo se describe en `docs/epr-format.md` del
 repositorio.

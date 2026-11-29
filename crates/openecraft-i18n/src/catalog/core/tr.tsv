@@ -2056,6 +2056,8 @@ yellow	sarı
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait
 {} objects of a kind that is not known	Bilinmeyen türde {} nesne
 {} of {} passed	{} / {} geçti
+{} of {} sheets do not fit the drawing area of their page	Çizim alanına sığmayan sayfalar: {} / {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Çizim alanına sığmayan sayfalar: {} / {}; alanı en fazla %{} aşıyorlar
 {} option assignments of deleted objects removed	Silinmiş nesnelere ait {} seçenek ataması kaldırıldı
 {} placed properties converted to property keys	{} yerleştirilmiş özellik, özellik anahtarlarına dönüştürüldü
 {} planned devices are not in the schematic yet	{} planlanmış cihaz henüz şemada değil

@@ -167,7 +167,12 @@ nicht, welcher Verweis des anderen Blatts eine Leitung fortsetzt: Zwei Verweise 
 verbunden, wenn ihre Texte den Strompfad des jeweils anderen nennen (`2.1` und `1.8`),
 sonst in ihrer Reihenfolge von oben. Ein Blatt, dessen Zeichnung größer ist als die
 Zeichenfläche seiner Seite, wird verkleinert, wenn der Import das soll (*Blätter …
-passend verkleinern* im Dialog des Imports, `fit=true` auf der Kommandozeile). Nach dem
+passend verkleinern* im Dialog des Imports, `fit=true` auf der Kommandozeile). Der Dialog
+sagt, wie viele Blätter nicht passen, und nennt jedes von ihnen damit, wie weit seine
+Zeichnung über die Zeichenfläche hinausragt, in Prozent der Fläche;
+`import_project --inspect` sagt dasselbe auf der Kommandozeile, ohne zu importieren. Die
+Texte des Schriftfelds stehen in der Mitte ihrer Felder, so groß, wie das Feld es
+zulässt. Nach dem
 Import nennt eine Meldung, was die Datei enthält und das Projekt nicht, etwa Verweise,
 die nach ihrer Reihenfolge verbunden wurden oder kein anderes Ende gefunden haben. Das
 Dateiformat ist in `docs/epr-format.md` des Repositorys beschrieben.

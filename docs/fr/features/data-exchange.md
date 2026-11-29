@@ -174,7 +174,12 @@ pas quel renvoi de l'autre feuille continue un fil : deux renvois sont reliés l
 leurs textes nomment le chemin de courant de l'autre (`2.1` et `1.8`), sinon dans leur
 ordre à partir du haut. Une feuille dont le dessin est plus grand que la zone de dessin
 de sa page est réduite si l'import le demande (*Réduire les feuilles … pour qu'elles y
-tiennent* dans la boîte de dialogue de l'import, `fit=true` en ligne de commande). Après
+tiennent* dans la boîte de dialogue de l'import, `fit=true` en ligne de commande). La boîte de
+dialogue dit combien de feuilles ne tiennent pas et nomme chacune d'elles avec le
+dépassement de son dessin sur la zone de dessin, en pour cent de la zone ;
+`import_project --inspect` dit la même chose en ligne de commande sans importer. Les
+textes du cartouche sont placés au milieu de leurs champs, aussi grands que le champ le
+permet. Après
 l'import, un message indique ce que le fichier contient et que le projet ne contient pas,
 par exemple les renvois reliés d'après leur ordre ou restés sans autre extrémité. Le
 format de fichier est décrit dans `docs/epr-format.md` du dépôt.

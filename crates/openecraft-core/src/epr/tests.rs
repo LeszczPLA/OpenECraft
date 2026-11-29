@@ -223,6 +223,22 @@ fn a_wire_end_only_joins_what_the_file_names() {
 }
 
 #[test]
+fn the_sheets_that_do_not_fit_are_named_before_the_import() {
+    // The fuse overview has no drawing of its own.
+    assert_eq!(notes(&sample()).unwrap(), ["0 of 1 sheets do not fit the drawing area of their page".to_string()]);
+    // A wire 108 mm over the right edge of a drawing area 282 mm wide.
+    let mut bytes = sample();
+    let at = bytes.windows(4).position(|w| w == b"\x99OBJ").unwrap();
+    bytes.splice(at..at, wire([(0, 0, 0), (0, 0, 0)], &[(100, 100), (4000, 100)]));
+    let expected = ["1 of 1 sheets do not fit the drawing area of their page: they reach over it by up to 38 %".to_string(), "1 Steuerung: 38 %".to_string()];
+    assert_eq!(notes(&bytes).unwrap(), expected);
+    assert!(import(&bytes).unwrap().left_out.iter().any(|l| l.contains("1 sheets is larger")));
+    // No sheets: nothing to say; no project: no notes.
+    let empty = [b"EP16".to_vec(), chunk("PRJ", &Rec::new(152).text(0, "Leer").0, &[])].concat();
+    assert!(notes(&empty).unwrap().is_empty() && notes(b"{}").is_err());
+}
+
+#[test]
 fn other_files_are_refused() {
     assert!(!is_epr(b"{\"format\": 3}") && is_epr(&sample()));
     assert!(import(b"{}").is_err());
@@ -307,7 +323,7 @@ fn example_projects() {
             }
         }
         if let (true, Some(out)) = (shown, &svg) {
-            eprintln!("{stem}: {:?}", got.left_out);
+            eprintln!("{stem}: {:?}\n{:?}", got.left_out, notes(&bytes).unwrap());
             for i in 0..prj.pages.len() {
                 std::fs::write(Path::new(out).join(format!("{stem}_{i}.svg")), crate::svg::page_svg(prj, i)).unwrap();
             }

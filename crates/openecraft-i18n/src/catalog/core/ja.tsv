@@ -2015,6 +2015,8 @@ yellow	黄
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
 {} objects of a kind that is not known	不明な種類のオブジェクト {} 個
 {} of {} passed	{} / {} 合格
+{} of {} sheets do not fit the drawing area of their page	{} / {} 枚のシートがページの作図領域に収まりません
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} / {} 枚のシートがページの作図領域に収まりません: 最大 {} % はみ出しています
 {} option assignments of deleted objects removed	削除されたオブジェクトのオプション割り当て {} 件を削除しました
 {} placed properties converted to property keys	配置されたプロパティ {} 件をプロパティキーに変換しました
 {} planned devices are not in the schematic yet	{} 個の計画済みデバイスがまだ回路図にありません

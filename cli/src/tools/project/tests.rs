@@ -125,4 +125,10 @@ fn projects_of_other_programs_are_imported() {
     assert_eq!(run(&mut s, "import_project", fit).unwrap()["name"], "Garage");
     let err = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "options": "shrink=true", "discard": true })).unwrap_err();
     assert!(err.contains("shrink"), "{err}");
+
+    // What to know before the import: nothing is imported, the open project stays.
+    run(&mut s, "set_project_info", json!({ "name": "Changed" })).unwrap();
+    let seen = run(&mut s, "import_project", json!({ "path": file.to_str().unwrap(), "inspect": true })).unwrap();
+    assert_eq!((&seen["importer"], &seen["notes"], &seen["parameters"][0]["name"]), (&json!("epr"), &json!([]), &json!("fit")));
+    assert_eq!(s.project().unwrap().info.name, "Changed");
 }

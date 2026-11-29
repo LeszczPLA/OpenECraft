@@ -2056,6 +2056,8 @@ yellow	amarelo
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais
 {} objects of a kind that is not known	{} objetos de um tipo desconhecido
 {} of {} passed	{} de {} aprovados
+{} of {} sheets do not fit the drawing area of their page	{} de {} folhas não cabem na área de desenho da sua página
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} de {} folhas não cabem na área de desenho da sua página: ultrapassam-na em até {} %
 {} option assignments of deleted objects removed	{} atribuições de opção de objetos excluídos removidas
 {} placed properties converted to property keys	{} propriedades posicionadas convertidas em chaves de propriedade
 {} planned devices are not in the schematic yet	{} dispositivos planejados ainda não estão no esquema elétrico

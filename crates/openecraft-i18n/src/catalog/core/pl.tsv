@@ -2056,6 +2056,8 @@ yellow	żółty
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}
 {} objects of a kind that is not known	Obiekty nieznanego rodzaju: {}
 {} of {} passed	{} z {} pozytywnie
+{} of {} sheets do not fit the drawing area of their page	Arkusze, które nie mieszczą się w obszarze rysunku swojej strony: {} z {}
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	Arkusze, które nie mieszczą się w obszarze rysunku swojej strony: {} z {}; wystają poza niego o maksymalnie {} %
 {} option assignments of deleted objects removed	Usunięto przypisania do opcji usuniętych obiektów: {}
 {} placed properties converted to property keys	Przekonwertowano umieszczone właściwości na klucze właściwości: {}
 {} planned devices are not in the schematic yet	Zaplanowane urządzenia, których jeszcze nie ma na schemacie: {}

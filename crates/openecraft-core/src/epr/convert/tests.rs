@@ -154,6 +154,8 @@ fn title_texts_dates_and_current_paths() {
     assert_eq!(title_text("ZNr.: %ZNR", plant), "ZNr.: {prop:page.drawing_number}");
     assert_eq!(title_text("%Seite / %Anzahl", plant), "{page.name} / {sheets}");
     assert_eq!(title_text("%Geändert %Anlage", plant), "{date} {page.function.description}");
+    // The sheets before and after by their number alone, as the old program shows them.
+    assert_eq!(title_text("%Prev/%Next", plant), "{prop:page.previous_local_name}/{prop:page.next_local_name}");
     // Lines kept free for a long value, an unknown placeholder and braces of the text.
     assert_eq!(title_text("%Owner\r\n\r\n", plant), "{prop:project.end_customer}\n\n");
     assert_eq!(title_text("%Unbekannt x {b}", plant), " x {{b}}");
@@ -224,10 +226,25 @@ fn a_drawing_larger_than_the_page_is_scaled_down_on_request() {
 
     let as_drawn = convert(&file);
     assert_eq!(as_drawn.project.pages[0].wires[0].b, p(400.0, 250.0));
+    // The wire ends 68 mm below a drawing area 172 mm high; the lamp reaches about as
+    // far over its 282 mm to the right.
+    let (sheets, over) = oversized(&file);
+    assert_eq!((sheets, over.len(), over[0].sheet.as_str()), (1, 1, "1 Blatt"));
+    assert!(over[0].over >= 68.0 / 172.5 && over[0].over < 0.45, "{}", over[0].over);
     assert!(as_drawn.left_out.iter().any(|l| l.contains("1 sheets is larger")), "{:?}", as_drawn.left_out);
 
     let fitted = convert_with(&file, Options { fit: true });
     assert!(fitted.left_out.is_empty(), "{:?}", fitted.left_out);
+    // A sheet that fits is counted, and a sheet the old program fills in is not.
+    let small = build("ZCN", &record(1, &[(200, 200), (2000, 200)], &[]), &[]);
+    let report = build("BLT", &Rec::new(140).text(0, "Inhalt").id(72, 3).u8(88, 1).u8(93, 3).i32(96, 1900).i32(100, -1).0, &[]);
+    let plants = [
+        build("ANL", &Rec::new(204).text(0, "=A1 Halle").id(136, 1).i32(176, 8).0, &[numbered(1, &[small]), report]),
+        build("ANL", &Rec::new(204).text(0, "=A2 Hof").id(136, 2).i32(176, 8).0, &[numbered(2, &[build("ZCN", &record(1, &[(200, 200), (4000, 200)], &[]), &[])])]),
+    ];
+    let (sheets, over) = oversized(&project(&plants));
+    assert_eq!((sheets, over.len(), over[0].sheet.as_str()), (2, 1, "=A2 Hof, 2 Blatt"));
+    assert!((over[0].over - 108.0 / 282.0).abs() < 0.001, "{}", over[0].over);
     let (prj, page) = (&fitted.project, &fitted.project.pages[0]);
     let area = crate::frame::of_page(prj, 0).area();
     for q in page.wires.iter().flat_map(|w| [w.a, w.b]).chain(page.shapes.iter().flat_map(|s| [s.a, s.b])) {
@@ -242,16 +259,18 @@ fn a_drawing_larger_than_the_page_is_scaled_down_on_request() {
 
 #[test]
 fn the_title_block_of_the_file_is_the_form_of_its_pages() {
-    let texts: Vec<u8> = "%Projekt\0Blatt %Seite\0".chars().map(|c| c as u8).collect();
+    let texts: Vec<u8> = "%Projekt\0Blatt %Seite\0%Owner\r\n\r\n\r\n\0%Prev\0".chars().map(|c| c as u8).collect();
     let records = [
         record(1, &[(0, 0), (10000, 0)], &[]),
         record(6, &[(0, 0), (5000, 5000)], &[(16, 1), (28, 1)]),
         record(6, &[(5000, 0), (10000, 10000)], &[(16, 2), (28, 2)]),
         record(12, &[(0, 5000), (2000, 10000)], &[]),
+        record(6, &[(2000, 0), (5000, 10000)], &[(28, 3)]),
+        record(6, &[(2000, 5000), (5000, 10000)], &[(28, 4)]),
     ]
     .concat();
     let title = build("FUS", &Rec::new(16).i32(0, 150).0, &[build("GRS", &records, &[]), build("STR", &texts, &[])]);
-    let plant = build("ANL", &Rec::new(204).text(0, "Anlage 1").text(116, "ZN-7").id(136, 1).i32(152, 2100).i32(156, 2970).i32(176, 8).0, &[numbered(1, &[])]);
+    let plant = build("ANL", &Rec::new(204).text(0, "Anlage 1").text(116, "ZN-7").id(136, 1).i32(152, 2100).i32(156, 2970).i32(176, 8).0, &[numbered(1, &[]), numbered(2, &[])]);
     let prj = build("PRJ", &Rec::new(152).text(0, "Haus").put(120, &46354.0f64.to_le_bytes()).put(136, &46360.5f64.to_le_bytes()).0, &[title, plant]);
     let file = File::read(&chunk::read(&[b"EP16".to_vec(), prj].concat()).unwrap());
     let got = convert(&file).project;
@@ -260,7 +279,7 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
 
     let frame = crate::frame::of_page(&got, 0);
     let form = &got.forms.title_blocks[0];
-    assert_eq!((frame.title_block.as_str(), form.items.len()), (form.name.as_str(), 4));
+    assert_eq!((frame.title_block.as_str(), form.items.len(), got.forms.title_blocks.len()), (form.name.as_str(), 6, 1));
     // 15 mm high at the bottom of the block, as wide as the border: the form is drawn
     // 287 / 400 as large.
     let scale = 287.0 / 400.0;
@@ -269,9 +288,20 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
     assert!(a.same(p(0.0, top)) && b.same(p(400.0, top)), "{a:?} {b:?}");
     let FormItem::Text { pos, text, size, anchor, max_width, .. } = &form.items[1] else { panic!() };
     assert_eq!((text.as_str(), *anchor), ("{project}", Anchor::Center));
-    assert!((size - 7.5 / scale * 0.7).abs() < 0.001 && (pos.x - 100.0).abs() < 0.001 && *max_width < 200.0, "{size} {pos:?}");
+    assert!((size - 7.5 / scale * TITLE_FILL).abs() < 0.001 && (pos.x - 100.0).abs() < 0.001, "{size} {pos:?}");
+    // The text keeps a part of the width of its rectangle free: the font of the editor is wide.
+    assert!(*max_width < 180.0 && *max_width > 170.0, "{max_width}");
+    // Forms draw a text about the middle of its line: the middle of its rectangle.
+    assert!((pos.y - (top + 3.75 / scale)).abs() < 0.001, "{pos:?}");
     let FormItem::Text { pos, text, anchor, .. } = &form.items[2] else { panic!() };
     assert_eq!((text.as_str(), *anchor), ("Blatt {page.name}", Anchor::Right));
-    assert!(pos.x < 400.0 && pos.x > 398.0);
+    assert!(pos.x < 400.0 && pos.x > 398.0 && (pos.y - (top + 7.5 / scale)).abs() < 0.001, "{pos:?}");
     assert!(matches!(&form.items[3], FormItem::Image { picture: None, .. }));
+    // A text that keeps lines free starts in the first of its four lines.
+    let FormItem::Text { pos, text, size, anchor, .. } = &form.items[4] else { panic!() };
+    assert_eq!((text.as_str(), *anchor), ("{prop:project.end_customer}", Anchor::Left));
+    assert!((pos.y - (top + 15.0 / 8.0 / scale)).abs() < 0.001 && (size - 3.75 / scale * TITLE_FILL).abs() < 0.001, "{pos:?} {size}");
+    // The sheet before, by its number.
+    let FormItem::Text { text, .. } = &form.items[5] else { panic!() };
+    assert_eq!((crate::forms::fill(text, &got, 0), crate::forms::fill(text, &got, 1)), (String::new(), "1".to_string()));
 }

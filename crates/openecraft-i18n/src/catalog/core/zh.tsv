@@ -2013,6 +2013,8 @@ yellow	黄色
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
 {} objects of a kind that is not known	{} 个未知类型的对象
 {} of {} passed	{} / {} 通过
+{} of {} sheets do not fit the drawing area of their page	{} / {} 页的图超出页的绘图区域
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} / {} 页的图超出页的绘图区域：最多超出 {} %
 {} option assignments of deleted objects removed	已删除已删除对象的 {} 个选项分配
 {} placed properties converted to property keys	已将 {} 个放置的属性转换为属性键
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中

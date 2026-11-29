@@ -74,7 +74,10 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     "checks": [{ "name": "titled", "title": "Title set" }],
                     "reports": [{ "name": "titles", "title": "Titles", "keywords": ["ISO 7200"] }],
                     "exporters": [{ "name": "title_txt", "title": "Title", "extension": "txt" }],
-                    "importers": [{ "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }] }],
+                    "importers": [
+                        { "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }], "notes": true },
+                        { "name": "plain_file", "extensions": ["pln"] },
+                    ],
                 }),
                 ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
                 ("command", _) => {
@@ -90,6 +93,10 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
+                ("import_notes", _) => {
+                    let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
+                    json!({ "notes": [format!("{} letters", name.len())] })
+                }
                 ("import", _) => {
                     let name = openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap();
                     let mut prj = serde_json::to_value(Project::default()).unwrap();
@@ -195,6 +202,14 @@ fn external_plugins_import_project_files() {
     assert_eq!(importer.params[0].name, "upper");
     let options = json!({ "upper": true }).as_object().unwrap().clone();
     assert_eq!((importer.run)(b"Plant 9", &Args(&options)).unwrap().project.info.name, "PLANT 9");
+    // What the plugin says about a file before it reads it; an importer that does
+    // not say is not asked.
+    assert_eq!(importer.notes_of(b"Plant 9").unwrap(), ["7 letters".to_string()]);
+    let asked = log.lock().unwrap().len();
+    assert!(p.importer("plain_file").unwrap().notes_of(b"Plant 9").unwrap().is_empty());
+    assert_eq!(log.lock().unwrap().len(), asked);
+    let request = log.lock().unwrap().last().unwrap().clone();
+    assert_eq!((&request["method"], &request["name"], &request["data"]), (&json!("import_notes"), &json!("title_file"), &json!("UGxhbnQgOQ==")));
     (importer.run)(b"Plant 9", &Args(&Map::new())).unwrap();
     // The file goes to the plugin as base64, without a project.
     let log = log.lock().unwrap();

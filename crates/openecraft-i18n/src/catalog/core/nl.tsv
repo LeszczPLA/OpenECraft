@@ -2056,6 +2056,8 @@ yellow	geel
 {} mounting marks belong to items that no longer exist	{} montagemarkeringen horen bij elementen die niet meer bestaan
 {} objects of a kind that is not known	{} objecten van een onbekende soort
 {} of {} passed	{} van {} goedgekeurd
+{} of {} sheets do not fit the drawing area of their page	{} van {} bladen passen niet in het tekengebied van hun pagina
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} van {} bladen passen niet in het tekengebied van hun pagina: ze steken er tot {} % overheen
 {} option assignments of deleted objects removed	{} optietoewijzingen van verwijderde objecten verwijderd
 {} placed properties converted to property keys	{} geplaatste eigenschappen omgezet in eigenschapssleutels
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema

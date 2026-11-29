@@ -293,15 +293,21 @@ const TITLE_FIELDS: [(&str, &str); 16] = [
     ("%Status", "{rev.status}"),
     ("%Ort", "{page.location}"),
     ("%ZNR", "{prop:page.drawing_number}"),
-    ("%Next", "{page.next}"),
-    ("%Prev", "{page.previous}"),
+    ("%Next", "{prop:page.next_local_name}"),
+    ("%Prev", "{prop:page.previous_local_name}"),
     ("%Owner", "{prop:project.end_customer}"),
     ("%Kunde", "{prop:project.customer}"),
 ];
 /// Height of a title block that does not say its own, in mm.
 const TITLE_HEIGHT: f32 = 15.0;
-/// Font size of a text of a title block for the height of its line.
-const TITLE_FILL: f32 = 0.7;
+/// Font size of a text of a title block for the height of its line: letters four
+/// fifths of the line high.
+const TITLE_FILL: f32 = 0.64;
+/// What a text of a title block keeps free to the sides of its rectangle, in mm.
+const TITLE_PAD: f32 = 0.8;
+/// The part of the width of its rectangle a text may fill by the width forms reckon
+/// with: the font of the editor is wider than that, digits and capitals most of all.
+const TITLE_WIDTH: f32 = 0.9;
 const TITLE_LINE: f32 = 0.25;
 
 /// A text of a title block with the placeholders of this program; `plant` is what
@@ -594,7 +600,7 @@ impl<'a> Converter<'a> {
             [only] => title_text(only.name.trim(), ""),
             _ => "{page.function.description}".to_string(),
         };
-        let pad = 0.5 / scale;
+        let pad = TITLE_PAD / scale;
         let mut items = Vec::new();
         for r in &title.records {
             match r.kind {
@@ -603,9 +609,12 @@ impl<'a> Converter<'a> {
                     let Some(text) = usize::try_from(r.text - 1).ok().and_then(|i| title.texts.get(i)) else { continue };
                     let text = title_text(text, &plant);
                     let (a, b) = (at(r.pts[0]), at(r.pts[1]));
-                    // A text that keeps lines free for a value of several lines starts at the top.
+                    // The rectangle of a text is divided into its lines: one line lies in
+                    // its middle, a text that keeps lines free for a long value starts in
+                    // the first of them. Forms draw a text about the middle of its line.
                     let rows = text.split('\n').count().max(1) as f32;
-                    let size = (b.y - a.y).abs() * TITLE_FILL / rows;
+                    let line = (b.y - a.y).abs() / rows;
+                    let size = line * TITLE_FILL;
                     if text.trim().is_empty() || size <= 0.0 {
                         continue;
                     }
@@ -615,14 +624,13 @@ impl<'a> Converter<'a> {
                         Anchor::Center => (a.x + b.x) / 2.0,
                         Anchor::Right => a.x.max(b.x) - pad,
                     };
-                    let y = if rows > 1.0 { a.y.min(b.y) + pad } else { (a.y + b.y) / 2.0 - size / 2.0 };
                     items.push(FormItem::Text {
-                        pos: p(x, y),
+                        pos: p(x, a.y.min(b.y) + line / 2.0),
                         text: text.trim_end().to_string(),
                         size,
                         anchor,
                         label: false,
-                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0),
+                        max_width: ((b.x - a.x).abs() - 2.0 * pad).max(0.0) * TITLE_WIDTH,
                         bold: false,
                         italic: false,
                         angle: 0.0,
@@ -680,6 +688,14 @@ impl<'a> Converter<'a> {
         }
         let first = *pts.first()?;
         Some(pts.iter().fold((first, first), |(min, max), q| (p(min.x.min(q.x), min.y.min(q.y)), p(max.x.max(q.x), max.y.max(q.y)))))
+    }
+
+    /// The drawing of a sheet and the drawing area of its page when the drawing
+    /// reaches over the area.
+    fn overflow(&mut self, pi: usize, sh: &Sheet) -> Option<((P, P), (P, P))> {
+        let (a, b) = self.area(pi, sh);
+        let (min, max) = self.bounds(sh)?;
+        (min.x < a.x - SLACK || min.y < a.y - SLACK || max.x > b.x + SLACK || max.y > b.y + SLACK).then_some(((min, max), (a, b)))
     }
 
     /// The references that continue a wire get the name of the reference they continue
@@ -828,10 +844,9 @@ impl<'a> Converter<'a> {
         let sh = &plant.sheets[at.1];
         // A drawing larger than the drawing area is scaled down when that is asked for.
         self.view = View::SAME;
-        let (a, b) = self.area(at.0, sh);
-        if let Some((min, max)) = self.bounds(sh).filter(|(min, max)| min.x < a.x - SLACK || min.y < a.y - SLACK || max.x > b.x + SLACK || max.y > b.y + SLACK) {
+        if let Some((bounds, area)) = self.overflow(at.0, sh) {
             if self.options.fit {
-                self.view = View::fit((min, max), (a, b));
+                self.view = View::fit(bounds, area);
             } else {
                 self.oversized += 1;
             }
@@ -1284,6 +1299,36 @@ impl Target {
             Target::Line(a, b) => p(q.x.clamp(a.x.min(b.x), a.x.max(b.x)), a.y),
         }
     }
+}
+
+/// A sheet whose drawing does not fit the drawing area of its page.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct Oversized {
+    /// The sheet as the user knows it: its number and name, after its plant when the
+    /// file has several.
+    pub sheet: String,
+    /// How far the drawing reaches over the area, as a part of the width or the
+    /// height of the area (the larger of the two).
+    pub over: f32,
+}
+
+/// The number of sheets with a drawing, and those of them that do not fit their page.
+pub(super) fn oversized(file: &File) -> (usize, Vec<Oversized>) {
+    let mut c = Converter::new(file, Options::default());
+    let mut sheets = 0;
+    let mut out = Vec::new();
+    for (pi, plant) in file.plants.iter().enumerate() {
+        for sh in plant.sheets.iter().filter(|s| s.kind == sheet::SCHEMATIC) {
+            sheets += 1;
+            let Some(((min, max), (a, b))) = c.overflow(pi, sh) else { continue };
+            let over = |low: f32, high: f32, from: f32, to: f32| ((from - low).max(0.0) + (high - to).max(0.0)) / (to - from).max(1.0);
+            let number = if sh.sub > 0 { format!("{}.{}", sh.number, sh.sub) } else { sh.number.to_string() };
+            let name = format!("{number} {}", sh.name.trim());
+            let sheet = if file.plants.len() > 1 { format!("{}, {}", plant.name.trim(), name.trim()) } else { name.trim().to_string() };
+            out.push(Oversized { sheet, over: over(min.x, max.x, a.x, b.x).max(over(min.y, max.y, a.y, b.y)) });
+        }
+    }
+    (sheets, out)
 }
 
 pub(super) fn convert_with(file: &File, options: Options) -> Import {

@@ -10,6 +10,7 @@ mod file;
 mod symbol;
 
 use crate::model::Project;
+use openecraft_i18n::tr_fmt;
 
 /// A project read from a file of another program.
 #[derive(Clone, Debug, PartialEq)]
@@ -40,6 +41,21 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
 pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     let root = chunk::read(bytes)?;
     Ok(convert::convert_with(&file::File::read(&root), options))
+}
+
+/// What to know about an `.epr` file before it is imported, in sentences: how many
+/// sheets do not fit the drawing area of their page, and each of them with how far
+/// it reaches over the area in percent of it.
+pub fn notes(bytes: &[u8]) -> Result<Vec<String>, String> {
+    let root = chunk::read(bytes)?;
+    let (sheets, over) = convert::oversized(&file::File::read(&root));
+    let percent = |part: f32| ((part * 100.0).round() as i32).max(1);
+    let Some(most) = over.iter().map(|o| percent(o.over)).max() else {
+        return Ok(if sheets > 0 { vec![tr_fmt!("{} of {} sheets do not fit the drawing area of their page", 0, sheets)] } else { Vec::new() });
+    };
+    let mut out = vec![tr_fmt!("{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %", over.len(), sheets, most)];
+    out.extend(over.iter().map(|o| format!("{}: {} %", o.sheet, percent(o.over))));
+    Ok(out)
 }
 
 #[cfg(test)]

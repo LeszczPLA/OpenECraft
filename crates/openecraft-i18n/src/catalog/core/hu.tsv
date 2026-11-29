@@ -2056,6 +2056,8 @@ yellow	sárga
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik
 {} objects of a kind that is not known	{} ismeretlen fajtájú objektum
 {} of {} passed	{} / {} megfelelt
+{} of {} sheets do not fit the drawing area of their page	{} / {} lap nem fér el az oldala rajzterületén
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} / {} lap nem fér el az oldala rajzterületén: legfeljebb {} %-kal nyúlnak túl rajta
 {} option assignments of deleted objects removed	{} törölt objektumokhoz tartozó opció-hozzárendelés eltávolítva
 {} placed properties converted to property keys	{} elhelyezett tulajdonság tulajdonságkulccsá alakítva
 {} planned devices are not in the schematic yet	{} tervezett készülék még nem szerepel a kapcsolási rajzon

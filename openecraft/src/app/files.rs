@@ -518,19 +518,33 @@ impl App {
             self.run_importer(ctx, &importer, name, &loaded.bytes, Map::new());
         } else {
             let texts = importer.params.iter().map(|_| String::new()).collect();
-            self.import_form = Some((importer, name.to_string(), loaded.bytes.clone(), texts));
+            // A file the importer cannot read says so when it is imported.
+            let notes = importer.notes_of(&loaded.bytes).unwrap_or_default();
+            self.import_form = Some((importer, name.to_string(), loaded.bytes.clone(), texts, notes));
         }
     }
 
     /// The window with the parameters of an import.
     pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
-        let Some((importer, name, bytes, mut texts)) = self.import_form.take() else { return };
+        let Some((importer, name, bytes, mut texts, notes)) = self.import_form.take() else { return };
         let (window, esc) = self.dialogs.window(ctx, text(&importer.title).to_string(), "import_parameters", None);
         let mut open = !esc;
         let mut run = false;
         let mut cancel = false;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(name.as_str());
+            // What the importer says about the file: a sentence, then its details.
+            if let Some((first, rest)) = notes.split_first() {
+                ui.label(first.as_str());
+                if !rest.is_empty() {
+                    egui::ScrollArea::vertical().id_salt("import_notes").max_height(140.0).show(ui, |ui| {
+                        for note in rest {
+                            ui.weak(note.as_str());
+                        }
+                    });
+                }
+                ui.separator();
+            }
             for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
                 if p.kind == openecraft_api::params::Kind::Bool {
                     let mut on = t.trim() == "true";
@@ -556,7 +570,7 @@ impl App {
             }
         }
         if open && !cancel {
-            self.import_form = Some((importer, name, bytes, texts));
+            self.import_form = Some((importer, name, bytes, texts, notes));
         }
     }
 

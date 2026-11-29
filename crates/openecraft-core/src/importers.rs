@@ -14,7 +14,8 @@ pub fn builtin() -> Vec<Importer> {
     reg.importer_with("epr", tr_const!("Elektroplanung project (.epr)"), &["epr"], vec![FIT], |bytes, a| {
         let options = crate::epr::Options { fit: a.flag("fit") };
         crate::epr::import_with(bytes, options).map(|i| Imported { project: i.project, left_out: i.left_out })
-    });
+    })
+    .notes(crate::epr::notes);
     reg.importers
 }
 

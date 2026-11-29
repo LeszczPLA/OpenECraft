@@ -2056,6 +2056,8 @@ yellow	keltainen
 {} mounting marks belong to items that no longer exist	{} asennusmerkintää kuuluu kohteisiin, joita ei enää ole
 {} objects of a kind that is not known	{} tuntemattoman lajin objektia
 {} of {} passed	{}/{} hyväksytty
+{} of {} sheets do not fit the drawing area of their page	{}/{} lehteä ei mahdu sivunsa piirustusalueelle
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{}/{} lehteä ei mahdu sivunsa piirustusalueelle: ne ulottuvat sen yli enintään {} %
 {} option assignments of deleted objects removed	{} poistettujen objektien vaihtoehtomääritystä poistettiin
 {} placed properties converted to property keys	{} sijoitettua ominaisuutta muunnettiin ominaisuusavaimiksi
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa

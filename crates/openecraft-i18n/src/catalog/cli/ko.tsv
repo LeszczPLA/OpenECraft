@@ -104,6 +104,7 @@ Imports a DXF drawing as graphics (lines, arcs, texts, blocks) on a new schemati
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	AutomationML(예: TIA Portal에서 내보냄)에서 PLC 하드웨어 구성을 가져옵니다: 스테이션, 모듈, 주소, 서브넷, 포트 연결 및 태그 주석
 Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts	부품 파일을 부품 서버로 가져옵니다. EDZ 파일의 그림과 매크로는 해당 부품과 함께 저장됩니다
 Imports device descriptions from a GSDML (PROFINET) or ESI (EtherCAT) file into the project	GSDML(PROFINET) 또는 ESI(EtherCAT) 파일에서 장치 설명을 프로젝트로 가져옵니다
+Imports nothing: says what to know before the import (e.g. how many sheets do not fit their page) and which parameters the importer has	아무것도 가져오지 않습니다: 가져오기 전에 알아야 할 내용(예: 페이지에 맞지 않는 시트 수)과 가져오기 도구의 매개 변수를 알려 줍니다
 Imports pre-planning segments and planned devices from CSV or Excel (columns Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)	CSV 또는 Excel에서 사전 계획 세그먼트와 계획된 장치를 가져옵니다(열 Segment, Tag, Kind, Description, Power (kW), Voltage, Part, Macro)
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	검토자가 프로젝트의 PDF 내보내기에 작성한 주석(메모, 텍스트 상자, 강조 표시, 도형, 회신)을 검토 레이어로 가져옵니다. 이전에 가져온 주석은 건너뜁니다
 Inserts an edited subproject: its pages replace the pages taken out	편집된 하위 프로젝트를 삽입합니다. 해당 페이지가 반출된 페이지를 대체합니다

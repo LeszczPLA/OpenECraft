@@ -9,4 +9,6 @@ fn the_importers_name_their_files_and_options() {
     assert!(epr.reads("Haus.EPR") && epr.reads("a.b.epr") && !epr.reads("haus.oec") && !epr.reads("epr"));
     assert_eq!(epr.params.iter().map(|p| p.name.as_ref()).collect::<Vec<_>>(), ["fit"]);
     assert!((epr.run)(b"no project", &Args(&Map::new())).is_err());
+    // It says what to know about a file before it reads it.
+    assert!(epr.notes.is_some() && epr.notes_of(b"no project").is_err());
 }

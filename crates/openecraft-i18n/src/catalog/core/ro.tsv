@@ -2056,6 +2056,8 @@ yellow	galben
 {} mounting marks belong to items that no longer exist	{} marcaje de montaj aparțin unor elemente care nu mai există
 {} objects of a kind that is not known	{} obiecte de un tip necunoscut
 {} of {} passed	{} din {} admise
+{} of {} sheets do not fit the drawing area of their page	{} din {} foi nu încap în zona de desen a paginii lor
+{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %	{} din {} foi nu încap în zona de desen a paginii lor: o depășesc cu cel mult {} %
 {} option assignments of deleted objects removed	{} atribuiri de opțiuni ale obiectelor șterse eliminate
 {} placed properties converted to property keys	{} proprietăți plasate convertite în chei de proprietate
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă

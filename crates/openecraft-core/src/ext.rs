@@ -17,6 +17,7 @@ pub type CheckFn = dyn Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + S
 pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send + Sync;
 pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
+pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -153,6 +154,10 @@ pub struct Importer {
     /// takes them as options).
     pub params: Vec<Param>,
     pub run: Arc<ImportFn>,
+    /// What to know about a file before it is imported, in sentences: what helps to
+    /// choose the parameters (the editor shows them above the parameters, the command
+    /// line with `inspect`).
+    pub notes: Option<Arc<NotesFn>>,
 }
 
 impl Importer {
@@ -160,6 +165,12 @@ impl Importer {
     pub fn reads(&self, file: &str) -> bool {
         let extension = file.rsplit_once('.').map_or("", |(_, e)| e).to_lowercase();
         self.extensions.contains(&extension)
+    }
+
+    /// What to know about this file before it is imported; nothing for an importer
+    /// that does not say.
+    pub fn notes_of(&self, bytes: &[u8]) -> Result<Vec<String>, String> {
+        self.notes.as_ref().map_or(Ok(Vec::new()), |notes| notes(bytes))
     }
 }
 
@@ -240,7 +251,16 @@ impl Registry {
         run: impl Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync + 'static,
     ) -> &mut Self {
         let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
-        self.importers.push(Importer { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self.importers.push(Importer { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run), notes: None });
+        self
+    }
+
+    /// Lets the importer added last say what to know about a file before it is
+    /// imported ([`Importer::notes`]).
+    pub fn notes(&mut self, notes: impl Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync + 'static) -> &mut Self {
+        if let Some(i) = self.importers.last_mut() {
+            i.notes = Some(Arc::new(notes));
+        }
         self
     }
 
