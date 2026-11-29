@@ -1169,6 +1169,7 @@ Markup text	마크업 텍스트
 Master data	마스터 데이터
 Max. pressure	최대 압력
 Max. width	최대 너비
+Maximize	최대화
 Maximum fill of a carrier	케이블 지지대의 최대 충전율
 Mean: typical operation	평균: 일반 운전
 Measure	측정
@@ -1186,6 +1187,7 @@ Middle button	가운데 단추
 Middle of the PV array in the floor plan of the building	건물 평면도에서 태양광 어레이의 중심
 Middle of the PV array in the plant	설비 안에서 태양광 어레이의 중심
 Min. bend radius	최소 굽힘 반경
+Minimize	최소화
 Minimize the ribbon	리본 최소화
 Mirror	대칭
 Mirror (selection or symbol being placed)	대칭(선택 항목 또는 배치 중인 심볼)
@@ -1795,6 +1797,7 @@ Reset the ribbon	리본 초기화
 Reset to automatic placement	자동 배치로 되돌리기
 Reset to standard	표준으로 재설정
 Restart and update	다시 시작하여 업데이트
+Restore down	이전 크기로 복원
 Resulting: {} · {} · {} · {} m	결과: {} · {} · {} · {} m
 Results of the project check	프로젝트 검사 결과
 Retry connection	연결 다시 시도

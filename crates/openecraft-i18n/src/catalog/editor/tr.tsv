@@ -1191,6 +1191,7 @@ Markup text	Düzeltme metni
 Master data	Ana veriler
 Max. pressure	Maks. basınç
 Max. width	Maks. genişlik
+Maximize	Ekranı kapla
 Maximum fill of a carrier	Bir taşıyıcının maksimum doluluğu
 Mean: typical operation	Ortalama: tipik çalışma
 Measure	Ölç
@@ -1208,6 +1209,7 @@ Middle button	Orta düğme
 Middle of the PV array in the floor plan of the building	PV dizisinin bina planındaki ortası
 Middle of the PV array in the plant	PV dizisinin tesisteki ortası
 Min. bend radius	Min. bükme yarıçapı
+Minimize	Simge durumuna küçült
 Minimize the ribbon	Şeridi küçült
 Mirror	Yansıt
 Mirror (selection or symbol being placed)	Yansıt (seçim veya yerleştirilen sembol)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Şeridi sıfırla
 Reset to automatic placement	Otomatik yerleşime dön
 Reset to standard	Standarda sıfırla
 Restart and update	Yeniden başlat ve güncelle
+Restore down	Önceki boyut
 Resulting: {} · {} · {} · {} m	Sonuç: {} · {} · {} · {} m
 Results of the project check	Proje kontrolünün sonuçları
 Retry connection	Bağlantıyı yeniden dene

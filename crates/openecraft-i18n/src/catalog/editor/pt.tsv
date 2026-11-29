@@ -1191,6 +1191,7 @@ Markup text	Texto de marcação
 Master data	Dados mestres
 Max. pressure	Pressão máx.
 Max. width	Largura máx.
+Maximize	Maximizar
 Maximum fill of a carrier	Preenchimento máximo de um suporte
 Mean: typical operation	Média: operação típica
 Measure	Medir
@@ -1208,6 +1209,7 @@ Middle button	Botão do meio
 Middle of the PV array in the floor plan of the building	Centro do sistema fotovoltaico na planta do edifício
 Middle of the PV array in the plant	Centro do arranjo FV na instalação
 Min. bend radius	Raio mín. de curvatura
+Minimize	Minimizar
 Minimize the ribbon	Minimizar a faixa de opções
 Mirror	Espelhar
 Mirror (selection or symbol being placed)	Espelhar (seleção ou símbolo sendo posicionado)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Redefinir a faixa de opções
 Reset to automatic placement	Voltar ao posicionamento automático
 Reset to standard	Redefinir para o padrão
 Restart and update	Reiniciar e atualizar
+Restore down	Restaurar
 Resulting: {} · {} · {} · {} m	Resultado: {} · {} · {} · {} m
 Results of the project check	Resultados da verificação do projeto
 Retry connection	Tentar conectar novamente

@@ -1191,6 +1191,7 @@ Markup text	Tekst adnotacji
 Master data	Dane podstawowe
 Max. pressure	Maks. ciśnienie
 Max. width	Maks. szerokość
+Maximize	Maksymalizuj
 Maximum fill of a carrier	Maksymalne wypełnienie nośnika kabli
 Mean: typical operation	Średnia: typowa praca
 Measure	Zmierz
@@ -1208,6 +1209,7 @@ Middle button	Środkowy przycisk
 Middle of the PV array in the floor plan of the building	Środek instalacji PV w rzucie budynku
 Middle of the PV array in the plant	Środek pola PV w instalacji
 Min. bend radius	Min. promień gięcia
+Minimize	Minimalizuj
 Minimize the ribbon	Minimalizuj wstążkę
 Mirror	Odbij
 Mirror (selection or symbol being placed)	Odbicie lustrzane (zaznaczenie lub umieszczany symbol)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Przywróć wstążkę
 Reset to automatic placement	Przywróć automatyczne rozmieszczenie
 Reset to standard	Przywróć standard
 Restart and update	Uruchom ponownie i zaktualizuj
+Restore down	Przywróć
 Resulting: {} · {} · {} · {} m	Wynik: {} · {} · {} · {} m
 Results of the project check	Wyniki kontroli projektu
 Retry connection	Ponów połączenie

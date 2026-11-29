@@ -1191,6 +1191,7 @@ Markup text	Testo dell'annotazione
 Master data	Dati di base
 Max. pressure	Pressione max.
 Max. width	Larghezza max.
+Maximize	Ingrandisci
 Maximum fill of a carrier	Riempimento massimo di un supporto portacavi
 Mean: typical operation	Media: funzionamento tipico
 Measure	Misura
@@ -1208,6 +1209,7 @@ Middle button	Tasto centrale
 Middle of the PV array in the floor plan of the building	Centro del campo fotovoltaico nella pianta dell'edificio
 Middle of the PV array in the plant	Centro del campo FV nell'impianto
 Min. bend radius	Raggio di curvatura min.
+Minimize	Riduci a icona
 Minimize the ribbon	Riduci la barra multifunzione
 Mirror	Specchia
 Mirror (selection or symbol being placed)	Specchia (selezione o simbolo in fase di posizionamento)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
 Reset to standard	Ripristina standard
 Restart and update	Riavvia e aggiorna
+Restore down	Ripristina
 Resulting: {} · {} · {} · {} m	Risultato: {} · {} · {} · {} m
 Results of the project check	Risultati della verifica del progetto
 Retry connection	Riprova la connessione

@@ -1191,6 +1191,7 @@ Markup text	Markeringstekst
 Master data	Stamdata
 Max. pressure	Maks. tryk
 Max. width	Maks. bredde
+Maximize	Maksimer
 Maximum fill of a carrier	Maksimal fyldning af en kabelbærer
 Mean: typical operation	Middel: typisk drift
 Measure	Mål
@@ -1208,6 +1209,7 @@ Middle button	Midterste knap
 Middle of the PV array in the floor plan of the building	Midten af solcelleanlægget i bygningens plantegning
 Middle of the PV array in the plant	Midten af solcellefeltet i anlægget
 Min. bend radius	Min. bøjningsradius
+Minimize	Minimer
 Minimize the ribbon	Minimér båndet
 Mirror	Spejl
 Mirror (selection or symbol being placed)	Spejlvend (markering eller symbol, der placeres)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering
 Reset to standard	Nulstil til standard
 Restart and update	Genstart og opdater
+Restore down	Gendan
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
 Results of the project check	Resultater af projektkontrollen
 Retry connection	Prøv forbindelsen igen

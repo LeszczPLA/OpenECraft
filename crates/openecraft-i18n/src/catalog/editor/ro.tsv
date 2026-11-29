@@ -1191,6 +1191,7 @@ Markup text	Text de adnotare
 Master data	Date de bază
 Max. pressure	Presiune max.
 Max. width	Lățime max.
+Maximize	Maximizare
 Maximum fill of a carrier	Grad maxim de umplere a unui suport de cabluri
 Mean: typical operation	Medie: funcționare tipică
 Measure	Măsurare
@@ -1208,6 +1209,7 @@ Middle button	Butonul din mijloc
 Middle of the PV array in the floor plan of the building	Mijlocul câmpului fotovoltaic în planul clădirii
 Middle of the PV array in the plant	Mijlocul câmpului PV în instalație
 Min. bend radius	Rază min. de curbură
+Minimize	Minimizare
 Minimize the ribbon	Minimizarea panglicii
 Mirror	Oglindire
 Mirror (selection or symbol being placed)	Oglindire (selecția sau simbolul care se plasează)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Resetarea panglicii
 Reset to automatic placement	Revenire la plasarea automată
 Reset to standard	Resetare la standard
 Restart and update	Repornește și actualizează
+Restore down	Restabilire
 Resulting: {} · {} · {} · {} m	Rezultat: {} · {} · {} · {} m
 Results of the project check	Rezultatele verificării proiectului
 Retry connection	Reîncearcă conexiunea

@@ -1191,6 +1191,7 @@ Markup text	Markeringstext
 Master data	Grunddata
 Max. pressure	Max. tryck
 Max. width	Max. bredd
+Maximize	Maximera
 Maximum fill of a carrier	Högsta fyllnadsgrad för en kabelbärare
 Mean: typical operation	Medel: typisk drift
 Measure	Mät
@@ -1208,6 +1209,7 @@ Middle button	Mittenknapp
 Middle of the PV array in the floor plan of the building	Mitten av solcellsfältet i byggnadens planritning
 Middle of the PV array in the plant	Mitten av solcellsfältet i anläggningen
 Min. bend radius	Min. böjradie
+Minimize	Minimera
 Minimize the ribbon	Minimera menyfliksområdet
 Mirror	Spegelvänd
 Mirror (selection or symbol being placed)	Spegla (markering eller symbol som placeras)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Återställ menyfliksområdet
 Reset to automatic placement	Återställ automatisk placering
 Reset to standard	Återställ till standard
 Restart and update	Starta om och uppdatera
+Restore down	Återställ
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
 Results of the project check	Resultat av projektkontrollen
 Retry connection	Försök ansluta igen

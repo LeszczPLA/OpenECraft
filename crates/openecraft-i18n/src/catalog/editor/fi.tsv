@@ -1191,6 +1191,7 @@ Markup text	Korjausmerkinnän teksti
 Master data	Perustiedot
 Max. pressure	Enimmäispaine
 Max. width	Enimmäisleveys
+Maximize	Suurenna
 Maximum fill of a carrier	Kannattimen suurin täyttöaste
 Mean: typical operation	Keski: tyypillinen käyttö
 Measure	Mittaa
@@ -1208,6 +1209,7 @@ Middle button	Keskipainike
 Middle of the PV array in the floor plan of the building	Aurinkopaneelikentän keskikohta rakennuksen pohjapiirroksessa
 Middle of the PV array in the plant	Aurinkopaneelikentän keskikohta laitoksessa
 Min. bend radius	Pienin taivutussäde
+Minimize	Pienennä
 Minimize the ribbon	Pienennä valintanauha
 Mirror	Peilaa
 Mirror (selection or symbol being placed)	Peilaa (valinta tai sijoitettava symboli)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Palauta valintanauha
 Reset to automatic placement	Palauta automaattinen sijoittelu
 Reset to standard	Palauta vakioasetukset
 Restart and update	Käynnistä uudelleen ja päivitä
+Restore down	Palauta
 Resulting: {} · {} · {} · {} m	Tulos: {} · {} · {} · {} m
 Results of the project check	Projektin tarkistuksen tulokset
 Retry connection	Yritä yhteyttä uudelleen

@@ -93,10 +93,19 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   *View › 3D view in new window* does it for the 3D view, *Page beside the 3D view*
   shows the page and the 3D view side by side on one monitor, *Split right* /
   *Split down* in the pane menu put any tab beside its tabs. The windows belong to their
-  workspace and open where they were, also in saved workspaces; *View › Gather windows*
-  brings them back after a monitor was disconnected. The keys of the commands work in
-  every window, *Show in 3D view* goes to the 3D view where it is
+  workspace and open where they were, also in saved workspaces and when the app starts
+  again: on the same monitor with their size, maximized or full screen as they were,
+  also on monitors of another scale (an upright monitor at 100 % beside a 4K monitor at
+  150 %); the main window no longer opens off screen or tiny after the app was closed
+  while minimized. *View › Gather windows* brings them back after a monitor was
+  disconnected. The keys of the commands work in every window, *Show in 3D view* goes
+  to the 3D view where it is
   ([#268](https://github.com/nilres/OpenECraft/issues/268), [user interface](docs/user-interface.md)).
+- **One title bar:** on Windows and Linux the main window no longer has the title bar
+  of the system above the quick access row: the row is its title bar. Dragging it moves
+  the window, a double click maximizes it, *Minimize*, *Maximize* and *Close* are at its
+  right end and the edges of the window resize it. The windows of panes keep the title
+  bar of the system ([user interface](docs/user-interface.md)).
 - **More room for the 3D view:** the door is opened with *Door open* in the row of
   buttons of the 3D view (and *Layout space › Show*), its angle is in the menu of a
   right click; the title of the panel layout's 3D view (`+CAB1 · 3D`) is drawn over the

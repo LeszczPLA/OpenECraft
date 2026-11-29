@@ -1190,6 +1190,7 @@ Markup text	Текст пометки
 Master data	Основные данные
 Max. pressure	Макс. давление
 Max. width	Макс. ширина
+Maximize	Развернуть
 Maximum fill of a carrier	Максимальное заполнение кабельной конструкции
 Mean: typical operation	Средняя: типичная работа
 Measure	Измерить
@@ -1207,6 +1208,7 @@ Middle button	Средняя кнопка
 Middle of the PV array in the floor plan of the building	Середина фотоэлектрического поля на плане здания
 Middle of the PV array in the plant	Середина фотоэлектрического поля в установке
 Min. bend radius	Мин. радиус изгиба
+Minimize	Свернуть
 Minimize the ribbon	Свернуть ленту
 Mirror	Отразить
 Mirror (selection or symbol being placed)	Отразить (выделенное или размещаемый символ)
@@ -1824,6 +1826,7 @@ Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
 Reset to standard	Сбросить к стандартным
 Restart and update	Перезапустить и обновить
+Restore down	Восстановить
 Resulting: {} · {} · {} · {} m	Итог: {} · {} · {} · {} м
 Results of the project check	Результаты проверки проекта
 Retry connection	Повторить подключение

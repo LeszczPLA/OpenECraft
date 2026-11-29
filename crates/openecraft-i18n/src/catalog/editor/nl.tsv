@@ -1191,6 +1191,7 @@ Markup text	Markeringstekst
 Master data	Stamgegevens
 Max. pressure	Max. druk
 Max. width	Max. breedte
+Maximize	Maximaliseren
 Maximum fill of a carrier	Maximale vulling van een kabeldrager
 Mean: typical operation	Gemiddeld: typisch bedrijf
 Measure	Meten
@@ -1208,6 +1209,7 @@ Middle button	Middelste knop
 Middle of the PV array in the floor plan of the building	Midden van het PV-veld in de plattegrond van het gebouw
 Middle of the PV array in the plant	Midden van het PV-veld in de installatie
 Min. bend radius	Min. buigradius
+Minimize	Minimaliseren
 Minimize the ribbon	Het lint minimaliseren
 Mirror	Spiegelen
 Mirror (selection or symbol being placed)	Spiegelen (selectie of symbool dat wordt geplaatst)
@@ -1825,6 +1827,7 @@ Reset the ribbon	Het lint herstellen
 Reset to automatic placement	Terug naar automatische plaatsing
 Reset to standard	Standaard herstellen
 Restart and update	Opnieuw starten en bijwerken
+Restore down	Vorig formaat
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
 Results of the project check	Resultaten van de projectcontrole
 Retry connection	Verbinding opnieuw proberen
