@@ -2071,6 +2071,7 @@ yellow	жёлтый
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Помещения, двери и устройства с планов, не нашедшие места в монтажном пространстве: {}
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Листов с планами помещений: {}; помещений: {}, дверей: {}, устройств: {}
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
@@ -2245,6 +2246,7 @@ yellow	жёлтый
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} нагревается на своем месте примерно до {} °C, допустимо {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} выходит за стык между створками двери
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} достает до {} из {} шин своей системы сборных шин
+{}: {} rooms, {} doors, {} devices	{}: помещений: {}, дверей: {}, устройств: {}
 {}: {} solenoid coils linked, the valve has {}	{}: связано катушек – {}, у клапана – {}
 {}: {} stands in an inner wall	{}: {} стоит во внутренней стене
 {}: {} stands in the swing of the door in wall {}	{}: {} стоит в зоне открывания двери в стене {}

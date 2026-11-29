@@ -192,9 +192,12 @@ en la pared más cercana, luminarias de techo y detectores de humo en el techo; 
 sin artículo de su tipo figura allí como caja de conexión de aparato. La página de la
 hoja pasa a ser la página de plano de instalación de su nivel. Se dibuja a partir de las
 salas, de modo que una pared, puerta o aparato movido en el espacio de montaje también se
-mueve en la página; la página misma no se edita. La escala es la que dice un texto de la
+mueve en la página, y lo que se arrastra en la página se mueve en el espacio de montaje. La escala es la que dice un texto de la
 hoja (`M 1:50`), si no 1 : 50, o `plan_scale`. Las paredes oblicuas reciben esquinas en
 ángulo recto, y lo que la hoja dibuja junto a sus salas (leyendas, notas) no se importa.
+Una puerta o pared dibujada hasta a un milímetro de su pared se coloca sobre ella. El
+diálogo de la importación dice cuántas hojas son planos y cuántas salas, puertas y
+aparatos contiene cada una.
 
 ## Autodesk Vault
 

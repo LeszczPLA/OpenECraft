@@ -2071,6 +2071,7 @@ yellow	keltainen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
 {} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Pohjapiirroslehtiä: {}; tiloja: {}, ovia: {}, laitteita: {}
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
@@ -2245,6 +2246,7 @@ yellow	keltainen
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} saavuttaa paikallaan noin {} °C, sallittu {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} ulottuu ovilehtien välisen raon yli
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} ulottuu {} kiskoon kiskojärjestelmänsä {} kiskosta
+{}: {} rooms, {} doors, {} devices	{}: tiloja {}, ovia {}, laitteita {}
 {}: {} solenoid coils linked, the valve has {}	{}: {} magneettikelaa linkitetty, venttiilissä on {}
 {}: {} stands in an inner wall	{}: {} on väliseinän sisällä
 {}: {} stands in the swing of the door in wall {}	{}: {} on seinän {} oven kääntöalueella

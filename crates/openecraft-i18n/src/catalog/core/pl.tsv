@@ -2071,6 +2071,7 @@ yellow	żółty
 {} report references converted to report names	Przekonwertowano odwołania do raportów na nazwy raportów: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Pomieszczenia, drzwi i urządzenia z rzutów, które nie znalazły miejsca w przestrzeni montażowej: {}
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Arkusze z rzutami: {}; pomieszczenia: {}, drzwi: {}, urządzenia: {}
 {} single part assignments converted to part lists	Przekonwertowano pojedyncze przypisania artykułów na listy artykułów: {}
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
@@ -2245,6 +2246,7 @@ yellow	żółty
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} osiąga w swoim miejscu ok. {} °C, dopuszczalne {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} wystaje poza szczelinę między skrzydłami drzwi
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} sięga {} z {} szyn swojego systemu szyn zbiorczych
+{}: {} rooms, {} doors, {} devices	{}: pomieszczenia: {}, drzwi: {}, urządzenia: {}
 {}: {} solenoid coils linked, the valve has {}	{}: powiązane cewki elektromagnetyczne: {}, zawór ma {}
 {}: {} stands in an inner wall	{}: {} stoi w ścianie wewnętrznej
 {}: {} stands in the swing of the door in wall {}	{}: {} stoi w polu otwierania drzwi w ścianie {}

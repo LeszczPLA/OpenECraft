@@ -51,18 +51,38 @@ pub fn import_with(bytes: &[u8], options: Options) -> Result<Import, String> {
     Ok(convert::convert_with(&file::File::read(&root), options))
 }
 
-/// What to know about an `.epr` file before it is imported, in sentences: how many
-/// sheets do not fit the drawing area of their page, and each of them with how far
-/// it reaches over the area in percent of it.
+/// What to know about an `.epr` file before it is imported, in sentences, each with
+/// lines of details below it: how many sheets do not fit the drawing area of their
+/// page (each of them with how far it reaches over the area in percent of it), and
+/// the floor plans the parameter `rooms` builds in the layout with their rooms, doors
+/// and devices.
 pub fn notes(bytes: &[u8]) -> Result<Vec<String>, String> {
     let root = chunk::read(bytes)?;
-    let (sheets, over) = convert::oversized(&file::File::read(&root));
+    let file = file::File::read(&root);
+    let (sheets, over) = convert::oversized(&file);
     let percent = |part: f32| ((part * 100.0).round() as i32).max(1);
-    let Some(most) = over.iter().map(|o| percent(o.over)).max() else {
-        return Ok(if sheets > 0 { vec![tr_fmt!("{} of {} sheets do not fit the drawing area of their page", 0, sheets)] } else { Vec::new() });
-    };
-    let mut out = vec![tr_fmt!("{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %", over.len(), sheets, most)];
-    out.extend(over.iter().map(|o| format!("{}: {} %", o.sheet, percent(o.over))));
+    let mut out = Vec::new();
+    match over.iter().map(|o| percent(o.over)).max() {
+        Some(most) => {
+            let mut note = tr_fmt!("{} of {} sheets do not fit the drawing area of their page: they reach over it by up to {} %", over.len(), sheets, most);
+            for o in &over {
+                note.push_str(&format!("\n{}: {} %", o.sheet, percent(o.over)));
+            }
+            out.push(note);
+        }
+        None if sheets > 0 => out.push(tr_fmt!("{} of {} sheets do not fit the drawing area of their page", 0, sheets)),
+        None => {}
+    }
+    let plans = convert::floor_plans(&file);
+    if !plans.is_empty() {
+        let sum = |of: fn(&convert::Seen) -> usize| plans.iter().map(of).sum::<usize>();
+        let mut note = tr_fmt!("{} sheets are floor plans with {} rooms, {} doors and {} devices in them", plans.len(), sum(|p| p.rooms), sum(|p| p.doors), sum(|p| p.devices));
+        for p in &plans {
+            note.push('\n');
+            note.push_str(&tr_fmt!("{}: {} rooms, {} doors, {} devices", p.sheet, p.rooms, p.doors, p.devices));
+        }
+        out.push(note);
+    }
     Ok(out)
 }
 

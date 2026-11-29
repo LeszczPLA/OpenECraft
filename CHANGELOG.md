@@ -5,6 +5,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.4] - unreleased
 
+- **Installation plan pages are edited by dragging:** with the select tool a device is
+  dragged along the walls of its room or across its ceiling, a door or window along its
+  wall and a wall of a room across itself, on the page itself. A door is grabbed at its
+  gap, leaf or swing, and the walls of rooms that share a wall move together. What lies
+  under the pointer and what was clicked is marked. The change is made in the layout, so
+  the floor plan and the 3D view follow
+  ([panel layout](docs/features/panel-layout.md#installation-outlets-switches-lights-and-their-circuits)).
 - **Projects of Elektroplanung:** projects of the freeware program *Elektroplanung*
   (`.epr`) are opened as a project (*File › Import › Import project of another
   program…*, *File › Open*, `import_project`): the plants as functions, the sheets as
@@ -20,7 +27,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (`import_project --inspect` on the command line). On request (`rooms=true`) the
   floor plans among the sheets become a building of the layout: a level with the
   rooms, doors and devices of each sheet, whose page is then the installation plan of
-  that level and follows what is moved in the layout. A message lists what the file
+  that level and follows what is moved in the layout; the import window says how many
+  rooms, doors and devices each floor plan holds. A message lists what the file
   holds and the project does not. Plugins can add importers of further project files
   (`Registry::importer`, with parameters `Registry::importer_with`, with what to know
   about a file before the import `Registry::notes`; requests `import` and `import_notes`

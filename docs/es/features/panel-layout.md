@@ -953,6 +953,16 @@ longitudes de sus cables son las del tendido 3D.
   identificadores, salas y leyenda (en pt, `tag_size`, `room_size`, `legend_size`) y
   los tamaños de los símbolos de equipos y armarios (en %, `symbol_scale`,
   `cabinet_scale`) se ajustan por página.
+  Con la herramienta de selección la página sirve también para cambiar las salas: un
+  dispositivo se arrastra a lo largo de las paredes de su sala (a la más cercana) o por
+  su techo, una puerta o ventana a lo largo de su pared y una pared de una sala
+  perpendicularmente a sí misma, en pasos de 10 mm. Una puerta se agarra por su hueco,
+  su hoja o la línea de su giro, también donde hay un dispositivo dentro del giro. Las
+  salas que comparten una pared tienen allí cada una su propia pared: las paredes de
+  una misma línea que se tocan son una pared del edificio y se mueven juntas.
+  El cambio se hace en el espacio de
+  montaje, de modo que el plano y la vista 3D lo siguen, y se deshace como cualquier
+  otro; una página liberada o bloqueada no se cambia.
 
 ![Página de plano de instalación de una vivienda: salas con puertas y ventanas, dispositivos con sus símbolos de plano girados hacia su muro, identificadores acortados al aspecto de producto](../../images/installation-plan.png)
 

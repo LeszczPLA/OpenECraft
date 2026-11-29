@@ -176,10 +176,12 @@ sheet hang in their rooms as parts of the room installation with their tags – 
 outlets, switches and thermostats on the nearest wall, ceiling lights and smoke alarms
 on the ceiling; a symbol without a part of its kind stands there as a device connection
 box. The page of the sheet becomes the installation plan page of its level. It is drawn
-from the rooms, so a wall, door or device moved in the layout moves on the page too; the
-page itself is not edited. The scale is what a text of the sheet names (`M 1:50`), else
+from the rooms, so a wall, door or device moved in the layout moves on the page too, and
+one dragged on the page moves in the layout. The scale is what a text of the sheet names (`M 1:50`), else
 1 : 50, or `plan_scale`. Slanted walls get corners at right angles, and what the sheet
-draws beside its rooms (legends, notes) is not imported.
+draws beside its rooms (legends, notes) is not imported. A door or a wall drawn up to a
+millimetre beside the wall it belongs to is put onto it. The dialog of the import says
+how many sheets are floor plans and how many rooms, doors and devices each holds.
 
 ## Autodesk Vault
 

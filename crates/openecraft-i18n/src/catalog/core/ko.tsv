@@ -2031,6 +2031,7 @@ yellow	노랑
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
 {} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	시트 {}개가 평면도입니다: 방 {}개, 문 {}개, 장치 {}개
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
@@ -2200,6 +2201,7 @@ yellow	노랑
 {}: {} pins used, the plug parts have {}	{0}: 핀 {1}개 사용됨, 플러그 부품의 핀 수는 {2}개
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {}이(가) 해당 위치에서 약 {} °C에 도달합니다(허용 {} °C)
 {}: {} reaches over the joint between the door leaves	{}: {}이(가) 도어 날개 사이의 이음새에 걸쳐 있습니다
+{}: {} rooms, {} doors, {} devices	{}: 방 {}개, 문 {}개, 장치 {}개
 {}: {} solenoid coils linked, the valve has {}	{0}: 솔레노이드 코일 {1}개 연결됨, 밸브의 솔레노이드는 {2}개
 {}: {} stands in an inner wall	{}: {}이(가) 내벽 안에 있습니다
 {}: {} stands in the swing of the door in wall {}	{}: {}이(가) 벽 {} 문의 개폐 범위에 있습니다

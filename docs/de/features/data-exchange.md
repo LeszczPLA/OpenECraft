@@ -188,10 +188,13 @@ ihren Räumen – Steckdosen, Schalter und Thermostate an der nächsten Wand, De
 und Rauchwarnmelder an der Decke; ein Symbol ohne Artikel seiner Art steht dort als
 Geräteanschlussdose. Die Seite des Blatts wird die Installationsplanseite seiner Ebene.
 Sie wird aus den Räumen gezeichnet, sodass eine im Layout verschobene Wand, Tür oder ein
-verschobenes Gerät sich auch auf der Seite bewegt; die Seite selbst wird nicht
-bearbeitet. Der Maßstab ist, was ein Text des Blatts nennt (`M 1:50`), sonst 1 : 50, oder
+verschobenes Gerät sich auch auf der Seite bewegt, und was auf der Seite gezogen wird,
+bewegt sich im Layout. Der Maßstab ist, was ein Text des Blatts nennt (`M 1:50`), sonst 1 : 50, oder
 `plan_scale`. Schräge Wände bekommen rechtwinklige Ecken, und was das Blatt neben seinen
-Räumen zeichnet (Legenden, Hinweise), wird nicht importiert.
+Räumen zeichnet (Legenden, Hinweise), wird nicht importiert. Eine Tür oder Wand, die bis
+zu einem Millimeter neben ihrer Wand gezeichnet ist, wird auf sie gesetzt. Der Dialog des
+Imports sagt, wie viele Blätter Grundrisse sind und wie viele Räume, Türen und Geräte
+jedes enthält.
 
 ## Autodesk Vault
 

@@ -12,6 +12,9 @@ type Node = (i64, i64);
 /// Parts of a unit two points may differ by to be the same.
 const GRID: f64 = 100.0;
 const EPS: f64 = 0.02;
+/// How far beside its wall a door may be drawn and how far short of the next wall a
+/// wall may end, as a part of the widest opening.
+const DOOR_REACH: f64 = 0.02;
 
 /// A room: its name and the corners of its outline, walls at right angles.
 #[derive(Clone, Debug, PartialEq)]
@@ -88,8 +91,10 @@ fn crossing((a, b): (Q, Q), (c, d): (Q, Q)) -> Option<Q> {
 }
 
 /// The door a curve is the swing of: a quarter circle about the hinge, from the end
-/// of the open leaf to where the closed leaf ends in the wall.
-fn door(curve: &[Q; 4], walls: &[(Q, Q)]) -> Option<(Q, Q, Q)> {
+/// of the open leaf to where the closed leaf ends in the wall. Hinge and closed end
+/// are put onto the wall they are drawn at, not farther from it than `reach`: doors
+/// are not always drawn exactly on their walls. Returns the hinge as drawn too.
+fn door(curve: &[Q; 4], walls: &[(Q, Q)], reach: f64) -> Option<(Q, Q, Q, Q)> {
     let [p0, p1, p2, p3] = *curve;
     // The tangents at the two ends meet in the corner opposite the hinge.
     let (r, s) = (sub(p1, p0), sub(p2, p3));
@@ -104,17 +109,47 @@ fn door(curve: &[Q; 4], walls: &[(Q, Q)]) -> Option<(Q, Q, Q)> {
     if a <= EPS || (a - b).abs() > 0.2 * a.max(b) || dot(sub(p0, hinge), sub(p3, hinge)).abs() > 0.2 * a * b {
         return None;
     }
+    let reach = reach.max(EPS);
+    let near = |a: Q, b: Q| length(sub(a, b)) <= reach;
     // The leaf drawn open is no wall.
-    let leaf = |s: &(Q, Q), end: Q| (same(s.0, hinge) && same(s.1, end)) || (same(s.1, hinge) && same(s.0, end));
-    let in_wall = |end: Q| walls.iter().any(|s| !leaf(s, end) && touches(end, *s));
-    if !walls.iter().any(|s| !leaf(s, p0) && !leaf(s, p3) && touches(hinge, *s)) {
-        return None;
-    }
-    match (in_wall(p0), in_wall(p3)) {
-        (true, false) => Some((hinge, p0, p3)),
-        (false, true) => Some((hinge, p3, p0)),
+    let leaf = |s: &(Q, Q)| [p0, p3].iter().any(|end| (near(s.0, hinge) && near(s.1, *end)) || (near(s.1, hinge) && near(s.0, *end)));
+    // The point of a wall a point is drawn at: an end of the wall before a point along it.
+    let on_wall = |q: Q| {
+        let at = |s: &(Q, Q)| {
+            let (off, t) = beside(q, *s);
+            let along = [s.0[0] + (s.1[0] - s.0[0]) * t, s.0[1] + (s.1[1] - s.0[1]) * t];
+            let end = [s.0, s.1].into_iter().find(|e| near(*e, q));
+            (off <= reach).then_some((end.is_none(), off, end.unwrap_or(along)))
+        };
+        walls.iter().filter(|s| !leaf(s)).filter_map(at).min_by(|a, b| (a.0, a.1).partial_cmp(&(b.0, b.1)).unwrap_or(std::cmp::Ordering::Equal)).map(|found| found.2)
+    };
+    let at_hinge = on_wall(hinge)?;
+    match (on_wall(p0), on_wall(p3)) {
+        (Some(closed), None) => Some((at_hinge, closed, p3, hinge)),
+        (None, Some(closed)) => Some((at_hinge, closed, p0, hinge)),
         _ => None,
     }
+}
+
+/// The walls with their ends put onto the wall they stop just short of or reach just
+/// over: lines are not always drawn up to each other. A wall keeps its direction.
+fn joined(walls: &[(Q, Q)], reach: f64) -> Vec<(Q, Q)> {
+    let onto = |i: usize, q: Q, from: Q| {
+        let others = || walls.iter().enumerate().filter(move |(j, _)| *j != i).map(|(_, w)| *w);
+        if others().any(|w| touches(q, w)) {
+            return q;
+        }
+        // Only along the wall itself.
+        let l = length(sub(q, from)).max(EPS);
+        let straight = |t: &Q| length(sub(*t, q)) <= reach && cross(sub(q, from), sub(*t, q)).abs() <= EPS * l;
+        let ends = others().flat_map(|w| [w.0, w.1]);
+        let along = others().map(|w| {
+            let t = beside(q, w).1;
+            [w.0[0] + (w.1[0] - w.0[0]) * t, w.0[1] + (w.1[1] - w.0[1]) * t]
+        });
+        ends.chain(along).filter(straight).min_by(|a, b| length(sub(*a, q)).total_cmp(&length(sub(*b, q)))).unwrap_or(q)
+    };
+    walls.iter().enumerate().map(|(i, w)| (onto(i, w.0, w.1), onto(i, w.1, w.0))).filter(|(a, b)| !same(*a, *b)).collect()
 }
 
 /// The openings without a door: two ends of walls no other wall touches that face
@@ -267,15 +302,24 @@ pub(super) fn find(lines: &[([f32; 2], [f32; 2])], curves: &[[[f32; 2]; 4]], nam
     let mut walls: Vec<(Q, Q)> = lines.iter().map(|(a, b)| (wide(*a), wide(*b))).filter(|(a, b)| !same(*a, *b)).collect();
     let mut found = Found::default();
     let mut leaves: Vec<(Q, Q)> = Vec::new();
+    // What a door may be drawn beside its wall, and a wall short of the next: a small
+    // part of an opening.
+    let reach = gap as f64 * DOOR_REACH;
+    let drawn = walls.clone();
     for curve in curves {
-        if let Some((hinge, closed, open)) = door(&curve.map(wide), &walls) {
-            found.doors.push(Door { hinge: narrow(hinge), closed: narrow(closed), open: narrow(open) });
-            leaves.push((hinge, open));
+        let Some((hinge, closed, open, at)) = door(&curve.map(wide), &drawn, reach) else { continue };
+        let door = Door { hinge: narrow(hinge), closed: narrow(closed), open: narrow(open) };
+        // A swing drawn twice is one door.
+        if !found.doors.contains(&door) && !same(hinge, closed) {
+            found.doors.push(door);
+            leaves.push((at, open));
             walls.push((hinge, closed));
         }
     }
     // A leaf drawn open is no wall and no end of one.
-    walls.retain(|s| !leaves.iter().any(|l| (same(s.0, l.0) && same(s.1, l.1)) || (same(s.0, l.1) && same(s.1, l.0))));
+    let is = |s: &(Q, Q), l: &(Q, Q)| (same(s.0, l.0) && same(s.1, l.1)) || (same(s.0, l.1) && same(s.1, l.0));
+    walls.retain(|s| !leaves.iter().any(|l| is(s, l)));
+    walls = joined(&walls, reach);
     let bridges = openings(&walls, gap as f64);
     walls.extend(bridges);
     let mut areas = faces(&edges(&walls));

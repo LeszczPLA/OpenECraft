@@ -196,10 +196,13 @@ repères – prises, interrupteurs et thermostats sur le mur le plus proche, pla
 détecteurs de fumée au plafond ; un symbole sans article de son type y figure comme boîte
 de raccordement d'appareil. La page de la feuille devient la page de plan d'installation
 de son niveau. Elle est dessinée à partir des salles : un mur, une porte ou un appareil
-déplacé dans l'espace de montage se déplace donc aussi sur la page ; la page elle-même
-n'est pas modifiée. L'échelle est celle qu'indique un texte de la feuille (`M 1:50`),
+déplacé dans l'espace de montage se déplace donc aussi sur la page, et ce que l'on fait
+glisser sur la page se déplace dans l'espace de montage. L'échelle est celle qu'indique un texte de la feuille (`M 1:50`),
 sinon 1 : 50, ou `plan_scale`. Les murs en biais reçoivent des angles droits, et ce que
-la feuille dessine à côté de ses salles (légendes, remarques) n'est pas importé.
+la feuille dessine à côté de ses salles (légendes, remarques) n'est pas importé. Une
+porte ou un mur dessiné jusqu'à un millimètre à côté de son mur est posé sur celui-ci. La
+boîte de dialogue de l'import dit combien de feuilles sont des plans et combien de
+salles, de portes et d'appareils chacune contient.
 
 ## Autodesk Vault
 

@@ -950,6 +950,16 @@ von dort gelesen, und die Längen ihrer Kabel sind die der 3D-Verlegung.
   und Legende (in pt, `tag_size`, `room_size`, `legend_size`) sowie die Größen der
   Geräte- und Schranksymbole (in %, `symbol_scale`, `cabinet_scale`) werden je Seite
   eingestellt.
+  Mit dem Auswahlwerkzeug werden auf der Seite auch die Räume geändert: Ein Gerät wird
+  an den Wänden seines Raums entlang (auf die nächste) oder über seine Decke gezogen,
+  eine Tür oder ein Fenster an seiner Wand entlang und eine Wand eines Raums quer zu
+  sich, in Schritten von 10 mm. Eine Tür wird an ihrer Öffnung, ihrem Flügel oder der
+  Linie ihres Aufschlags gegriffen, auch wo ein Gerät im Aufschlag liegt. Räume mit
+  gemeinsamer Wand haben dort jeder eine eigene Wand: Die Wände auf einer Linie, die
+  sich berühren, sind eine Wand des Gebäudes und werden zusammen verschoben.
+  Die Änderung wird im Layout gemacht, sodass Grundriss
+  und 3D-Ansicht folgen, und sie wird wie jede andere rückgängig gemacht; eine
+  freigegebene oder gesperrte Seite wird nicht geändert.
 
 ![Installationsplan-Seite einer Wohnung: Räume mit Türen und Fenstern, Betriebsmittel mit ihren zur Wand gedrehten Plansymbolen, Kennzeichen auf den Produktaspekt gekürzt](../../images/installation-plan.png)
 

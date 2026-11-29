@@ -2071,6 +2071,7 @@ yellow	žlutá
 {} report references converted to report names	{} odkazů na výkazy převedeno na názvy výkazů
 {} rooms, doors and devices of floor plans that found no place in the layout	Místnosti, dveře a přístroje z půdorysů, které nenašly místo v montážním prostoru: {}
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	Listy s půdorysy: {}; místnosti: {}, dveře: {}, přístroje: {}
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
@@ -2245,6 +2246,7 @@ yellow	žlutá
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} dosahuje na svém místě asi {} °C, povoleno {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} přesahuje spáru mezi křídly dveří
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} dosahuje na {} z {} přípojnic svého přípojnicového systému
+{}: {} rooms, {} doors, {} devices	{}: místnosti: {}, dveře: {}, přístroje: {}
 {}: {} solenoid coils linked, the valve has {}	{}: propojené cívky: {}, ventil jich má {}
 {}: {} stands in an inner wall	{}: {} stojí ve vnitřní stěně
 {}: {} stands in the swing of the door in wall {}	{}: {} stojí v prostoru otevírání dveří ve stěně {}

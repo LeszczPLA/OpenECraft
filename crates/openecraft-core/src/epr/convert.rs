@@ -631,7 +631,10 @@ impl<'a> Converter<'a> {
                 kind::SYMBOL_TEXT => {
                     let Some(text) = usize::try_from(r.text - 1).ok().and_then(|i| title.texts.get(i)) else { continue };
                     let text = title_text(text, &plant);
-                    let (a, b) = (at(r.pts[0]), at(r.pts[1]));
+                    // A rectangle that reaches over the block ends at its edge: the text
+                    // stays inside the lines.
+                    let inside = |q: Pt| (q.0.clamp(0, 10_000), q.1.clamp(0, 10_000));
+                    let (a, b) = (at(inside(r.pts[0])), at(inside(r.pts[1])));
                     // The rectangle of a text is divided into its lines: one line lies in
                     // its middle, a text that keeps lines free for a long value starts in
                     // the first of them. Forms draw a text about the middle of its line.
@@ -1363,6 +1366,16 @@ pub(super) struct Oversized {
     pub over: f32,
 }
 
+pub(super) use rooms::{floor_plans, Seen};
+
+/// A sheet as the user knows it: its number and name, after its plant when the file
+/// has several.
+fn sheet_label(file: &File, pi: usize, sh: &Sheet) -> String {
+    let number = if sh.sub > 0 { format!("{}.{}", sh.number, sh.sub) } else { sh.number.to_string() };
+    let name = format!("{number} {}", sh.name.trim());
+    if file.plants.len() > 1 { format!("{}, {}", file.plants[pi].name.trim(), name.trim()) } else { name.trim().to_string() }
+}
+
 /// The number of sheets with a drawing, and those of them that do not fit their page.
 pub(super) fn oversized(file: &File) -> (usize, Vec<Oversized>) {
     let mut c = Converter::new(file, Options::default());
@@ -1373,10 +1386,7 @@ pub(super) fn oversized(file: &File) -> (usize, Vec<Oversized>) {
             sheets += 1;
             let Some(((min, max), (a, b))) = c.overflow(pi, sh) else { continue };
             let over = |low: f32, high: f32, from: f32, to: f32| ((from - low).max(0.0) + (high - to).max(0.0)) / (to - from).max(1.0);
-            let number = if sh.sub > 0 { format!("{}.{}", sh.number, sh.sub) } else { sh.number.to_string() };
-            let name = format!("{number} {}", sh.name.trim());
-            let sheet = if file.plants.len() > 1 { format!("{}, {}", plant.name.trim(), name.trim()) } else { name.trim().to_string() };
-            out.push(Oversized { sheet, over: over(min.x, max.x, a.x, b.x).max(over(min.y, max.y, a.y, b.y)) });
+            out.push(Oversized { sheet: sheet_label(file, pi, sh), over: over(min.x, max.x, a.x, b.x).max(over(min.y, max.y, a.y, b.y)) });
         }
     }
     (sheets, out)

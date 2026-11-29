@@ -2071,6 +2071,7 @@ yellow	sárga
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
 {} rooms, doors and devices of floor plans that found no place in the layout	Az alaprajzok helyiségei, ajtói és készülékei, amelyek nem találtak helyet a szerelési térben: {}
 {} s	{} mp
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} lap alaprajz: {} helyiség, {} ajtó és {} készülék van rajtuk
 {} single part assignments converted to part lists	{} egyedi alkatrész-hozzárendelés alkatrészlistává alakítva
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
@@ -2245,6 +2246,7 @@ yellow	sárga
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} a helyén kb. {} °C-ot ér el, megengedett {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} átnyúlik az ajtószárnyak közötti illesztésen
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} {} sínt ér el a gyűjtősín-rendszerének {} sínje közül
+{}: {} rooms, {} doors, {} devices	{}: {} helyiség, {} ajtó, {} készülék
 {}: {} solenoid coils linked, the valve has {}	{}: {} mágnestekercs kapcsolva, a szelepnek {} van
 {}: {} stands in an inner wall	{}: {} egy belső falban áll
 {}: {} stands in the swing of the door in wall {}	{}: {} a(z) {}. fal ajtajának nyitási területén áll

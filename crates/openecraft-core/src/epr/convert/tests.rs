@@ -259,7 +259,7 @@ fn a_drawing_larger_than_the_page_is_scaled_down_on_request() {
 
 #[test]
 fn the_title_block_of_the_file_is_the_form_of_its_pages() {
-    let texts: Vec<u8> = "%Projekt\0Blatt %Seite\0%Owner\r\n\r\n\r\n\0%Prev\0".chars().map(|c| c as u8).collect();
+    let texts: Vec<u8> = "%Projekt\0Blatt %Seite\0%Owner\r\n\r\n\r\n\0%Prev\0%Status\0".chars().map(|c| c as u8).collect();
     let records = [
         record(1, &[(0, 0), (10000, 0)], &[]),
         record(6, &[(0, 0), (5000, 5000)], &[(16, 1), (28, 1)]),
@@ -267,6 +267,8 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
         record(12, &[(0, 5000), (2000, 10000)], &[]),
         record(6, &[(2000, 0), (5000, 10000)], &[(28, 3)]),
         record(6, &[(2000, 5000), (5000, 10000)], &[(28, 4)]),
+        // A rectangle drawn over the lower edge of the block.
+        record(6, &[(6000, 8000), (9000, 11000)], &[(28, 5)]),
     ]
     .concat();
     let title = build("FUS", &Rec::new(16).i32(0, 150).0, &[build("GRS", &records, &[]), build("STR", &texts, &[])]);
@@ -279,7 +281,7 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
 
     let frame = crate::frame::of_page(&got, 0);
     let form = &got.forms.title_blocks[0];
-    assert_eq!((frame.title_block.as_str(), form.items.len(), got.forms.title_blocks.len()), (form.name.as_str(), 6, 1));
+    assert_eq!((frame.title_block.as_str(), form.items.len(), got.forms.title_blocks.len()), (form.name.as_str(), 7, 1));
     // 15 mm high at the bottom of the block, as wide as the border: the form is drawn
     // 287 / 400 as large.
     let scale = 287.0 / 400.0;
@@ -301,6 +303,10 @@ fn the_title_block_of_the_file_is_the_form_of_its_pages() {
     let FormItem::Text { pos, text, size, anchor, .. } = &form.items[4] else { panic!() };
     assert_eq!((text.as_str(), *anchor), ("{prop:project.end_customer}", Anchor::Left));
     assert!((pos.y - (top + 15.0 / 8.0 / scale)).abs() < 0.001 && (size - 3.75 / scale * TITLE_FILL).abs() < 0.001, "{pos:?} {size}");
+    // The text of a rectangle that reaches over the block stays inside the block.
+    let FormItem::Text { pos, size, .. } = &form.items[6] else { panic!() };
+    assert!((pos.y - (top + 13.5 / scale)).abs() < 0.001 && (size - 3.0 / scale * TITLE_FILL).abs() < 0.001, "{pos:?} {size}");
+    assert!(pos.y + size * 1.25 / 2.0 <= 32.0);
     // The sheet before, by its number.
     let FormItem::Text { text, .. } = &form.items[5] else { panic!() };
     assert_eq!((crate::forms::fill(text, &got, 0), crate::forms::fill(text, &got, 1)), (String::new(), "1".to_string()));

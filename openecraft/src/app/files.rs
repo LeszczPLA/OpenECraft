@@ -533,16 +533,20 @@ impl App {
         let mut cancel = false;
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(name.as_str());
-            // What the importer says about the file: a sentence, then its details.
-            if let Some((first, rest)) = notes.split_first() {
-                ui.label(first.as_str());
-                if !rest.is_empty() {
-                    egui::ScrollArea::vertical().id_salt("import_notes").max_height(140.0).show(ui, |ui| {
-                        for note in rest {
-                            ui.weak(note.as_str());
+            // What the importer says about the file: sentences, each with its details.
+            for (i, note) in notes.iter().enumerate() {
+                let mut lines = note.lines();
+                ui.label(lines.next().unwrap_or_default());
+                let details: Vec<&str> = lines.collect();
+                if !details.is_empty() {
+                    egui::ScrollArea::vertical().id_salt(("import_notes", i)).max_height(90.0).show(ui, |ui| {
+                        for line in details {
+                            ui.weak(line);
                         }
                     });
                 }
+            }
+            if !notes.is_empty() {
                 ui.separator();
             }
             for (p, t) in importer.params.iter().zip(texts.iter_mut()) {

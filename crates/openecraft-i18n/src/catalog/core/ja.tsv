@@ -2030,6 +2030,7 @@ yellow	黄
 {} report references converted to report names	レポート参照 {} 件をレポート名に変換しました
 {} rooms, doors and devices of floor plans that found no place in the layout	平面図の部屋、ドア、機器のうち {} 個はレイアウト空間に配置できませんでした
 {} s	{} 秒
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 枚のシートが平面図です: 部屋 {}、ドア {}、機器 {}
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
@@ -2200,6 +2201,7 @@ yellow	黄
 {}: {} pins used, the plug parts have {}	{}: {} ピンを使用していますが、プラグ部品のピン数は {} です
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} の設置位置の温度は約 {} °C です (許容値 {} °C)
 {}: {} reaches over the joint between the door leaves	{}: {} が扉の左右の合わせ目にまたがっています
+{}: {} rooms, {} doors, {} devices	{}: 部屋 {}、ドア {}、機器 {}
 {}: {} solenoid coils linked, the valve has {}	{}: {} 個のソレノイドコイルがリンクされていますが、バルブのソレノイドは {} 個です
 {}: {} stands in an inner wall	{}: {} が内壁の中にあります
 {}: {} stands in the swing of the door in wall {}	{}: {} が壁 {} のドアの開閉範囲にあります

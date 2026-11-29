@@ -26,6 +26,11 @@ fn rectangles_with_a_name_are_rooms() {
     assert_eq!(room(&found, "Wohnen").outline.len(), 4);
     // The leaf is hinged where the quarter circle has its middle and closes in the wall.
     assert_eq!(found.doors, [Door { hinge: [50.0, 40.0], closed: [50.0, 30.0], open: [60.0, 40.0] }]);
+    // A swing drawn a little beside its wall, and drawn twice, is one door in that wall.
+    let beside = swing.map(|q| [q[0] + 0.2, q[1] + 0.1]);
+    let found = find(&lines, &[beside, beside], &names, 20.0);
+    assert_eq!(found.doors, [Door { hinge: [50.0, 40.1], closed: [50.0, 30.1], open: [60.2, 40.1] }]);
+    assert!(find(&lines, &[beside], &names, 2.0).doors.is_empty());
     // A curve that is no swing at a wall is no door.
     let bump = [[20.0, 20.0], [20.0, 10.0], [30.0, 10.0], [32.0, 20.0]];
     assert!(find(&lines, &[bump], &names, 20.0).doors.is_empty());
@@ -59,6 +64,14 @@ fn walls_drawn_as_lines_are_closed_across_doors_and_openings() {
     let bare: Vec<_> = lines.iter().copied().filter(|l| *l != ([60.0, 30.0], [50.0, 30.0])).collect();
     assert_eq!(find(&bare, &[], &names, 15.0).rooms.len(), 3);
     assert_eq!(find(&lines, &[], &names, 15.0).rooms.len(), 2);
+}
+
+#[test]
+fn walls_that_end_just_short_of_each_other_close_a_room() {
+    // The right wall stops a tenth short of the lower one, the upper one reaches over.
+    let lines = [([0.0, 0.0], [50.1, 0.0]), ([50.0, 0.0], [50.0, 39.9]), ([50.0, 40.0], [0.0, 40.0]), ([0.0, 40.0], [0.0, 0.0])];
+    assert_eq!(find(&lines, &[], &[name([20.0, 20.0], "Bad")], 20.0).rooms.len(), 1);
+    assert!(find(&lines, &[], &[name([20.0, 20.0], "Bad")], 1.0).rooms.is_empty());
 }
 
 #[test]

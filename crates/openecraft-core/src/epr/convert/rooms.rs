@@ -92,6 +92,29 @@ fn drawn_plan(sh: &Sheet, gap: f32) -> Found {
     plan::find(&lines, &curves, &names, gap)
 }
 
+/// A floor plan of a file before it is imported: the sheet as the user knows it and
+/// how many rooms, doors and devices in rooms its drawing holds.
+#[derive(Clone, Debug, PartialEq)]
+pub(in crate::epr) struct Seen {
+    pub sheet: String,
+    pub rooms: usize,
+    pub doors: usize,
+    pub devices: usize,
+}
+
+/// The floor plans among the sheets of a file.
+pub(in crate::epr) fn floor_plans(file: &File) -> Vec<Seen> {
+    let mut c = Converter::new(file, Options { rooms: true, ..Default::default() });
+    c.find_plans();
+    let seen = |((pi, si), plan): (&(usize, usize), &FloorPlan)| {
+        let sh = &file.plants[*pi].sheets[*si];
+        let in_room = |pl: &&Placed| plan.found.rooms.iter().any(|r| panel::inside_outline(&r.outline, [mm(pl.pos).x, mm(pl.pos).y]));
+        let devices = sh.placed.iter().filter(|pl| !tag_of(pl, sh).is_empty()).filter(in_room).count();
+        Seen { sheet: sheet_label(file, *pi, sh), rooms: plan.found.rooms.len(), doors: plan.found.doors.len(), devices }
+    };
+    c.plans.iter().map(seen).collect()
+}
+
 /// How far a point is from a wall.
 fn beside(w: &panel::Wall, q: [f32; 2]) -> f32 {
     let d = [w.b[0] - w.a[0], w.b[1] - w.a[1]];

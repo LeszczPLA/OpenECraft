@@ -2071,6 +2071,7 @@ yellow	galben
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} rooms, doors and devices of floor plans that found no place in the layout	{} încăperi, uși și aparate din planuri care nu și-au găsit loc în spațiul de montaj
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} foi sunt planuri cu {} încăperi, {} uși și {} aparate
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
@@ -2245,6 +2246,7 @@ yellow	galben
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} atinge aproximativ {} °C la locul său, permis {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} trece peste îmbinarea dintre canaturile ușii
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} ajunge la {} din cele {} bare ale sistemului său de bare
+{}: {} rooms, {} doors, {} devices	{}: {} încăperi, {} uși, {} aparate
 {}: {} solenoid coils linked, the valve has {}	{}: {} bobine legate, supapa are {}
 {}: {} stands in an inner wall	{}: {} stă într-un perete interior
 {}: {} stands in the swing of the door in wall {}	{}: {} stă în zona de deschidere a ușii din peretele {}

@@ -2071,6 +2071,7 @@ yellow	sarı
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} sayfa kat planı: {} oda, {} kapı ve {} cihaz içeriyor
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
@@ -2245,6 +2246,7 @@ yellow	sarı
 {}: {} reaches about {} °C at its place, allowed {} °C	{0}: {1} bulunduğu yerde yaklaşık {2} °C'ye ulaşıyor, izin verilen {3} °C
 {}: {} reaches over the joint between the door leaves	{}: {} kapı kanatları arasındaki ek yerinin üzerine taşıyor
 {}: {} reaches {} of the {} bars of its busbar system	{}: {}, bara sisteminin baralarından {} tanesine ulaşıyor (toplam {})
+{}: {} rooms, {} doors, {} devices	{}: {} oda, {} kapı, {} cihaz
 {}: {} solenoid coils linked, the valve has {}	{}: {} solenoid bobini ilişkilendirilmiş, valfte {} var
 {}: {} stands in an inner wall	{}: {} bir iç duvarın içinde duruyor
 {}: {} stands in the swing of the door in wall {}	{}: {}, {} numaralı duvardaki kapının açılma alanında

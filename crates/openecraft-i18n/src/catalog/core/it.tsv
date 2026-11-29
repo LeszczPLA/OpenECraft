@@ -2071,6 +2071,7 @@ yellow	giallo
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
 {} rooms, doors and devices of floor plans that found no place in the layout	{} locali, porte e apparecchi di piante che non hanno trovato posto nello spazio di montaggio
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} fogli sono piante con {} locali, {} porte e {} apparecchi
 {} single part assignments converted to part lists	{} assegnazioni di singoli articoli convertite in elenchi di articoli
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
@@ -2245,6 +2246,7 @@ yellow	giallo
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} raggiunge circa {} °C nella sua posizione, consentiti {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} supera la fessura tra le ante della porta
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} raggiunge {} delle {} barre del suo sistema di sbarre
+{}: {} rooms, {} doors, {} devices	{}: {} locali, {} porte, {} apparecchi
 {}: {} solenoid coils linked, the valve has {}	{}: {} bobine collegate, la valvola ne ha {}
 {}: {} stands in an inner wall	{}: {} si trova in una parete interna
 {}: {} stands in the swing of the door in wall {}	{}: {} si trova nell'apertura della porta nella parete {}

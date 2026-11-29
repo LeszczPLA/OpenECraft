@@ -230,7 +230,8 @@ fn the_sheets_that_do_not_fit_are_named_before_the_import() {
     let mut bytes = sample();
     let at = bytes.windows(4).position(|w| w == b"\x99OBJ").unwrap();
     bytes.splice(at..at, wire([(0, 0, 0), (0, 0, 0)], &[(100, 100), (4000, 100)]));
-    let expected = ["1 of 1 sheets do not fit the drawing area of their page: they reach over it by up to 38 %".to_string(), "1 Steuerung: 38 %".to_string()];
+    // The sheets follow their sentence line by line.
+    let expected = ["1 of 1 sheets do not fit the drawing area of their page: they reach over it by up to 38 %\n1 Steuerung: 38 %".to_string()];
     assert_eq!(notes(&bytes).unwrap(), expected);
     assert!(import(&bytes).unwrap().left_out.iter().any(|l| l.contains("1 sheets is larger")));
     // No sheets: nothing to say; no project: no notes.
@@ -327,7 +328,10 @@ fn example_projects() {
             for b in &prj.layout.buildings {
                 for l in &b.levels {
                     let rooms: Vec<String> = crate::panel::buildings::rooms_on(&prj.layout, l.id).iter().map(|ri| &prj.layout.enclosures[*ri]).map(|e| format!("{} {}", e.name, e.items.len())).collect();
-                    eprintln!("{} {} at {}: {rooms:?}", b.name, l.name, l.elevation);
+                    let doors = crate::panel::buildings::rooms_on(&prj.layout, l.id).iter().flat_map(|ri| &prj.layout.enclosures[*ri].items).filter(|i| i.opening == crate::model::panel::Opening::Door).count();
+                    let read = file::File::read(&chunk::read(&bytes).unwrap());
+                    let curves = read.plants.iter().flat_map(|a| &a.sheets).find(|s| s.name.trim().ends_with(l.name.as_str())).map_or(0, |s| s.drawings.iter().filter(|d| d.record.kind == file::kind::CURVE).count());
+                    eprintln!("{} {} at {}: {doors} doors of {curves} curves, {rooms:?}", b.name, l.name, l.elevation);
                 }
             }
             for i in 0..prj.pages.len() {

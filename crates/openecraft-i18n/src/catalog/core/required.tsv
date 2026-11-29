@@ -2315,6 +2315,7 @@ yellow	gelb	jaune	amarillo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
 {} rooms, doors and devices of floor plans that found no place in the layout	{} Räume, Türen und Geräte von Grundrissen, die im Layout keinen Platz gefunden haben	{} salles, portes et appareils de plans qui n'ont pas trouvé de place dans l'espace de montage	{} salas, puertas y aparatos de planos que no encontraron sitio en el espacio de montaje
 {} s	{} s	{} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} Blätter sind Grundrisse mit {} Räumen, {} Türen und {} Geräten darin	{} feuilles sont des plans avec {} salles, {} portes et {} appareils	{} hojas son planos con {} salas, {} puertas y {} aparatos
 {} single part assignments converted to part lists	{} einzelne Artikelzuordnungen in Artikellisten umgewandelt	{} affectations d'article unique converties en listes d'articles	{} asignaciones de artículo único convertidas en listas de artículos
 {} socket outlets, switches, lights and heating elements are not in the schematic	{} Steckdosen, Schalter, Leuchten und Heizelemente sind nicht im Schaltplan	{} prises, interrupteurs, luminaires et éléments chauffants ne sont pas dans le schéma	{} tomas de corriente, interruptores, luminarias y elementos calefactores no están en el esquema
 {} stands outside the plot boundary	{} steht außerhalb der Grundstücksgrenze	{} se trouve hors de la limite du terrain	{} está fuera del límite de la parcela
@@ -2514,6 +2515,7 @@ yellow	gelb	jaune	amarillo
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} erreicht an seinem Platz etwa {} °C, zulässig {} °C	{} : {} atteint environ {} °C à son emplacement, admis {} °C	{}: {} alcanza unos {} °C en su lugar, admisible {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} reicht über die Fuge zwischen den Türflügeln	{} : {} passe par-dessus le joint entre les vantaux de la porte	{}: {} sobrepasa la junta entre las hojas de la puerta
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} erreicht {} der {} Schienen seines Sammelschienensystems	{} : {} atteint {} des {} barres de son jeu de barres	{}: {} alcanza {} de las {} barras de su sistema de embarrado
+{}: {} rooms, {} doors, {} devices	{}: {} Räume, {} Türen, {} Geräte	{} : {} salles, {} portes, {} appareils	{}: {} salas, {} puertas, {} aparatos
 {}: {} solenoid coils linked, the valve has {}	{}: {} Magnetspulen verknüpft, das Ventil hat {}	{} : {} bobines liées, le distributeur en a {}	{}: {} bobinas vinculadas, la válvula tiene {}
 {}: {} stands in an inner wall	{}: {} steht in einer Innenwand	{} : {} se trouve dans un mur intérieur	{}: {} está dentro de una pared interior
 {}: {} stands in shaft {}	{}: {} steht im Schacht {}	{} : {} se trouve dans la gaine {}	{}: {} está en el patinillo {}

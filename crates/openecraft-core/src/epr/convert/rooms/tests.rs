@@ -132,5 +132,8 @@ fn floor_plans_stay_drawings_without_the_option_and_take_a_scale() {
 
     let scale = |words: &str| named_scale(&Sheet { drawings: vec![file::Drawing { record: file::Record { kind: kind::TEXT, ..Default::default() }, text: words.into(), cells: Vec::new() }], ..Default::default() });
     assert_eq!((scale("Maßstab 1 : 100"), scale("M 1:50"), scale("Blatt 11:50"), scale("1:2"), scale("ohne")), (Some(100.0), Some(50.0), None, None, None));
+    // What a file holds is known before it is imported: the device far from any room is not in one.
+    let seen = floor_plans(&house());
+    assert_eq!(seen, [Seen { sheet: "1 Installationsplan EG".into(), rooms: 2, doors: 1, devices: 5 }, Seen { sheet: "2 Installationsplan OG".into(), rooms: 1, doors: 0, devices: 1 }]);
     assert_eq!((part_for("Steckdose", "CEE"), part_for("Schaltersymbole Bus", "Dimmer"), part_for("Motorsymbole", "")), (("GEN.SOCKET-CEE-16-5P", true), ("GEN.DIM-LED-UP", true), (CONNECTION_BOX, false)));
 }

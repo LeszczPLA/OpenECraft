@@ -2071,6 +2071,7 @@ yellow	gul
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} ark er plantegninger med {} rum, {} døre og {} apparater
 {} single part assignments converted to part lists	{} enkelte artikeltildelinger konverteret til artikellister
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
@@ -2245,6 +2246,7 @@ yellow	gul
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} når ca. {} °C på sin plads, tilladt {} °C
 {}: {} reaches over the joint between the door leaves	{}: {} går hen over fugen mellem dørfløjene
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} når {} af de {} skinner i sit skinnesystem
+{}: {} rooms, {} doors, {} devices	{}: {} rum, {} døre, {} apparater
 {}: {} solenoid coils linked, the valve has {}	{}: {} magnetspoler tilknyttet, ventilen har {}
 {}: {} stands in an inner wall	{}: {} står i en indervæg
 {}: {} stands in the swing of the door in wall {}	{}: {} står i dørens svingområde i væg {}

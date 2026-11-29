@@ -2028,6 +2028,7 @@ yellow	黄色
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s
+{} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} 页是平面图，其中有 {} 个房间、{} 个门和 {} 个设备
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
@@ -2197,6 +2198,7 @@ yellow	黄色
 {}: {} pins used, the plug parts have {}	{}：已使用 {} 个插针，插头部件只有 {} 个
 {}: {} reaches about {} °C at its place, allowed {} °C	{}：{} 在其位置处约达 {} °C，允许 {} °C
 {}: {} reaches over the joint between the door leaves	{}：{} 跨过了门扇之间的连接处
+{}: {} rooms, {} doors, {} devices	{}：{} 个房间，{} 个门，{} 个设备
 {}: {} solenoid coils linked, the valve has {}	{}：已关联 {} 个电磁线圈，该阀有 {} 个
 {}: {} stands in an inner wall	{}：{} 位于内墙中
 {}: {} stands in the swing of the door in wall {}	{}：{} 位于墙 {} 门的开启范围内

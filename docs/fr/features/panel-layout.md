@@ -976,6 +976,16 @@ partir de là, et les longueurs de leurs câbles sont celles du routage 3D.
   repères, des pièces et de la légende (en pt, `tag_size`, `room_size`,
   `legend_size`) ainsi que les tailles des symboles d'appareils et d'armoires (en %,
   `symbol_scale`, `cabinet_scale`) se règlent par page.
+  Avec l'outil de sélection, la page sert aussi à modifier les salles : un appareil se
+  fait glisser le long des murs de sa salle (sur le plus proche) ou sur son plafond,
+  une porte ou une fenêtre le long de son mur et un mur d'une salle perpendiculairement
+  à lui-même, par pas de 10 mm. Une porte se saisit par son ouverture, son vantail ou
+  la ligne de son débattement, même là où un appareil se trouve dans le débattement.
+  Les salles qui partagent un mur y ont chacune leur propre mur : les murs d'une même
+  ligne qui se touchent forment un mur du bâtiment et se déplacent ensemble.
+  La modification est faite dans l'espace de montage, si
+  bien que le plan et la vue 3D suivent, et elle s'annule comme toute autre ; une page
+  validée ou verrouillée n'est pas modifiée.
 
 ![Page de plan d'installation d'un appartement : salles avec portes et fenêtres, appareils avec leurs symboles de plan tournés vers leur mur, repères réduits à l'aspect produit](../../images/installation-plan.png)
 
