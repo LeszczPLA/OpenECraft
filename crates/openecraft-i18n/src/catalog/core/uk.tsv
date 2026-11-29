@@ -132,6 +132,7 @@ Bridge rectifier block	Мостовий випрямляч (блок)
 Bridge rectifier, form B	Мостовий випрямляч, форма B
 Bridge rectifier, form C	Мостовий випрямляч, форма C
 Bridge rectifier, form D	Мостовий випрямляч, форма D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Побудувати плани приміщень з аркушів як будівлю з рівнями та приміщеннями в монтажному просторі, з їхніми дверима та пристроями; такий аркуш стає сторінкою плану інсталяції свого рівня
 Buildings, levels and shafts	Будівлі, поверхи та шахти
 Bundle	Пучок
 Bundle list	Перелік пучків
@@ -1446,6 +1447,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Солемір
 Save reviews	Зберігати рецензії
 Scale 1:{}	Масштаб 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Масштаб планів приміщень, 1 : n (типово: те, що вказано в тексті аркуша, наприклад M 1:50, інакше 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Зменшувати аркуші, креслення яких більше за область креслення сторінки, щоб вони вмістилися
 Scaling maximum	Максимум масштабування
 Scaling minimum	Мінімум масштабування
@@ -1688,6 +1690,7 @@ The formula ends too early	Формула закінчується занадт�
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид пристроїв, намальованих на планах приміщень як {}: вони стоять у своїх приміщеннях як коробки підключення пристроїв
 The last page cannot be deleted	Останню сторінку не можна видалити
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
 The macro box has no items left	У рамці макросу не залишилося елементів
@@ -1714,6 +1717,7 @@ The revision is not in review	Ревізія не на рецензуванні
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Приміщення з рядом шаф і насосами: двигуни насосів, живлені через кабельні вводи в дахах шаф, насос і бак на підлозі, кульові крани та манометр на стіні, а також труби DN25 водяного контуру, прокладені в 3D уздовж траси трубопроводу на стіні.
 The row lies on a released page	Рядок лежить на затвердженій сторінці
 The scheme needs a name	Схемі потрібна назва
+The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
 The symbol has no name.	Символ не має назви.
@@ -1882,6 +1886,7 @@ Wavemeter	Хвилемір
 Wearing part	Швидкозношувана деталь
 Weld stud	Приварна шпилька
 Wetted material	Матеріал, що контактує із середовищем
+What the floor plan sheets draw beside their rooms, such as legends and notes	Те, що аркуші планів приміщень малюють поруч зі своїми приміщеннями, наприклад легенди та примітки
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Де продовжуються проводи, що закінчуються на посиланні ({}): жодне посилання іншого аркуша не вказує назад
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Яке посилання продовжує провід на іншому аркуші: пар посилань, з'єднаних за порядком: {}
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Хто затвердив останню зміну (перевірка); {rev.2.approved_by}: попередню
@@ -2064,6 +2069,7 @@ yellow	жовтий
 {} poles	Полюсів: {}
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
+{} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки

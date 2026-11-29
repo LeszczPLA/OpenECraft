@@ -166,6 +166,7 @@ Bridge rectifier, form B	Brückengleichrichter, Form B	Pont redresseur, forme B	
 Bridge rectifier, form C	Brückengleichrichter, Form C	Pont redresseur, forme C	Puente rectificador, forma C
 Bridge rectifier, form D	Brückengleichrichter, Form D	Pont redresseur, forme D	Puente rectificador, forma D
 Buffer tank with four nozzles	Pufferspeicher mit vier Anschlüssen	Ballon tampon à quatre piquages	Depósito de inercia con cuatro conexiones
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Die Grundrisse der Blätter als Gebäude mit Ebenen und Räumen im Layout aufbauen, mit ihren Türen und Geräten; ein solches Blatt wird die Installationsplanseite seiner Ebene	Construire les plans des feuilles comme un bâtiment avec niveaux et salles dans l'espace de montage, avec leurs portes et appareils ; une telle feuille devient la page de plan d'installation de son niveau	Construir los planos de las hojas como un edificio con niveles y salas en el espacio de montaje, con sus puertas y aparatos; una hoja así pasa a ser la página de plano de instalación de su nivel
 Building entries go into the outer walls of a room	Hauseinführungen kommen in die Außenwände eines Raums	Les entrées de bâtiment se placent dans les murs extérieurs d'une salle	Las entradas al edificio van en las paredes exteriores de una sala
 Building the netlists	Netzlisten werden erstellt	Construction des listes de réseaux	Creando las listas de redes
 Building {} is defined more than once	Gebäude {} ist mehrfach definiert	Le bâtiment {} est défini plusieurs fois	El edificio {} está definido más de una vez
@@ -1609,6 +1610,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Salzgehaltmesser	Salinomètre	Salinómetro
 Save reviews	Prüfungen speichern	Enregistrer les révisions	Guardar revisiones
 Scale 1:{}	Maßstab 1:{}	Échelle 1:{}	Escala 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Maßstab der Grundrisse, 1 : n (Standard: was ein Text des Blatts nennt, etwa M 1:50, sonst 50)	Échelle des plans, 1 : n (par défaut : ce qu'indique un texte de la feuille, par exemple M 1:50, sinon 50)	Escala de los planos, 1 : n (por defecto: lo que dice un texto de la hoja, como M 1:50, si no 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Blätter, deren Zeichnung größer ist als die Zeichenfläche der Seite, passend verkleinern	Réduire les feuilles dont le dessin est plus grand que la zone de dessin de la page pour qu'elles y tiennent	Reducir las hojas cuyo dibujo es mayor que el área de dibujo de la página para que quepan
 Scale {}	Maßstab {}	Échelle {}	Escala {}
 Scale {} (fitted)	Maßstab {} (eingepasst)	Échelle {} (ajustée)	Escala {} (ajustada)
@@ -1882,6 +1884,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The inner wall leaves the room	Die Innenwand verlässt den Raum	Le mur intérieur sort de la salle	La pared interior sale de la sala
 The installation page of {} is full	Die Installationsseite von {} ist voll	La page d'installation de {} est pleine	La página de instalación de {} está llena
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Die Art der in Grundrissen als {} gezeichneten Geräte: sie stehen in ihren Räumen als Geräteanschlussdosen	Le type des appareils dessinés comme {} dans les plans : ils figurent dans leurs salles comme boîtes de raccordement d'appareil	El tipo de los aparatos dibujados como {} en los planos: figuran en sus salas como cajas de conexión de aparato
 The last page cannot be deleted	Die letzte Seite kann nicht gelöscht werden	La dernière page ne peut pas être supprimée	La última página no se puede eliminar
 The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de plan	El nivel no tiene plano
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
@@ -1917,6 +1920,7 @@ The room of the line-up with its pumps: pump motors fed through cable glands in 
 The row lies on a released page	Die Zeile liegt auf einer freigegebenen Seite	La ligne se trouve sur une page validée	La fila está en una página liberada
 The scale of the floor plan must be greater than 0	Der Maßstab des Grundrisses muss größer als 0 sein	L'échelle du plan doit être supérieure à 0	La escala del plano debe ser mayor que 0
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
+The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The symbol has no connection points.	Das Symbol hat keine Anschlusspunkte.	Le symbole n'a aucun point de connexion.	El símbolo no tiene puntos de conexión.
 The symbol has no name.	Das Symbol hat keinen Namen.	Le symbole n'a pas de nom.	El símbolo no tiene nombre.
@@ -2100,6 +2104,7 @@ Wavemeter	Wellenlängenmesser	Ondemètre	Ondámetro
 Wearing part	Verschleißteil	Pièce d'usure	Pieza de desgaste
 Weld stud	Schweißbolzen	Goujon soudé	Espárrago soldado
 Wetted material	Werkstoff medienberührt	Matériau en contact avec le fluide	Material en contacto con el medio
+What the floor plan sheets draw beside their rooms, such as legends and notes	Was die Grundrissblätter neben ihren Räumen zeichnen, etwa Legenden und Hinweise	Ce que les feuilles de plan dessinent à côté de leurs salles, par exemple légendes et remarques	Lo que las hojas de plano dibujan junto a sus salas, como leyendas y notas
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Wo {} Leitungen weitergehen, die an einem Verweis enden: kein Verweis des anderen Blatts zeigt zurück	Où continuent {} fils qui se terminent sur un renvoi : aucun renvoi de l'autre feuille ne pointe en retour	Dónde continúan {} cables que terminan en una referencia: ninguna referencia de la otra hoja apunta de vuelta
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Welcher Verweis eine Leitung auf dem anderen Blatt fortsetzt: {} Paare von Verweisen wurden in ihrer Reihenfolge verbunden	Quel renvoi continue un fil sur l'autre feuille : {} paires de renvois ont été reliées dans leur ordre	Qué referencia continúa un cable en la otra hoja: {} pares de referencias se unieron en su orden
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Wer die letzte Revision freigegeben hat (Prüfung); {rev.2.approved_by}: die davor	Qui a approuvé la dernière révision (revue) ; {rev.2.approved_by} : la précédente	Quién aprobó la última revisión (revisión); {rev.2.approved_by}: la anterior
@@ -2308,6 +2313,7 @@ yellow	gelb	jaune	amarillo
 {} poles	{} Pole	{} pôles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
+{} rooms, doors and devices of floor plans that found no place in the layout	{} Räume, Türen und Geräte von Grundrissen, die im Layout keinen Platz gefunden haben	{} salles, portes et appareils de plans qui n'ont pas trouvé de place dans l'espace de montage	{} salas, puertas y aparatos de planos que no encontraron sitio en el espacio de montaje
 {} s	{} s	{} s	{} s
 {} single part assignments converted to part lists	{} einzelne Artikelzuordnungen in Artikellisten umgewandelt	{} affectations d'article unique converties en listes d'articles	{} asignaciones de artículo único convertidas en listas de artículos
 {} socket outlets, switches, lights and heating elements are not in the schematic	{} Steckdosen, Schalter, Leuchten und Heizelemente sind nicht im Schaltplan	{} prises, interrupteurs, luminaires et éléments chauffants ne sont pas dans le schéma	{} tomas de corriente, interruptores, luminarias y elementos calefactores no están en el esquema

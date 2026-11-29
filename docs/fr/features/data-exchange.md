@@ -184,6 +184,23 @@ l'import, un message indique ce que le fichier contient et que le projet ne cont
 par exemple les renvois reliés d'après leur ordre ou restés sans autre extrémité. Le
 format de fichier est décrit dans `docs/epr-format.md` du dépôt.
 
+**Plans comme salles** (*Construire les plans … dans l'espace de montage* dans la boîte
+de dialogue de l'import, `rooms=true` en ligne de commande) : une feuille sans fils dont
+le dessin entoure des salles nommées contenant des appareils devient un niveau d'un
+bâtiment dans l'espace de montage, un bâtiment par installation avec les feuilles comme
+niveaux de bas en haut. Les lignes et les rectangles sont les murs, un texte à
+l'intérieur nomme la salle, une courbe contre un mur est le débattement d'une porte, et
+deux extrémités de murs qui se font face sont une ouverture. Les symboles de la feuille
+sont posés dans leurs salles comme articles de l'installation des salles, avec leurs
+repères – prises, interrupteurs et thermostats sur le mur le plus proche, plafonniers et
+détecteurs de fumée au plafond ; un symbole sans article de son type y figure comme boîte
+de raccordement d'appareil. La page de la feuille devient la page de plan d'installation
+de son niveau. Elle est dessinée à partir des salles : un mur, une porte ou un appareil
+déplacé dans l'espace de montage se déplace donc aussi sur la page ; la page elle-même
+n'est pas modifiée. L'échelle est celle qu'indique un texte de la feuille (`M 1:50`),
+sinon 1 : 50, ou `plan_scale`. Les murs en biais reçoivent des angles droits, et ce que
+la feuille dessine à côté de ses salles (légendes, remarques) n'est pas importé.
+
 ## Autodesk Vault
 
 OpenECraft se connecte à Autodesk Vault Professional 2025.2 ou plus récent par la

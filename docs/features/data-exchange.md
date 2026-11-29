@@ -166,6 +166,21 @@ allows. After the import a message lists what the file holds and the
 project does not, such as references that were joined by their order or found no other
 end. The file format is described in `docs/epr-format.md` of the repository.
 
+**Floor plans as rooms** (*Build the floor plans … in the layout* in the dialog of the
+import, `rooms=true` on the command line): a sheet without wires whose drawing closes
+named rooms in with devices in them becomes a level of a building in the layout, one
+building per plant with the sheets as its levels from the lowest up. Lines and
+rectangles are the walls, a text inside names the room, a curve at a wall is the swing of
+a door, and two ends of walls that face each other are an opening. The symbols of the
+sheet hang in their rooms as parts of the room installation with their tags – socket
+outlets, switches and thermostats on the nearest wall, ceiling lights and smoke alarms
+on the ceiling; a symbol without a part of its kind stands there as a device connection
+box. The page of the sheet becomes the installation plan page of its level. It is drawn
+from the rooms, so a wall, door or device moved in the layout moves on the page too; the
+page itself is not edited. The scale is what a text of the sheet names (`M 1:50`), else
+1 : 50, or `plan_scale`. Slanted walls get corners at right angles, and what the sheet
+draws beside its rooms (legends, notes) is not imported.
+
 ## Autodesk Vault
 
 OpenECraft connects to Autodesk Vault Professional 2025.2 or newer through the Vault

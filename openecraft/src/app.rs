@@ -274,6 +274,16 @@ struct Message {
     level: crate::style::Level,
 }
 
+/// The file of another program that is imported: what was chosen for the parameters
+/// of its importer so far and what the importer says about the file.
+struct ImportForm {
+    importer: openecraft_api::Importer,
+    name: String,
+    bytes: Vec<u8>,
+    texts: Vec<String>,
+    notes: Vec<String>,
+}
+
 pub struct App {
     /// The open project with its history, analysis and saved state.
     session: Session,
@@ -370,9 +380,8 @@ pub struct App {
     frame_stats: crate::frame_stats::FrameStats,
     /// Export whose parameters are being entered: exporter, language, text per parameter.
     export_form: Option<(openecraft_api::Exporter, Option<String>, Vec<String>)>,
-    /// The file of another program that is imported, what was chosen for the
-    /// parameters of its importer so far and what the importer says about the file.
-    import_form: Option<(openecraft_api::Importer, String, Vec<u8>, Vec<String>, Vec<String>)>,
+    /// The file of another program whose import is being set up.
+    import_form: Option<ImportForm>,
     /// Binding whose new shortcut is being recorded.
     recording: Option<&'static str>,
     show_cables: bool,

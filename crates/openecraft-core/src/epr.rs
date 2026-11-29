@@ -7,6 +7,7 @@
 mod chunk;
 mod convert;
 mod file;
+mod plan;
 mod symbol;
 
 use crate::model::Project;
@@ -26,6 +27,13 @@ pub struct Options {
     /// A sheet whose drawing is larger than the drawing area of its page is scaled
     /// down to fit.
     pub fit: bool,
+    /// The floor plans among the sheets become buildings of the layout: a level with
+    /// the rooms, doors and devices of each, and its page the installation plan of
+    /// that level.
+    pub rooms: bool,
+    /// Scale of the floor plans, 1 : n; 0 takes what a text of the sheet names
+    /// (`M 1:50`), else 1 : 50.
+    pub plan_scale: f32,
 }
 
 /// Whether the bytes are a project of Elektroplanung.

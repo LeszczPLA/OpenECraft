@@ -128,6 +128,7 @@ Bridge rectifier block	브리지 정류기(블록)
 Bridge rectifier, form B	브리지 정류기, B형
 Bridge rectifier, form C	브리지 정류기, C형
 Bridge rectifier, form D	브리지 정류기, D형
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	시트의 평면도를 레이아웃 공간에 층과 방이 있는 건물로, 문과 장치와 함께 만듭니다. 이 시트는 해당 층의 설치 평면도 페이지가 됩니다
 Bundle	번들
 Bundle list	번들 목록
 Bundle Ø {} mm	번들 Ø {} mm
@@ -1418,6 +1419,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	염도계
 Save reviews	검토 저장
 Scale 1:{}	축척 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	평면도의 축척, 1 : n (기본값: 시트의 텍스트에 표시된 값, 예: M 1:50, 없으면 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	도면이 페이지의 도면 영역보다 큰 시트를 맞도록 축소
 Scaling maximum	스케일링 최대값
 Scaling minimum	스케일링 최소값
@@ -1655,6 +1657,7 @@ The folder {} already holds the project {}: a split project needs a folder of it
 The formula ends too early	수식이 너무 일찍 끝납니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
 The item is no frame in an opening of a side wall	이 항목은 측벽 개구부에 있는 프레임이 아닙니다
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	평면도에서 {}(으)로 그려진 장치의 종류: 방에서는 장치 연결 상자로 배치됩니다
 The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니다
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	다단 단자의 단: 번호가 같은 단자를 순서대로 단에 배치했습니다
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
@@ -1676,6 +1679,7 @@ The revision is not in review	개정이 검토 중이 아닙니다
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	열 배치와 펌프가 있는 방: 외함 지붕의 케이블 글랜드를 통해 전원을 받는 펌프 모터, 바닥에 놓인 펌프와 탱크, 벽의 볼 밸브와 압력계, 벽의 배관 경로를 따라 3D로 배선된 물 회로의 DN25 배관.
 The row lies on a released page	행이 릴리스된 페이지에 있습니다
 The scheme needs a name	스키마에는 이름이 필요합니다
+The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
 The symbol has no connection points.	심볼에 연결 지점이 없습니다.
 The symbol has no name.	심볼에 이름이 없습니다.
@@ -1844,6 +1848,7 @@ Wavemeter	파장계
 Wearing part	소모품
 Weld stud	용접 스터드
 Wetted material	접액부 재질
+What the floor plan sheets draw beside their rooms, such as legends and notes	평면도 시트가 방 옆에 그린 것, 예: 범례와 메모
 Where {} wires that end on a reference continue: no reference of the other sheet points back	참조에서 끝나는 전선 {}개가 이어지는 곳: 다른 시트에 되돌아오는 참조가 없습니다
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	다른 시트에서 어느 참조가 전선을 계속하는지: 참조 {}쌍을 순서대로 연결했습니다
 Who approved the last revision (review); {rev.2.approved_by}: the one before	마지막 개정 승인자(검토). {rev.2.approved_by}: 그 이전
@@ -2024,6 +2029,7 @@ yellow	노랑
 {} poles	{}극
 {} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
+{} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다

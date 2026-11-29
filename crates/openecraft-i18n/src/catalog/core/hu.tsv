@@ -132,6 +132,7 @@ Bridge rectifier block	Hídegyenirányító (blokk)
 Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
 Buildings, levels and shafts	Épületek, szintek és aknák
 Bundle	Köteg
 Bundle list	Kötegek listája
@@ -1446,6 +1447,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Sótartalommérő
 Save reviews	Véleményezések mentése
 Scale 1:{}	Méretarány 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Az alaprajzok méretaránya, 1 : n (alapértelmezés: amit a lap egy szövege megad, pl. M 1:50, különben 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Azoknak a lapoknak a lekicsinyítése, amelyek rajza nagyobb az oldal rajzterületénél, hogy elférjenek
 Scaling maximum	Skálázási maximum
 Scaling minimum	Skálázási minimum
@@ -1688,6 +1690,7 @@ The formula ends too early	A képlet túl korán véget ér
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta
 The item is no frame in an opening of a side wall	Az elem nem egy oldalfal nyílásában lévő keret
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Az alaprajzokon {} jellel rajzolt készülékek fajtája: helyiségeikben készülékcsatlakozó dobozként állnak
 The last page cannot be deleted	Az utolsó oldal nem törölhető
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
 The macro box has no items left	A makródoboznak nem maradt eleme
@@ -1714,6 +1717,7 @@ The revision is not in review	A revízió nincs véleményezés alatt
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A szekrénysor helyisége a szivattyúival: a szivattyúmotorok a szekrénytetők kábeltömszelencéin át kapnak tápot, egy szivattyú és egy tartály a padlón, golyóscsapok és egy nyomásmérő a falon, a vízkör DN25-ös csövei pedig 3D-ben egy fali csővezeték-nyomvonal mentén haladnak.
 The row lies on a released page	A sor kiadott oldalon van
 The scheme needs a name	A sémához név szükséges
+The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
 The subproject needs a name	Az alprojekthez név szükséges
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
 The symbol has no name.	A szimbólumnak nincs neve.
@@ -1882,6 +1886,7 @@ Wavemeter	Hullámhosszmérő
 Wearing part	Kopóalkatrész
 Weld stud	Hegesztőcsap
 Wetted material	Közeggel érintkező anyag
+What the floor plan sheets draw beside their rooms, such as legends and notes	Amit az alaprajzlapok a helyiségeik mellé rajzolnak, például jelmagyarázatok és megjegyzések
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Hol folytatódik {} hivatkozáson végződő vezeték: a másik lap egyik hivatkozása sem mutat vissza
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Melyik hivatkozás folytat egy vezetéket a másik lapon: {} hivatkozáspár a sorrendje szerint lett összekötve
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Ki hagyta jóvá az utolsó revíziót (ellenőrzés); {rev.2.approved_by}: az azt megelőzőt
@@ -2064,6 +2069,7 @@ yellow	sárga
 {} poles	{} pólus
 {} protective devices of the mains have no breaking capacity data	A hálózat {} védőkészülékének nincs megszakítóképesség-adata
 {} report references converted to report names	{} kimutatáshivatkozás kimutatásnévvé alakítva
+{} rooms, doors and devices of floor plans that found no place in the layout	Az alaprajzok helyiségei, ajtói és készülékei, amelyek nem találtak helyet a szerelési térben: {}
 {} s	{} mp
 {} single part assignments converted to part lists	{} egyedi alkatrész-hozzárendelés alkatrészlistává alakítva
 {} stands outside the plot boundary	{} a telekhatáron kívül áll

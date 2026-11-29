@@ -17,7 +17,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   reference goes on at the reference of the other sheet that points back. Sheets larger
   than their page are scaled down on request (`fit=true`): the dialog of the import says
   how many sheets do not fit and by how many percent each reaches over its drawing area
-  (`import_project --inspect` on the command line). A message lists what the file
+  (`import_project --inspect` on the command line). On request (`rooms=true`) the
+  floor plans among the sheets become a building of the layout: a level with the
+  rooms, doors and devices of each sheet, whose page is then the installation plan of
+  that level and follows what is moved in the layout. A message lists what the file
   holds and the project does not. Plugins can add importers of further project files
   (`Registry::importer`, with parameters `Registry::importer_with`, with what to know
   about a file before the import `Registry::notes`; requests `import` and `import_notes`

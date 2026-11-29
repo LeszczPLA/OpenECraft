@@ -123,7 +123,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (netlists, boards as devices and symbol libraries of KiCad), `freecad` (the panel
    layout as a FreeCAD macro, device positions from a FreeCAD document), `epr` (projects
    of Elektroplanung read as a project: the container, its records, the drawing of a
-   symbol for a placed symbol, the conversion; `docs/epr-format.md`).
+   symbol for a placed symbol, the conversion, the rooms and doors in the drawing of a
+   floor plan and their building in the layout; `docs/epr-format.md`).
 8. Project files, sharing, verification: `archive`, `storage` (the project as a set of
    files: the split format for version control), `share` (share links: the project in
    the address of the web editor), `collab`, `projects`, `verify`, `sample`,

@@ -177,6 +177,22 @@ Import nennt eine Meldung, was die Datei enthält und das Projekt nicht, etwa Ve
 die nach ihrer Reihenfolge verbunden wurden oder kein anderes Ende gefunden haben. Das
 Dateiformat ist in `docs/epr-format.md` des Repositorys beschrieben.
 
+**Grundrisse als Räume** (*Die Grundrisse … im Layout aufbauen* im Dialog des Imports,
+`rooms=true` auf der Kommandozeile): Ein Blatt ohne Leitungen, dessen Zeichnung benannte
+Räume mit Geräten darin umschließt, wird eine Ebene eines Gebäudes im Layout, ein Gebäude
+je Anlage mit den Blättern als Ebenen von unten nach oben. Linien und Rechtecke sind die
+Wände, ein Text darin benennt den Raum, eine Kurve an einer Wand ist der Aufschlag einer
+Tür, und zwei Wandenden, die einander gegenüberliegen, sind eine Öffnung. Die Symbole des
+Blatts hängen mit ihren Betriebsmittelkennzeichen als Artikel der Rauminstallation in
+ihren Räumen – Steckdosen, Schalter und Thermostate an der nächsten Wand, Deckenleuchten
+und Rauchwarnmelder an der Decke; ein Symbol ohne Artikel seiner Art steht dort als
+Geräteanschlussdose. Die Seite des Blatts wird die Installationsplanseite seiner Ebene.
+Sie wird aus den Räumen gezeichnet, sodass eine im Layout verschobene Wand, Tür oder ein
+verschobenes Gerät sich auch auf der Seite bewegt; die Seite selbst wird nicht
+bearbeitet. Der Maßstab ist, was ein Text des Blatts nennt (`M 1:50`), sonst 1 : 50, oder
+`plan_scale`. Schräge Wände bekommen rechtwinklige Ecken, und was das Blatt neben seinen
+Räumen zeichnet (Legenden, Hinweise), wird nicht importiert.
+
 ## Autodesk Vault
 
 OpenECraft verbindet sich über die Vault Data API (REST,

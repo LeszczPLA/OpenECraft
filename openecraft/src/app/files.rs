@@ -520,13 +520,13 @@ impl App {
             let texts = importer.params.iter().map(|_| String::new()).collect();
             // A file the importer cannot read says so when it is imported.
             let notes = importer.notes_of(&loaded.bytes).unwrap_or_default();
-            self.import_form = Some((importer, name.to_string(), loaded.bytes.clone(), texts, notes));
+            self.import_form = Some(ImportForm { importer, name: name.to_string(), bytes: loaded.bytes.clone(), texts, notes });
         }
     }
 
     /// The window with the parameters of an import.
     pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
-        let Some((importer, name, bytes, mut texts, notes)) = self.import_form.take() else { return };
+        let Some(ImportForm { importer, name, bytes, mut texts, notes }) = self.import_form.take() else { return };
         let (window, esc) = self.dialogs.window(ctx, text(&importer.title).to_string(), "import_parameters", None);
         let mut open = !esc;
         let mut run = false;
@@ -570,7 +570,7 @@ impl App {
             }
         }
         if open && !cancel {
-            self.import_form = Some((importer, name, bytes, texts, notes));
+            self.import_form = Some(ImportForm { importer, name, bytes, texts, notes });
         }
     }
 

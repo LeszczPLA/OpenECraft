@@ -127,6 +127,7 @@ Bridge rectifier block	桥式整流器（块）
 Bridge rectifier, form B	桥式整流器，B 型
 Bridge rectifier, form C	桥式整流器，C 型
 Bridge rectifier, form D	桥式整流器，D 型
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	将各页的平面图在布局空间中建成带楼层和房间的建筑，包括门和设备；这样的页成为其楼层的安装平面图页
 Bundle	线缆束
 Bundle list	线缆束列表
 Bundle Ø {} mm	线束 Ø {} mm
@@ -1415,6 +1416,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	盐度计
 Save reviews	保存审阅
 Scale 1:{}	比例 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	平面图的比例，1 : n（默认：页上文本所示，例如 M 1:50，否则为 50）
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	将图大于页的绘图区域的页缩小到适合
 Scaling maximum	缩放最大值
 Scaling minimum	缩放最小值
@@ -1652,6 +1654,7 @@ The folder {} already holds the project {}: a split project needs a folder of it
 The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面图中绘制为 {} 的设备的类型：它们在房间中作为设备接线盒
 The last page cannot be deleted	无法删除最后一页
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多层端子的层：编号相同的端子已按顺序放到各层
 The macro box has no items left	宏边框中已没有元素
@@ -1673,6 +1676,7 @@ The revision is not in review	该修订不在审阅中
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	并柜排列所在的房间及其泵：泵电机经柜顶的电缆密封接头供电，泵和储罐落地放置，球阀和压力表装在墙上，水回路的 DN25 管道沿墙面管道走线进行 3D 布线。
 The row lies on a released page	该行位于已发布页上
 The scheme needs a name	方案需要名称
+The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
@@ -1841,6 +1845,7 @@ Wavemeter	波长计
 Wearing part	易损件
 Weld stud	焊接螺柱
 Wetted material	接液材料
+What the floor plan sheets draw beside their rooms, such as legends and notes	平面图页在房间旁边绘制的内容，例如图例和说明
 Where {} wires that end on a reference continue: no reference of the other sheet points back	{} 根在引用处结束的导线在哪里继续：另一页没有指回的引用
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	另一页上哪个引用接续导线：{} 对引用已按顺序连接
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最新修订的批准者（审阅）；{rev.2.approved_by}：再前一次
@@ -2021,6 +2026,7 @@ yellow	黄色
 {} poles	{} 极
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
+{} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s
 {} single part assignments converted to part lists	已将 {} 个单个部件分配转换为部件列表
 {} stands outside the plot boundary	{} 位于场地边界之外

@@ -233,7 +233,7 @@ fn a_drawing_larger_than_the_page_is_scaled_down_on_request() {
     assert!(over[0].over >= 68.0 / 172.5 && over[0].over < 0.45, "{}", over[0].over);
     assert!(as_drawn.left_out.iter().any(|l| l.contains("1 sheets is larger")), "{:?}", as_drawn.left_out);
 
-    let fitted = convert_with(&file, Options { fit: true });
+    let fitted = convert_with(&file, Options { fit: true, ..Default::default() });
     assert!(fitted.left_out.is_empty(), "{:?}", fitted.left_out);
     // A sheet that fits is counted, and a sheet the old program fills in is not.
     let small = build("ZCN", &record(1, &[(200, 200), (2000, 200)], &[]), &[]);

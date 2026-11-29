@@ -132,6 +132,7 @@ Bridge rectifier block	Siltatasasuuntaaja (lohko)
 Bridge rectifier, form B	Siltatasasuuntaaja, muoto B
 Bridge rectifier, form C	Siltatasasuuntaaja, muoto C
 Bridge rectifier, form D	Siltatasasuuntaaja, muoto D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Rakenna lehtien pohjapiirrokset rakennukseksi, jossa on kerrokset ja tilat asennustilassa, ovineen ja laitteineen; tällaisesta lehdestä tulee kerroksensa asennussuunnitelmasivu
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
 Bundle	Nippu
 Bundle list	Nippuluettelo
@@ -1446,6 +1447,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Suolapitoisuusmittari
 Save reviews	Tallenna tarkastuksia
 Scale 1:{}	Mittakaava 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Pohjapiirrosten mittakaava, 1 : n (oletus: lehden tekstin ilmoittama, esim. M 1:50, muuten 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Pienennä lehdet, joiden piirros on suurempi kuin sivun piirustusalue, niin että ne mahtuvat
 Scaling maximum	Skaalauksen maksimi
 Scaling minimum	Skaalauksen minimi
@@ -1688,6 +1690,7 @@ The formula ends too early	Kaava päättyy liian aikaisin
 The function definition needs a key and a name	Toimintomäärittely tarvitsee avaimen ja nimen
 The index of the project names no file layout: it was not written by OpenECraft	Projektin hakemisto ei ilmoita tiedostorakennetta: sitä ei ole kirjoittanut OpenECraft
 The item is no frame in an opening of a side wall	Kohde ei ole kehys sivuseinän aukossa
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Pohjapiirroksissa merkinnällä {} piirrettyjen laitteiden laji: ne ovat tiloissaan laiteliitäntärasioina
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
@@ -1714,6 +1717,7 @@ The revision is not in review	Revisio ei ole katselmoinnissa
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	Rivityksen huone pumppuineen: pumppumoottorit syötetään kaappien kattojen kaapeliläpivientien kautta, pumppu ja säiliö lattialla, palloventtiilit ja painemittari seinällä sekä vesipiirin DN25-putket reititettynä 3D:nä seinän putkireittiä pitkin.
 The row lies on a released page	Rivi on vapautetulla sivulla
 The scheme needs a name	Skeema tarvitsee nimen
+The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
 The subproject needs a name	Aliprojekti tarvitsee nimen
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no name.	Symbolilla ei ole nimeä.
@@ -1882,6 +1886,7 @@ Wavemeter	Aallonpituusmittari
 Wearing part	Kulutusosa
 Weld stud	Hitsauspultti
 Wetted material	Väliaineen kanssa kosketuksissa oleva materiaali
+What the floor plan sheets draw beside their rooms, such as legends and notes	Se, mitä pohjapiirroslehdet piirtävät tilojensa viereen, esimerkiksi selitteet ja huomautukset
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Missä {} viittaukseen päättyvää johtoa jatkuu: mikään toisen lehden viittaus ei osoita takaisin
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Mikä viittaus jatkaa johtoa toisella lehdellä: {} viittausparia yhdistettiin järjestyksessään
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Kuka hyväksyi viimeisimmän revision (tarkastus); {rev.2.approved_by}: sitä edellisen
@@ -2064,6 +2069,7 @@ yellow	keltainen
 {} poles	{} napaa
 {} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
+{} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella

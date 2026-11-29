@@ -305,7 +305,7 @@ fn example_projects() {
     for path in &paths {
         let bytes = std::fs::read(path).unwrap();
         assert!(is_epr(&bytes));
-        let options = Options { fit: std::env::var("OPENECRAFT_EPR_FIT").is_ok() };
+        let options = Options { fit: std::env::var("OPENECRAFT_EPR_FIT").is_ok(), rooms: std::env::var("OPENECRAFT_EPR_ROOMS").is_ok(), ..Default::default() };
         let got = import_with(&bytes, options).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let prj = &got.project;
         pages += prj.pages.len();
@@ -324,6 +324,12 @@ fn example_projects() {
         }
         if let (true, Some(out)) = (shown, &svg) {
             eprintln!("{stem}: {:?}\n{:?}", got.left_out, notes(&bytes).unwrap());
+            for b in &prj.layout.buildings {
+                for l in &b.levels {
+                    let rooms: Vec<String> = crate::panel::buildings::rooms_on(&prj.layout, l.id).iter().map(|ri| &prj.layout.enclosures[*ri]).map(|e| format!("{} {}", e.name, e.items.len())).collect();
+                    eprintln!("{} {} at {}: {rooms:?}", b.name, l.name, l.elevation);
+                }
+            }
             for i in 0..prj.pages.len() {
                 std::fs::write(Path::new(out).join(format!("{stem}_{i}.svg")), crate::svg::page_svg(prj, i)).unwrap();
             }

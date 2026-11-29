@@ -132,6 +132,7 @@ Bridge rectifier block	Retificador em ponte (bloco)
 Bridge rectifier, form B	Retificador em ponte, forma B
 Bridge rectifier, form C	Retificador em ponte, forma C
 Bridge rectifier, form D	Retificador em ponte, forma D
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Construir as plantas baixas das folhas como um edifício com níveis e salas no espaço de montagem, com suas portas e aparelhos; uma folha assim passa a ser a página de plano de instalação do seu nível
 Buildings, levels and shafts	Edifícios, pavimentos e shafts
 Bundle	Feixe
 Bundle list	Lista de feixes
@@ -1446,6 +1447,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	Salinômetro
 Save reviews	Salvar análises
 Scale 1:{}	Escala 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	Escala das plantas baixas, 1 : n (padrão: o que diz um texto da folha, como M 1:50, senão 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Reduzir as folhas cujo desenho é maior que a área de desenho da página para que caibam
 Scaling maximum	Escala máxima
 Scaling minimum	Escala mínima
@@ -1688,6 +1690,7 @@ The formula ends too early	A fórmula termina cedo demais
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
 The item is no frame in an opening of a side wall	O item não é um quadro numa abertura de uma parede lateral
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	O tipo dos aparelhos desenhados como {} nas plantas baixas: ficam nas suas salas como caixas de ligação de aparelho
 The last page cannot be deleted	A última página não pode ser excluída
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Os níveis dos bornes de vários níveis: os bornes com o mesmo número foram colocados em níveis na sua ordem
 The macro box has no items left	A caixa de macro não tem mais itens
@@ -1714,6 +1717,7 @@ The revision is not in review	A revisão não está em análise
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	A sala da fileira com suas bombas: motores de bomba alimentados por prensa-cabos nos tetos dos gabinetes, uma bomba e um tanque apoiados no piso, válvulas de esfera e um manômetro na parede e a tubulação DN25 do circuito de água roteada em 3D ao longo de um percurso de tubulação na parede.
 The row lies on a released page	A linha está em uma página liberada
 The scheme needs a name	O esquema precisa de um nome
+The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
 The symbol has no name.	O símbolo não tem nome.
@@ -1882,6 +1886,7 @@ Wavemeter	Ondâmetro
 Wearing part	Peça de desgaste
 Weld stud	Pino soldado
 Wetted material	Material em contato com o meio
+What the floor plan sheets draw beside their rooms, such as legends and notes	O que as folhas de planta baixa desenham ao lado das suas salas, como legendas e notas
 Where {} wires that end on a reference continue: no reference of the other sheet points back	Onde continuam {} fios que terminam em uma referência: nenhuma referência da outra folha aponta de volta
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	Qual referência continua um fio na outra folha: {} pares de referências foram unidos pela ordem
 Who approved the last revision (review); {rev.2.approved_by}: the one before	Quem aprovou a última revisão (revisão); {rev.2.approved_by}: a anterior
@@ -2064,6 +2069,7 @@ yellow	amarelo
 {} poles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
+{} rooms, doors and devices of floor plans that found no place in the layout	{} salas, portas e aparelhos de plantas baixas que não encontraram lugar no espaço de montagem
 {} s	{} s
 {} single part assignments converted to part lists	{} atribuições de peça individuais convertidas em listas de peças
 {} stands outside the plot boundary	{} está fora do limite do terreno

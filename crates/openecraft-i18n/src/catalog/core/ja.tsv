@@ -128,6 +128,7 @@ Bridge rectifier block	ブリッジ整流器 (ブロック)
 Bridge rectifier, form B	ブリッジ整流器 (形式 B)
 Bridge rectifier, form C	ブリッジ整流器 (形式 C)
 Bridge rectifier, form D	ブリッジ整流器 (形式 D)
+Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
 Bundle	束
 Bundle list	束リスト
 Bundle Ø {} mm	束径 Ø {} mm
@@ -1417,6 +1418,7 @@ Safety-related parts of control systems: reliability data of the safety devices	
 Salinity meter	塩分計
 Save reviews	レビューの保存
 Scale 1:{}	縮尺 1:{}
+Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as M 1:50, else 50)	平面図の縮尺、1 : n (既定: シートのテキストに記載の値、例: M 1:50、なければ 50)
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	図面がページの作図領域より大きいシートを収まるように縮小する
 Scaling maximum	スケーリング最大値
 Scaling minimum	スケーリング最小値
@@ -1654,6 +1656,7 @@ The folder {} already holds the project {}: a split project needs a folder of it
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
+The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The last page cannot be deleted	最後のページは削除できません
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The macro box has no items left	マクロボックスにアイテムが残っていません
@@ -1675,6 +1678,7 @@ The revision is not in review	このリビジョンはレビュー中ではあ�
 The room of the line-up with its pumps: pump motors fed through cable glands in the roofs of the cabinets, a pump and a vessel standing on the floor, ball valves and a gauge on the wall, and the DN25 pipes of the water circuit routed in 3D along a pipe run on the wall.	列盤とポンプのある部屋: 盤の天板のケーブルグランドから給電されるポンプモーター、床置きのポンプとタンク、壁のボールバルブと圧力計、壁の配管ルートに沿って 3D で配線された水回路の DN25 配管。
 The row lies on a released page	この行はリリース済みのページ上にあります
 The scheme needs a name	スキームには名前が必要です
+The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
 The symbol has no connection points.	シンボルに接続ポイントがありません。
 The symbol has no name.	シンボルに名前がありません。
@@ -1843,6 +1847,7 @@ Wavemeter	波長計
 Wearing part	消耗部品
 Weld stud	溶接スタッド
 Wetted material	接液部材質
+What the floor plan sheets draw beside their rooms, such as legends and notes	平面図シートが部屋の横に描いているもの (凡例や注記など)
 Where {} wires that end on a reference continue: no reference of the other sheet points back	参照で終わる {} 本の電線の続き: 他のシートに戻る参照がありません
 Which reference continues a wire on the other sheet: {} pairs of references were joined in their order	他のシートでどの参照が電線を続けるか: {} 組の参照を順番に接続しました
 Who approved the last revision (review); {rev.2.approved_by}: the one before	最終リビジョンの承認者（レビュー）。{rev.2.approved_by}: その前
@@ -2023,6 +2028,7 @@ yellow	黄
 {} poles	{} 極
 {} protective devices of the mains have no breaking capacity data	電源系統の {} 個の保護機器に遮断容量データがありません
 {} report references converted to report names	レポート参照 {} 件をレポート名に変換しました
+{} rooms, doors and devices of floor plans that found no place in the layout	平面図の部屋、ドア、機器のうち {} 個はレイアウト空間に配置できませんでした
 {} s	{} 秒
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります

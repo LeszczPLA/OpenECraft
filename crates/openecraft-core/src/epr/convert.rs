@@ -1,6 +1,8 @@
 //! An `.epr` file as a project: plants become functions (`=`), sheets pages, the
 //! symbols of the file project symbols with their drawing and connection points.
 
+mod rooms;
+
 use super::file::{self, end, kind, object, sheet, File, Placed, Plant, Pt, Sheet, Symbol, TitleBlock};
 use super::symbol::{self, mm, Drawn};
 use super::{Import, Options};
@@ -37,6 +39,8 @@ const SLACK: f32 = 3.0;
 /// How far a wire end may be from what it names to be led there: the names of a
 /// file are not always up to date.
 const REACH: f32 = 2.0;
+/// What an installation plan page keeps free around its plan, across and down, in mm.
+const PLAN_ROOM: (f32, f32) = (22.0, 28.0);
 /// Points per millimetre.
 const PT: f32 = 25.4 / 72.0;
 /// Width of a letter of a tag for its height, to place tags that end at a point.
@@ -419,6 +423,16 @@ struct Converter<'a> {
     parameters: bool,
     unknown: usize,
     levels: bool,
+    /// The floor plans among the sheets, by plant and sheet.
+    plans: BTreeMap<(usize, usize), rooms::FloorPlan>,
+    /// The building of a plant and where its floor plan starts on the paper.
+    buildings: HashMap<usize, (usize, [f32; 2])>,
+    /// Rooms whose slanted walls were replaced by corners.
+    squared: usize,
+    /// Rooms, doors and devices of floor plans that found no place in the layout.
+    lost: usize,
+    /// The symbols a device connection box stands for in the rooms.
+    boxes: BTreeSet<String>,
 }
 
 impl<'a> Converter<'a> {
@@ -445,6 +459,11 @@ impl<'a> Converter<'a> {
             parameters: false,
             unknown: 0,
             levels: false,
+            plans: BTreeMap::new(),
+            buildings: HashMap::new(),
+            squared: 0,
+            lost: 0,
+            boxes: BTreeSet::new(),
         }
     }
 
@@ -460,7 +479,11 @@ impl<'a> Converter<'a> {
         let file = self.file;
         let mut devices: BTreeMap<Device, Vec<Use>> = BTreeMap::new();
         for (pi, plant) in file.plants.iter().enumerate() {
-            for sh in &plant.sheets {
+            // The symbols of a floor plan are devices of its rooms, not of a page.
+            for (si, sh) in plant.sheets.iter().enumerate() {
+                if self.plans.contains_key(&(pi, si)) {
+                    continue;
+                }
                 for pl in &sh.placed {
                     let Some(sym) = self.symbols.get(&pl.symbol).copied() else { continue };
                     let tag = tag_of(pl, sh);
@@ -834,7 +857,19 @@ impl<'a> Converter<'a> {
             page.values.insert("page.drawing_number".into(), plant.number.trim().to_string());
         }
         if sh.kind == sheet::SCHEMATIC {
-            self.content(at, &mut page);
+            // A floor plan is drawn from the rooms of its level; other sheets as they are.
+            match self.level(at, &page) {
+                Some((level, scale, size)) => {
+                    page.kind = PageKind::InstallationPlan(level);
+                    // At the scale of the sheet when the rooms fit the page so, else fitted.
+                    let (a, b) = self.area(at.0, sh);
+                    let fits = size[0] / scale <= b.x - a.x - PLAN_ROOM.0 && size[1] / scale <= b.y - a.y - PLAN_ROOM.1;
+                    page.scale = if fits { scale } else { 1.0 };
+                    // The tags as the old program writes them: without the plant.
+                    page.plan.tag_parts = TagParts { function: false, installation: false, location: false, product: true };
+                }
+                None => self.content(at, &mut page),
+            }
         }
         Some(page)
     }
@@ -1240,6 +1275,9 @@ impl<'a> Converter<'a> {
             }
         }
         self.functions = functions;
+        if self.options.rooms {
+            self.find_plans();
+        }
         self.assign_roles();
         self.pair_references();
         for pi in 0..file.plants.len() {
@@ -1271,6 +1309,19 @@ impl<'a> Converter<'a> {
         }
         if self.parameters {
             left_out.push(tr("Texts of symbols that show a parameter of the placed symbol").into());
+        }
+        if !self.buildings.is_empty() {
+            left_out.push(tr("What the floor plan sheets draw beside their rooms, such as legends and notes").into());
+        }
+        if self.squared > 0 {
+            left_out.push(tr_fmt!("The slanted walls of {} rooms: they got corners at right angles", self.squared));
+        }
+        if !self.boxes.is_empty() {
+            let names: Vec<&str> = self.boxes.iter().map(String::as_str).collect();
+            left_out.push(tr_fmt!("The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes", names.join(", ")));
+        }
+        if self.lost > 0 {
+            left_out.push(tr_fmt!("{} rooms, doors and devices of floor plans that found no place in the layout", self.lost));
         }
         if self.unknown > 0 {
             left_out.push(tr_fmt!("{} objects of a kind that is not known", self.unknown));

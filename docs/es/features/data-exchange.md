@@ -180,6 +180,22 @@ contiene y el proyecto no, por ejemplo las referencias unidas por su orden o que
 encontraron otro extremo. El formato de archivo se describe en `docs/epr-format.md` del
 repositorio.
 
+**Planos como salas** (*Construir los planos … en el espacio de montaje* en el diálogo
+de la importación, `rooms=true` en la línea de comandos): una hoja sin cables cuyo dibujo
+encierra salas con nombre y aparatos dentro pasa a ser un nivel de un edificio en el
+espacio de montaje, un edificio por instalación con las hojas como niveles de abajo
+arriba. Las líneas y los rectángulos son las paredes, un texto dentro da nombre a la
+sala, una curva junto a una pared es el giro de una puerta, y dos extremos de pared
+enfrentados son una abertura. Los símbolos de la hoja quedan en sus salas como artículos
+de la instalación de salas, con sus identificadores: tomas, interruptores y termostatos
+en la pared más cercana, luminarias de techo y detectores de humo en el techo; un símbolo
+sin artículo de su tipo figura allí como caja de conexión de aparato. La página de la
+hoja pasa a ser la página de plano de instalación de su nivel. Se dibuja a partir de las
+salas, de modo que una pared, puerta o aparato movido en el espacio de montaje también se
+mueve en la página; la página misma no se edita. La escala es la que dice un texto de la
+hoja (`M 1:50`), si no 1 : 50, o `plan_scale`. Las paredes oblicuas reciben esquinas en
+ángulo recto, y lo que la hoja dibuja junto a sus salas (leyendas, notas) no se importa.
+
 ## Autodesk Vault
 
 OpenECraft se conecta a Autodesk Vault Professional 2025.2 o posterior a través de la
