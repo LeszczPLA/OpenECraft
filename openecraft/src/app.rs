@@ -32,6 +32,7 @@ use serde_json::Map;
 use std::collections::HashMap;
 
 mod arrange_ui;
+mod assistant_ui;
 mod backstage;
 mod cables_ui;
 mod cable_rename;
@@ -478,6 +479,7 @@ pub struct App {
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
+    assistant: crate::assistant::Assistant,
     plugins_ui: plugins_ui::PluginsUi,
     /// The autosaved project and parts database (IndexedDB in the browser).
     autosave: crate::autosave::Autosave,
@@ -563,6 +565,7 @@ impl App {
         let mut ribbon = ribbon_ui::RibbonUi::default();
         let mut insert_center = crate::insert_center::InsertCenter::default();
         let mut plugin_cmds = crate::plugin_commands::PluginCommands::default();
+        let mut assistant = crate::assistant::Settings::default();
         let mut stored = false;
         let mut recovery = None;
         let mut tracked = None;
@@ -599,6 +602,7 @@ impl App {
             }
             insert_center = stored::get(storage, crate::insert_center::STORAGE_KEY).unwrap_or_default();
             plugin_cmds = stored::get(storage, crate::plugin_commands::STORAGE_KEY).unwrap_or_default();
+            assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
             if let Some(url) = stored::get(storage, "project_server_url") {
                 remote.url = url;
             }
@@ -638,7 +642,8 @@ impl App {
         let dock = dock.unwrap_or_else(|| crate::dock::default_tree_for(workspace));
         let docks: HashMap<Workspace, egui_tiles::Tree<Pane>> =
             shell.docks.iter().filter_map(|(k, json)| Some((Workspace::from_key(k)?, crate::dock::from_json(json)?))).filter(|(w, _)| *w != workspace).collect();
-        let mut plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+        // The tools of the AI assistant beside the commands keep their names.
+        let mut plugins = openecraft_api::Plugins::new(openecraft_api::output::TOOLS.iter().map(|t| t.name));
         plugins.load_env();
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder));
@@ -765,6 +770,7 @@ impl App {
             compare_ui: Default::default(),
             requests_ui: Default::default(),
             plugins,
+            assistant: crate::assistant::Assistant::new(assistant),
             plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders),
             autosave,
             server_auto: crate::server_save::Auto::default(),
@@ -808,6 +814,7 @@ impl App {
             }
         }
         app.mounting_ui.active = workspace == Workspace::Mounting;
+        app.assistant.load_secrets(&cc.egui_ctx);
         app.ribbon.follow_workspace(workspace);
         app.shell.windows.tidy(&app.dock);
         app.active_doc = crate::dock::panes(&app.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
@@ -1421,6 +1428,7 @@ impl eframe::App for App {
         self.autosave.poll(&mut self.session, &mut self.parts_db);
         let actions = self.parts_ui.poll_server(&ctx, &mut self.parts_db);
         self.parts_actions(&ctx, actions);
+        self.assistant_frame(&ctx);
 
         // The device index follows every committed change; while an edit may be in
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
@@ -1568,6 +1576,7 @@ impl eframe::App for App {
         storage.set_string(crate::ribbon::STORAGE_KEY, self.ribbon.custom.to_json());
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
+        stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
         stored::set(storage, RECENT_KEY, &self.recent);
         let mut shell = self.shell.clone();
         shell.update_check = shell.updates.looks_at_start();
