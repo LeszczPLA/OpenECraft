@@ -689,8 +689,8 @@ Page macro name	Sivumakron nimi
 Page macro that generates its schematic	Sivumakro, joka luo sen piirikaavion
 Page name (default: all pages)	Sivun nimi (oletus: kaikki sivut)
 Page name (default: next number)	Sivun nimi (oletus: seuraava numero)
-Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
+Page template (list_page_templates) instead of kind	Sivumalli (list_page_templates) kind-arvon sijaan
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)

@@ -689,8 +689,8 @@ Page macro name	Имя макроса листа
 Page macro that generates its schematic	Макрос листа, создающий его схему
 Page name (default: all pages)	Имя страницы (по умолчанию: все страницы)
 Page name (default: next number)	Имя листа (по умолчанию: следующий номер)
-Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Страница цели: full (по умолчанию) или local (номер в разделе, если обе страницы в одном разделе)
+Page template (list_page_templates) instead of kind	Шаблон листа (list_page_templates) вместо kind
 Page {} is generated and cannot be edited	Лист {} создаётся автоматически и не может быть изменён
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Листы с суффиксом (3.a) остаются подлистами предыдущего листа (по умолчанию true)

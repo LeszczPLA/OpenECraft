@@ -689,8 +689,8 @@ Page macro name	Navn på sidemakro
 Page macro that generates its schematic	Sidemakro, der genererer dens diagram
 Page name (default: all pages)	Sidenavn (standard: alle sider)
 Page name (default: next number)	Sidenavn (standard: næste nummer)
-Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets side: full (standard) eller local (nummer i afsnittet, hvis begge sider er i samme afsnit)
+Page template (list_page_templates) instead of kind	Sideskabelon (list_page_templates) i stedet for kind
 Page {} is generated and cannot be edited	Side {} genereres og kan ikke redigeres
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sider med suffiks (3.a) forbliver undersider af den forrige side (standard true)

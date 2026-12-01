@@ -689,8 +689,8 @@ Page macro name	Nume macro de pagină
 Page macro that generates its schematic	Macro de pagină care generează schema sa
 Page name (default: all pages)	Numele paginii (implicit: toate paginile)
 Page name (default: next number)	Nume pagină (implicit: următorul număr)
-Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina țintei: full (implicit) sau local (număr în secțiune dacă ambele pagini sunt în aceeași secțiune)
+Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
 Page {} is generated and cannot be edited	Pagina {} este generată și nu poate fi editată
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Paginile cu sufix (3.a) rămân subpagini ale paginii anterioare (implicit true)

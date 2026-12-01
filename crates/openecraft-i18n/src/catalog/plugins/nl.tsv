@@ -689,8 +689,8 @@ Page macro name	Naam van de paginamacro
 Page macro that generates its schematic	Paginamacro die het schema ervan genereert
 Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
 Page name (default: next number)	Paginanaam (standaard: volgend nummer)
-Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
+Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)

@@ -689,8 +689,8 @@ Page macro name	Sidmakronamn
 Page macro that generates its schematic	Sidmakro som genererar dess kretsschema
 Page name (default: all pages)	Sidnamn (standard: alla sidor)
 Page name (default: next number)	Sidnamn (standard: nästa nummer)
-Page template (list_page_templates) instead of kind	Sidmall (list_page_templates) i stället för kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Målets sida: full (standard) eller local (nummer inom avsnittet om båda sidorna ligger i samma avsnitt)
+Page template (list_page_templates) instead of kind	Sidmall (list_page_templates) i stället för kind
 Page {} is generated and cannot be edited	Sida {} genereras och kan inte redigeras
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sidor med tillägg (3.a) förblir undersidor till föregående sida (standard true)

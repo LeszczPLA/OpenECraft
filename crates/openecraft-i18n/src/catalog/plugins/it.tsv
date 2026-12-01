@@ -689,8 +689,8 @@ Page macro name	Nome macro di pagina
 Page macro that generates its schematic	Macro di pagina che genera il suo schema
 Page name (default: all pages)	Nome della pagina (predefinito: tutte le pagine)
 Page name (default: next number)	Nome pagina (predefinito: numero successivo)
-Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina della destinazione: full (predefinito) o local (numero nella sezione se entrambe le pagine sono nella stessa sezione)
+Page template (list_page_templates) instead of kind	Modello di pagina (list_page_templates) invece di kind
 Page {} is generated and cannot be edited	La pagina {} è generata e non può essere modificata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Le pagine con un suffisso (3.a) restano sottopagine della pagina precedente (predefinito true)

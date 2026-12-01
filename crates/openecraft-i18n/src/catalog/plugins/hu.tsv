@@ -689,8 +689,8 @@ Page macro name	Oldalmakró neve
 Page macro that generates its schematic	A kapcsolási rajzát generáló oldalmakró
 Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
 Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
-Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
+Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)

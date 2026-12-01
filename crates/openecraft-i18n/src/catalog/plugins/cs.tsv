@@ -689,8 +689,8 @@ Page macro name	Název makra stránky
 Page macro that generates its schematic	Makro stránky, které generuje jeho schéma
 Page name (default: all pages)	Název strany (výchozí: všechny strany)
 Page name (default: next number)	Název stránky (výchozí: další číslo)
-Page template (list_page_templates) instead of kind	Šablona stránky (list_page_templates) místo kind
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Stránka cíle: full (výchozí) nebo local (číslo v oddílu, pokud jsou obě stránky ve stejném oddílu)
+Page template (list_page_templates) instead of kind	Šablona stránky (list_page_templates) místo kind
 Page {} is generated and cannot be edited	Stránka {} je generovaná a nelze ji upravit
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Stránky s příponou (3.a) zůstanou podstránkami předchozí stránky (výchozí true)
