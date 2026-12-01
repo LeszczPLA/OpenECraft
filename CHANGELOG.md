@@ -106,6 +106,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Bug reports name the system and the graphics:** the technical details give the
   version of the operating system (the build of Windows), the graphics card with the
   version of its driver and OpenGL, and which title bar the main window has.
+- **Open a server project from a link:** the web editor at `…/#server=<address>&open=<project>`
+  opens that project on that project server as a shared project, also with `#wiring`
+  for a tablet in the workshop (`#wiring&server=/projects&open=1E62`). The address is a
+  path of the editor's own site, never another server. If the project does not open,
+  the dialog offers to try again, and asks for a user name when the browser has none yet.
 
 ## [0.1.4] - 2026-11-29
 

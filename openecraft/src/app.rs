@@ -465,6 +465,9 @@ pub struct App {
     recovery: Option<crate::startup::ServerProject>,
     /// A server project being opened at the start.
     reconnect: Option<crate::startup::Reconnect>,
+    /// The server project of the address the editor was started with (`#server=…&open=…`),
+    /// opened by [`App::start`] instead of what Settings › On startup says.
+    link: Option<crate::startup::ServerProject>,
     /// Autodesk Vault: browsing, imports and check-ins.
     vault: crate::vault::Vault,
     vault_ui: vault_ui::VaultUi,
@@ -754,6 +757,7 @@ impl App {
             remote,
             recovery,
             reconnect: None,
+            link: None,
             vault,
             vault_ui: Default::default(),
             review_ui: Default::default(),
@@ -823,10 +827,25 @@ impl App {
         app
     }
 
+    /// The server project of the address the editor was started with
+    /// (`openecraft_core::share::server_project_of`), which [`App::start`] opens, or the
+    /// server address of the link that is not one the editor opens
+    /// (`openecraft_core::share::server_address`), which is told.
+    pub fn link(mut self, ctx: &egui::Context, link: Option<Result<crate::startup::ServerProject, String>>) -> Self {
+        match link {
+            Some(Ok(project)) => self.link = Some(project),
+            Some(Err(server)) => self.notify_error(ctx, tr_fmt!("The project of the link could not be opened: {}", server)),
+            None => {}
+        }
+        self
+    }
+
     /// Opens the wiring assistant instead of the schematic and a project file, e.g. one
-    /// double-clicked in the file manager (desktop); without a file what Settings › On
-    /// startup says. `system_title_bar`: the main window was opened with the frame of the
-    /// system (`--system-title-bar`).
+    /// double-clicked in the file manager (desktop), or the server project of a link
+    /// ([`App::link`]); without either what Settings › On startup says. A link skips the
+    /// startup settings: the project of the last session is not opened on the server
+    /// first, so that only one project is being opened. `system_title_bar`: the main
+    /// window was opened with the frame of the system (`--system-title-bar`).
     pub fn start(mut self, wiring: bool, system_title_bar: bool, file: Option<String>) -> Self {
         if wiring {
             self.set_workspace(Workspace::Wiring);
@@ -835,9 +854,10 @@ impl App {
         if system_title_bar {
             self.keep_system_title_bar();
         }
-        match file {
-            Some(path) => self.open_at_start(crate::startup::Target::File(path)),
-            None => self.apply_startup(),
+        match (file, self.link.take()) {
+            (Some(path), _) => self.open_at_start(crate::startup::Target::File(path)),
+            (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
+            (None, None) => self.apply_startup(),
         }
         self.remote.restore_sign_in();
         self
@@ -878,7 +898,7 @@ impl App {
                 }
                 project.url = self.remote.url.clone();
                 let name = project.name.clone();
-                self.reconnect = Some(crate::startup::Reconnect { project, state: crate::startup::ReconnectState::Connecting });
+                self.reconnect = Some(crate::startup::Reconnect { project, state: crate::startup::ReconnectState::Connecting, ask_name: false });
                 if let Some(Replace::Shared(name)) = self.discard.request(self.session.dirty(), Replace::Shared(name)) {
                     self.remote.open(&name);
                 }
