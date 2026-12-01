@@ -5,6 +5,14 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Macros keep their strip, plug and PLC data** (#361): a copied selection or window
+  macro carries the order, jumpers and levels of its terminals, the pin order of its
+  plugs and the PLC cards of its points with their stations. Inserted terminals and
+  pins take the next free numbers in that order, with the jumpers under new numbers and
+  the spare terminals on a new strip; a jumper to a terminal outside the macro is left
+  out. A plug the project has already gets a new tag, like a device, instead of growing
+  past the pins of its part; PLC points on a card the project has take its next free
+  addresses, and a card the project lacks is added with its station.
 - **Report pages of plugins in exports** (#366): the rows of a plugin's report may say
   which page they lead to (`targets` of the answer to `report`), so a table of contents
   built by a plugin is clickable in the PDF like the built-in one. A frozen table keeps
