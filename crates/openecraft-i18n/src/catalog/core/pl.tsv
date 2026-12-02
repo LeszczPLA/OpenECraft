@@ -1198,6 +1198,7 @@ Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
+Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
@@ -1740,6 +1741,8 @@ The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego,
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
 The PDF has no pages that can be read	Plik PDF nie zawiera stron, które można odczytać
+The PDM document link of page {} names no page	Powiązanie dokumentu PDM strony {} nie wskazuje żadnej strony
+The PDM document link of page {} names several pages: {}	Powiązanie dokumentu PDM strony {} wskazuje kilka stron: {}
 The answer is OK, Not OK or Not applicable, not {}	Odpowiedź to OK, Nie OK lub Nie dotyczy, nie {}
 The archive contains no project	Archiwum nie zawiera projektu
 The archive has no manifest	Archiwum nie ma manifestu
