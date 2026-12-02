@@ -278,6 +278,7 @@ fn take_pages(prj: &mut Project, mine: impl Fn(&Page) -> bool) -> Result<(usize,
 pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize, String> {
     let b = prj.report_blocks.get(block).cloned().ok_or_else(|| tr_fmt!("No report block {}", block + 1))?;
     let mine = |p: &Page| p.report.as_ref().is_some_and(|r| r.frozen.is_none() && r.block == b.name);
+    let mut old_ids: VecDeque<u64> = prj.pages.iter().filter(|p| mine(p)).map(|p| p.id).collect();
     let (at, mut names) = take_pages(prj, mine)?;
     let pages = block_pages(prj, an, &b);
     let title = forms::report_form(prj, b.kind, &b.scheme).map(|f| f.title.clone()).filter(|t| !t.is_empty()).unwrap_or_else(|| b.kind.title());
@@ -293,7 +294,12 @@ pub fn generate(prj: &mut Project, an: &Analysis, block: usize) -> Result<usize,
         page.location = b.location.clone();
         page.report = Some(ReportPart { block: b.name.clone(), scheme: b.scheme.clone(), group: group.clone(), first: *first, frozen: None });
         crate::ops::insert_page(prj, at + i, page);
+        // A page generated again in place of one before keeps its PDM link.
+        if let Some(old) = old_ids.pop_front() {
+            prj.integration.carry_page_links([(old, id)]);
+        }
     }
+    prj.integration.drop_deleted_pages(&prj.pages);
     Ok(pages.len())
 }
 

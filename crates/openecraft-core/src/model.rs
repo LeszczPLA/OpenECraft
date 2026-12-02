@@ -2705,12 +2705,11 @@ impl Project {
         let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
         let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
         let classes = self.symbols.iter().any(|u| !u.class.is_empty());
-        let links = !self.integration.page_links.is_empty();
+        let links = !self.integration.page_links.is_empty() && self.pages.iter().any(|p| self.integration.page_links.contains_key(&p.id));
         if pages || classes || links || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {
-        self.integration.adopt_page_names(&self.pages);
         self.format = self.file_format();
         self.fix_next_id();
         // Make sure each symbol has a designation for each pin.
